@@ -1,2 +1,12 @@
 raw/*n1[2-9]_*.certs.gz
 raw/*n[2-9][0-9]_*.certs.gz
+pilot/
+crosscheck_contract/*.alpha
+crosscheck_contract/*.cert
+crosscheck_contract/*.tmp
+# counterexample lists too large for git (kept on the cluster, see README)
+raw/surftri_n1[3-9]_*.contract.cex.txt
+raw/surftri_n1[5-9]_*.vertex.cex.txt
+raw/surftri_4c_n1[5-9]_*.contract.cex.txt
+verify/*.out
+verify/jobs.txt

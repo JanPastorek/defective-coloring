@@ -9,8 +9,12 @@
      mode e (-e):      a matching M of T, |M| = k, with chi(T - E(M)) <= 4
                        (equivalently: a 4-colouring whose monochromatic edges
                        form a matching of size <= k).
+     mode k (-k):      an induced matching M of T, |M| = k, with
+                       chi(T / M) <= 4, where T / M contracts every edge of M
+                       (equivalently: a 4-colouring whose monochromatic edges
+                       form an induced matching of size <= k).
 
-   Usage: imcheck [-e] [-c certfile] [-x cexfile] [-s summaryfile] [-l label]
+   Usage: imcheck [-e|-k] [-c certfile] [-x cexfile] [-s summaryfile] [-l label]
 
    Certificates (-c): one line per graph,
        <alpha line> TAB <M as u-v;u-v or -> TAB <colour digit per vertex, '.' if deleted>
@@ -46,6 +50,8 @@ static int order[MAXN], nord;
 static int col[MAXN];
 static int monomate[MAXN];       /* -1 or the other end of a mono edge */
 static int kmono, usedmono;
+static int induced_mono;         /* contract mode: mono edges form an induced matching */
+static set monoset;              /* endpoints of the mono edges so far */
 
 static void
 make_order(set active)
@@ -87,12 +93,14 @@ search(int idx, int maxc)
           if (usedmono >= kmono) continue;
           w = __builtin_ctzll(hit);
           if (monomate[w] >= 0) continue;            /* w already has one */
+          if (induced_mono && ((adj[v] | adj[w]) & monoset)) continue;  /* not induced */
           monomate[w] = v; monomate[v] = w; ++usedmono;
+          monoset |= BIT(v) | BIT(w);
         }
       col[v] = c; colset[c] |= BIT(v);
       if (search(idx + 1, c > maxc ? c : maxc)) return 1;
       colset[c] &= ~BIT(v); col[v] = -1;
-      if (w >= 0) { monomate[w] = -1; monomate[v] = -1; --usedmono; }
+      if (w >= 0) { monomate[w] = -1; monomate[v] = -1; --usedmono; monoset &= ~(BIT(v) | BIT(w)); }
     }
   return 0;
 }
@@ -105,7 +113,7 @@ colour(set active, int k)
   int i;
   for (i = 0; i < n; ++i) { col[i] = -1; monomate[i] = -1; }
   colset[0] = colset[1] = colset[2] = colset[3] = 0;
-  kmono = k; usedmono = 0;
+  kmono = k; usedmono = 0; monoset = 0;
   make_order(active);
   return search(0, -1);
 }
@@ -182,7 +190,7 @@ parse(char *line)
 int
 main(int argc, char *argv[])
 {
-  int emode = 0, i, k;
+  int emode = 0, i, k;   /* emode: 0 vertex, 1 edge, 2 contract */
   FILE *cf = NULL, *xf = NULL;
   const char *sumfile = NULL, *label = "";
   static char line[8192];
@@ -195,11 +203,12 @@ main(int argc, char *argv[])
   for (i = 1; i < argc; ++i)
     {
       if (!strcmp(argv[i], "-e")) emode = 1;
+      else if (!strcmp(argv[i], "-k")) { emode = 2; induced_mono = 1; }
       else if (!strcmp(argv[i], "-c") && i + 1 < argc) cf = fopen(argv[++i], "w");
       else if (!strcmp(argv[i], "-x") && i + 1 < argc) xf = fopen(argv[++i], "a");
       else if (!strcmp(argv[i], "-s") && i + 1 < argc) sumfile = argv[++i];
       else if (!strcmp(argv[i], "-l") && i + 1 < argc) label = argv[++i];
-      else { fprintf(stderr, "usage: imcheck [-e] [-c cert] [-x cex] [-s summary] [-l label]\n"); return 2; }
+      else { fprintf(stderr, "usage: imcheck [-e|-k] [-c cert] [-x cex] [-s summary] [-l label]\n"); return 2; }
     }
 
   for (i = 1; i < argc; ++i)
@@ -264,7 +273,7 @@ main(int argc, char *argv[])
           "\"counterexamples_containing_K7\": %lld, "
           "\"K7_free_by_min_M\": {\"0\": %lld, \"1\": %lld, \"2\": %lld, \"3\": %lld}, "
           "\"by_n\": {",
-          label, emode ? "edge" : "vertex", graphs, bymin[0], bymin[1], bymin[2], bymin[3],
+          label, emode == 2 ? "contract" : emode ? "edge" : "vertex", graphs, bymin[0], bymin[1], bymin[2], bymin[3],
           cex, k7, k7cex, bymin_k7free[0], bymin_k7free[1], bymin_k7free[2], bymin_k7free[3]);
   int first = 1;
   for (i = 0; i <= MAXN; ++i)

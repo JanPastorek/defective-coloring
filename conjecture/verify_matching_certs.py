@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Independent verifier for certificates written by imcheck / induced_matching.py.
 
-Usage: verify_matching_certs.py --mode vertex|edge CERT [CERT ...] [--expect N]
+Usage: verify_matching_certs.py --mode vertex|edge|contract CERT [CERT ...] [--expect N]
 
 For every line  <alpha line> TAB <M> TAB <colouring>  it checks, using only
 the alpha line itself:
@@ -13,6 +13,9 @@ the alpha line itself:
     colours 0..3 is proper on T - V(M);
   * mode edge: every vertex is coloured 0..3 and every monochromatic edge is
     in M.
+  * mode contract: as mode edge, and in addition M is induced and every edge
+    of M is monochromatic.  Then giving each contracted vertex the common
+    colour of its edge is a proper 4-colouring of T / M.
 Lines marked COUNTEREXAMPLE are counted (and listed) but not "verified";
 re-check them with induced_matching.py (SAT + brute force).
 With --expect N, the number of lines must equal N (e.g. the surftri count),
@@ -65,6 +68,20 @@ def check(line, mode):
     else:
         assert all(c is not None for c in col)
         Ms = set(M)
+        if mode == "contract":
+            S = set(cov)
+            for (u, v) in E:
+                if u in S and v in S:
+                    assert (u, v) in Ms, "M not induced"
+            for (u, v) in M:
+                assert col[u] == col[v], "M edge not monochromatic"
+            # explicit check on T / M: each M edge becomes one vertex
+            rep = list(range(n))
+            for (u, v) in M:
+                rep[v] = u
+            for (u, v) in E:
+                if (u, v) not in Ms:
+                    assert rep[u] != rep[v] and col[rep[u]] != col[rep[v]], "improper on T/M"
         for (u, v) in E:
             if col[u] == col[v]:
                 assert (u, v) in Ms, "monochromatic edge not in M"
@@ -74,7 +91,7 @@ def check(line, mode):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("certs", nargs="+")
-    ap.add_argument("--mode", required=True, choices=["vertex", "edge"])
+    ap.add_argument("--mode", required=True, choices=["vertex", "edge", "contract"])
     ap.add_argument("--expect", type=int)
     a = ap.parse_args()
     ok = cex = bad = 0

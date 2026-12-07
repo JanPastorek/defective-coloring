@@ -7,3 +7,4 @@ infeasible.jsonl
 torus_triangulations_*.txt
 torus_counts_*.txt
 *.log
+slurm/logs/

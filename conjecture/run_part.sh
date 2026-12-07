@@ -1,5 +1,6 @@
 #!/bin/bash
-# One part of a conjecture run:  generator -> imcheck (vertex) and imcheck (edge).
+# One part of a conjecture run:  generator -> imcheck for each reading in $MODES
+# (default: vertex edge contract).
 #
 #   run_part.sh GEN N RES MOD OUTDIR
 #     GEN    surftri | surftri_4c       (binary in $SURFTRI_DIR, default ../surftri)
@@ -21,11 +22,19 @@ CERTS=${CERTS:-1}   # CERTS=0 skips writing certificates
 
 certopt() { if [ "$CERTS" = 1 ]; then echo "-c /dev/fd/3"; fi; }
 
+MODES=${MODES:-vertex edge contract}   # any subset; contract = T/M reading
+flag() { case $1 in vertex) printf "";; edge) printf -- "-e";; contract) printf -- "-k";; esac; }
+
 cd "$SDIR"
-./"$GEN" -a "$N" 1 $SPLIT 2> "$TAG.gen.txt" \
- | tee >( "$IMCHECK" -e $(certopt) -x "$TAG.edge.cex.txt" -s "$TAG.edge.summary.json" \
-            -l "${GEN} n=$N part $RES/$MOD" 3> >(gzip -c > "$TAG.edge.certs.gz") ) \
- | "$IMCHECK" $(certopt) -x "$TAG.vertex.cex.txt" -s "$TAG.vertex.summary.json" \
-            -l "${GEN} n=$N part $RES/$MOD" 3> >(gzip -c > "$TAG.vertex.certs.gz")
+# build: gen | tee >(checker m1) >(checker m2) ... | checker mlast
+set -- $MODES
+last=${!#}
+cmd="./$GEN -a $N 1 $SPLIT 2> \"$TAG.gen.txt\" | tee"
+for m in "$@"; do
+  [ "$m" = "$last" ] && break
+  cmd+=" >( \"$IMCHECK\" $(flag $m) $(certopt) -x \"$TAG.$m.cex.txt\" -s \"$TAG.$m.summary.json\" -l \"${GEN} n=$N part $RES/$MOD\" 3> >(gzip -c > \"$TAG.$m.certs.gz\") )"
+done
+cmd+=" | \"$IMCHECK\" $(flag $last) $(certopt) -x \"$TAG.$last.cex.txt\" -s \"$TAG.$last.summary.json\" -l \"${GEN} n=$N part $RES/$MOD\" 3> >(gzip -c > \"$TAG.$last.certs.gz\")"
+eval "$cmd"
 wait
 sleep 2   # let the gzip process substitutions flush; verify with --expect

@@ -1,0 +1,4 @@
+8 bcdefg,aghdfec,abegfd,acfbhge,adgcbf,aebdcg,afcedhb,bgd
+8 bcdefg,aghfec,abegfd,acfhge,adgcbf,aebhdcg,afcedhb,bgdf
+8 bcdefg,aghec,abegfd,acfhge,adgcbhf,aehdcg,afcedhb,bgdfe
+8 bcdefg,aghdfec,abegd,acgfbhe,adhgcbf,aebdg,afdcehb,bged

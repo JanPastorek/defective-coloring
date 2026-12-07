@@ -21,7 +21,18 @@ At Jan's request, two versions are run at scale:
 * **edge** reading: $\chi(T - E(M)) \le 4$ for some matching $M$ (not
   necessarily induced) with $|M| \le 3$. Equivalently, $T$ has a 4-colouring
   whose monochromatic edges form a matching with at most $3$ edges. $K_7$
-  needs $|M| = 3$ here.
+  needs $|M| = 3$ here. This is also exactly the **contraction reading
+  without "induced"**: for a matching $M$, $\chi(T/M) \le 4$ iff $T$ has a
+  4-colouring whose monochromatic edges all lie in $M$ (give each contracted
+  vertex the common colour of its edge; conversely contract the monochromatic
+  edges).
+* **contract** reading (Jan's corrected statement, 7 Dec 2026): an *induced*
+  matching $M$, $|M| \le 3$, with $\chi(T/M) \le 4$, where every edge of $M$
+  is contracted to a vertex. Equivalently, a 4-colouring whose monochromatic
+  edges form an induced matching of size $\le 3$ (`imcheck -k`). This is
+  **false** already for three 4-connected triangulations with $n = 8$ (each
+  contains $K_6$, has no induced matching with two edges, and every $T/e$
+  contains $K_5$); see `results/figures/contract_cex_4c_n8_*.svg`.
 
 Everything below is **computational evidence** for the stated orders only.
 It is not a proof.
@@ -32,6 +43,8 @@ It is not a proof.
 |---|---|
 | `imcheck.c` | C checker. Reads `surftri -a` lines, finds the minimum $\lvert M\rvert \le 3$ by exhaustive backtracking, writes certificates, counterexamples and a JSON summary. `-e` selects the edge reading. |
 | `induced_matching.py` | Independent Python implementation: DSATUR for $\lvert M\rvert = 0$, then a SAT model (python-sat, CaDiCaL) for $k = 1, 2, 3$. A vertex-reading UNSAT is re-checked by brute force over all induced matchings. |
+| `contract_bruteforce.py` | Independent pure-Python check of the contract reading: builds $T/M$ explicitly for every induced matching with $\lvert M\rvert \le 3$ and 4-colours it by backtracking. Agrees with `imcheck -k` and with `induced_matching.py --mode edge-induced` (SAT) on all counts for $n \le 10$ (all) and $n \le 11$ (4-connected). |
+| `draw_torus.py` | Draws a toroidal triangulation (alpha line) as an SVG via a periodic Tutte embedding; `--clique` highlights a clique. Standard library only. |
 | `verify_matching_certs.py` | Independent certificate verifier (pure Python, it only reads the alpha line). It checks that $M \subseteq E(T)$, that $M$ is a matching, induced in the vertex reading, with $\lvert M\rvert \le 3$, and that the colouring is a proper 4-colouring of $T - V(M)$, or, in the edge reading, that every monochromatic edge lies in $M$. `--expect N` checks the line count. It was tested on corrupted certificates (improper colouring, wrong deleted set), which it rejects. |
 | `run_part.sh` | `generator -> tee -> imcheck -e` and `imcheck`, for one `res/mod` part. |
 | `slurm_array.sh` | Slurm array wrapper around `run_part.sh` (one task per part). |
@@ -97,4 +110,24 @@ with $|M| \le 3$):
 | 11 | 37867 | 3715/33939/1/0 | 212 | 3715/24641/9298/213 | 0 |
 | 12 | 605496 | 79207/524783/1/0 | 1505 | 79207/413495/111288/1506 | 0 |
 
-Larger orders are added to `results/summary.md` as the cluster runs finish.
+**Census on PERUN (7 Dec 2026)**: all triangulations up to $n = 15$
+(1,491,505,713 graphs at $n=15$) and 4-connected ones up to $n = 17$
+(3,699,372,970 graphs at $n=17$), all three readings. The full table is
+`results/summary.md`; every row is complete (all parts present, checked count
+= generated count). All 4-connected certificates (all three readings) were
+re-verified by `verify_matching_certs.py` with line counts
+(`results/verify/verify_summary.txt`): 0 failures.
+
+* vertex reading: every counterexample contains $K_7$ (621,038 at $n=15$);
+  none among 4-connected triangulations for $8 \le n \le 17$.
+* edge reading (= contraction without "induced"): **no counterexample** at
+  any order. $\lvert M\rvert = 3$ is needed by $K_7$-free graphs only rarely
+  (all: 1, 1, 24, 203, 2346 for $n = 11..15$; 4-connected: 1, 0, 5, 0, 2, 0, 6
+  for $n = 11..17$).
+* contract reading (induced): counterexamples at every $n \ge 8$, a falling
+  share of the 4-connected class (3/6, 23/75, 104/886, 536/9698, 2310/96049,
+  10861/875999, 52291/7500641, 268136/61256431, 1424931/482638809,
+  7785418/3699372970 for $n = 8..17$).
+
+Slurm scripts: `slurm/batch_parts.sh` (many parts per job), `slurm/submit_census.sh`,
+`slurm/submit_contract.sh`, `slurm/postprocess.sh` (merge + verification).

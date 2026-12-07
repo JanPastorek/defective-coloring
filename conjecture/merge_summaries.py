@@ -15,7 +15,7 @@ import re
 import sys
 from collections import defaultdict
 
-PAT = re.compile(r"(surftri(?:_4c)?)_n(\d+)_(\d+)of(\d+)\.(vertex|edge)\.summary\.json$")
+PAT = re.compile(r"(surftri(?:_4c)?)_n(\d+)_(\d+)of(\d+)\.(vertex|edge|contract)\.summary\.json$")
 
 
 def gen_count(path):
