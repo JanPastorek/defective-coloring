@@ -2,7 +2,7 @@
 """Write configs.txt: one flipsearch argument list per line (seed = line number + 1)."""
 SAMPLE_N = [15, 16, 17, 18, 19, 20, 22, 24, 26, 28, 30, 32, 34, 36, 38, 40]
 CLIMB_N = [15, 16, 17, 18, 19, 20, 22, 24, 26, 28, 30, 35, 40]
-BIAS = {"flat": "", "deg45": "--b4 1 --b5 0.3", "deg4": "--b4 2.5 --b5 0.5", "k5": "--bk 1.5"}
+BIAS = {"flat": "", "deg45": "--b4 1 --b5 0.3", "deg4": "--b4 2.5 --b5 0.5", "k5": "--bk 1.0 --k7free"}
 lines = []
 for n in SAMPLE_N:
     for name, b in BIAS.items():
