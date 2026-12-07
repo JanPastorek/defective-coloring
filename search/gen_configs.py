@@ -14,6 +14,11 @@ for tgt in "AVE":
         for conn in ("", "--4c"):
             tag = f"climb{tgt}_n{n}{'_4c' if conn else ''}"
             lines.append(f"{tag} --mode climb --target {tgt} --n {n} --steps 20000 --T0 2 --T1 0.05 {conn}")
+# adversarial restarts from the C_n(1,2,3)-type 6-regular triangulations, which
+# are the hardest graphs known for the edge reading (|M| = 3 for n = 3 mod 4)
+for tgt in "EV":
+    for n in [19, 23, 27, 31, 35, 39]:
+        lines.append(f"climb{tgt}_start6_n{n} --mode climb --target {tgt} --n {n} --start6 1 --steps 5000 --T0 0.5 --T1 0.05")
 with open("configs.txt", "w") as f:
     for i, l in enumerate(lines):
         f.write(" ".join(l.split()) + f" --seed {i + 1}\n")
