@@ -225,7 +225,8 @@ static int has_k7(const Tri *t) { return count_cliques(t, 7) > 0; }
  * to the vertex set `active`.  MRV branching; colours of equal defect are
  * introduced in order unless a precolouring is given. */
 static struct {
-    int n, k, d[MAXK], monocap, monoused, symm;
+    int n, k, d[MAXK], monocap, monoused, symm, induced;
+    set monoV;            /* endpoints of monochromatic edges (induced mode) */
     const set *adj;
     set colset[MAXK];
     int col[MAXN], used[MAXK], grp_prev[MAXK];
@@ -238,12 +239,16 @@ static int g_adm(int v, int c)
     int cs = POP(s);
     if (cs > G.d[c]) return 0;
     if (G.monocap >= 0 && G.monoused + cs > G.monocap) return 0;
+    if (G.induced && cs == 1) {          /* new mono edge v-u must not touch the others */
+        int u = CTZ(s);
+        if ((G.adj[v] | G.adj[u] | BIT(v) | BIT(u)) & G.monoV) return 0;
+    }
     if (G.symm && G.grp_prev[c] >= 0 && G.used[G.grp_prev[c]] == 0) return 0;
     while (s) { int u = CTZ(s); s &= s - 1; if (POP(G.adj[u] & G.colset[c]) + 1 > G.d[c]) return 0; }
     return 1;
 }
-static void g_set(int v, int c) { G.monoused += POP(G.adj[v] & G.colset[c]); G.col[v] = c; G.colset[c] |= BIT(v); G.used[c]++; }
-static void g_unset(int v) { int c = G.col[v]; G.colset[c] &= ~BIT(v); G.used[c]--; G.col[v] = -1; G.monoused -= POP(G.adj[v] & G.colset[c]); }
+static void g_set(int v, int c) { set s0 = G.adj[v] & G.colset[c]; if (G.induced && s0) G.monoV |= BIT(v) | s0; G.monoused += POP(s0); G.col[v] = c; G.colset[c] |= BIT(v); G.used[c]++; }
+static void g_unset(int v) { int c = G.col[v]; G.colset[c] &= ~BIT(v); G.used[c]--; G.col[v] = -1; set s0 = G.adj[v] & G.colset[c]; if (G.induced && s0) G.monoV &= ~(BIT(v) | s0); G.monoused -= POP(s0); }
 
 static int g_search(set unc)
 {
@@ -271,13 +276,15 @@ static int g_search(set unc)
     return 0;
 }
 /* returns 1 feasible, 0 infeasible, -1 node limit */
+static int g_induced_next = 0;   /* set to 1 right before a gsolve call: mono edges must form an induced matching */
 static int gsolve(const Tri *t, set active, int k, const int *d, int monocap, const int *pre,
                   long long limit, int *col_out, long long *nodes_out)
 {
+    int induced = g_induced_next; g_induced_next = 0;
     static set adjr[MAXN];
     memset(&G, 0, sizeof G);
     for (int v = 0; v < t->n; v++) adjr[v] = t->adj[v] & active;
-    G.n = t->n; G.k = k; G.monocap = monocap; G.adj = adjr; G.limit = limit; G.symm = (pre == NULL);
+    G.n = t->n; G.k = k; G.induced = induced; G.monocap = monocap; G.adj = adjr; G.limit = limit; G.symm = (pre == NULL);
     for (int c = 0; c < k; c++) {
         G.d[c] = d[c]; G.grp_prev[c] = -1;
         for (int c2 = c - 1; c2 >= 0; c2--) if (d[c2] == d[c]) { G.grp_prev[c] = c2; break; }
@@ -311,8 +318,26 @@ static int check_col(const Tri *t, set active, const int *d, int monocap, const 
     return monocap < 0 || mono <= monocap;
 }
 
+/* independent check: monochromatic edges of col form an induced matching of T */
+static int check_induced_mono(const Tri *t, const int *col)
+{
+    int eu[64 * 3], ev[64 * 3], m = 0;
+    for (int u = 0; u < t->n; u++) for (int i = 0; i < t->deg[u]; i++) {
+        int v = t->rot[u][i];
+        if (v > u && col[u] == col[v]) { eu[m] = u; ev[m] = v; m++; }
+    }
+    for (int a = 0; a < m; a++) for (int b = a + 1; b < m; b++) {
+        int x[2] = {eu[a], ev[a]}, y[2] = {eu[b], ev[b]};
+        for (int i = 0; i < 2; i++) for (int j = 0; j < 2; j++)
+            if (x[i] == y[j] || (t->adj[x[i]] & BIT(y[j]))) return 0;
+    }
+    return 1;
+}
+
 static const int D0111[4] = {0, 1, 1, 1}, D0000[4] = {0, 0, 0, 0}, D1111[4] = {1, 1, 1, 1};
 static long long g_limit = 200000000LL;
+static char g_target = 'A';
+#define O_target_is(ch) (g_target == (ch))
 static long long n_crosscheck = 0;
 
 static void die(const char *msg, const Tri *t)
@@ -349,6 +374,8 @@ typedef struct {
     int mv;           /* min |M| vertex reading (4 = none <= 3), -1 skipped (K7) */
     int mvwit;        /* number of witnesses at level mv (if counted) */
     int me;           /* min |M| edge reading (4 = none) */
+    int mc;           /* min |M| contraction reading: chi(T/M) <= 4, M induced (4 = none) */
+    int mcwit;
     int mewit;
     int undecided;    /* some solve hit the node limit */
 } Eval;
@@ -428,10 +455,41 @@ static int edge_level(const Tri *t, int count_wit, int *wit, int *undec)
     return 4;
 }
 
+/* contraction reading: a 4-colouring whose monochromatic edges form an induced
+ * matching of size <= k  <=>  chi(T/M) <= 4 for an induced matching M, |M| <= k */
+static int contraction_level(const Tri *t, int count_wit, int *wit, int *undec)
+{
+    int col[MAXN];
+    set all = allv(t->n);
+    for (int k = 1; k <= 3; k++) {
+        g_induced_next = 1;
+        int r = gsolve(t, all, 4, D1111, k, NULL, g_limit, col, NULL);
+        if (r < 0) (*undec)++;
+        if (r == 1) {
+            if (!check_col(t, all, D1111, k, col) || !check_induced_mono(t, col)) die("bad contraction-reading col", t);
+            *wit = 1;
+            if (count_wit) {
+                int eu[3 * MAXN], ev[3 * MAXN], m = edges_of(t, eu, ev), pre[MAXN], w = 0;
+                for (int v = 0; v < t->n; v++) pre[v] = -1;
+                for (int i = 0; i < m; i++) {
+                    pre[eu[i]] = 0; pre[ev[i]] = 0;
+                    g_induced_next = 1;
+                    if (gsolve(t, all, 4, D1111, k, pre, g_limit, NULL, NULL) == 1) w++;
+                    pre[eu[i]] = -1; pre[ev[i]] = -1;
+                }
+                *wit = w;
+            }
+            return k;
+        }
+    }
+    *wit = 0;
+    return 4;
+}
+
 static void evaluate(const Tri *t, int want_A, int want_M, int count_wit, Eval *e)
 {
     memset(e, 0, sizeof *e);
-    e->A = 1; e->mv = -1; e->me = -1;
+    e->A = 1; e->mv = -1; e->me = -1; e->mc = -1;
     e->k7 = has_k7(t);
     if (want_A) {
         e->A = decide_crosschecked(t, D0111, &e->Anodes);
@@ -442,10 +500,11 @@ static void evaluate(const Tri *t, int want_A, int want_M, int count_wit, Eval *
         int r = decide_crosschecked(t, D0000, &nn);
         if (r < 0) e->undecided++;
         e->chi4 = (r == 1); e->chiknown = 1;
-        if (r == 1) { e->mv = e->k7 ? -1 : 0; e->me = 0; }
+        if (r == 1) { e->mv = e->k7 ? -1 : 0; e->me = 0; e->mc = 0; }
         else {
             if (!e->k7) e->mv = vertex_level(t, &e->mvwit, count_wit ? 100000 : 1, &e->undecided);
-            e->me = edge_level(t, count_wit, &e->mewit, &e->undecided);
+            e->me = edge_level(t, count_wit && O_target_is('E'), &e->mewit, &e->undecided);
+            e->mc = contraction_level(t, count_wit && O_target_is('C'), &e->mcwit, &e->undecided);
         }
     }
 }
@@ -517,8 +576,8 @@ static void save_candidate(const char *why, const Tri *t, const Eval *e)
     n_cand++;
     fprintf(fcand, "%s\t", why);
     tri_print(fcand, t);
-    fprintf(fcand, "\tA=%d chi4=%d k7=%d mv=%d me=%d undecided=%d seed=%llu\n",
-            e->A, e->chi4, e->k7, e->mv, e->me, e->undecided, (unsigned long long)O.seed);
+    fprintf(fcand, "\tA=%d chi4=%d k7=%d mv=%d me=%d mc=%d undecided=%d seed=%llu\n",
+            e->A, e->chi4, e->k7, e->mv, e->me, e->mc, e->undecided, (unsigned long long)O.seed);
     fflush(fcand);
     fprintf(stderr, "CANDIDATE (%s) n=%d\n", why, t->n);
 }
@@ -527,6 +586,7 @@ static void check_candidate(const Tri *t, const Eval *e)
     if (e->A == 0) save_candidate("A_infeasible", t, e);
     if (e->mv == 4) save_candidate(O.fourc ? "V_cex_4conn" : "V_cex_K7free", t, e);
     if (e->me == 4) save_candidate("E_cex", t, e);
+    if (e->mc == 4 && !e->k7) save_candidate(O.fourc ? "C_cex_4conn" : "C_cex_K7free", t, e);
     if (e->undecided) save_candidate("undecided", t, e);
 }
 
@@ -598,7 +658,7 @@ static double energy(const Tri *t)
 
 /* -------------------------------------------------------- statistics */
 static struct {
-    long long evals, A[3], mv[6], me[6], chi4[2], k7, fourc, mind[8], undec;
+    long long evals, A[3], mv[6], me[6], mc[6], mck7[6], chi4[2], k7, fourc, mind[8], undec;
     long long Anodes_max; double Anodes_sum;
 } ST;
 static void stat_add(const Tri *t, const Eval *e)
@@ -607,6 +667,8 @@ static void stat_add(const Tri *t, const Eval *e)
     ST.A[e->A + 1]++;
     ST.mv[e->mv + 1]++;
     ST.me[e->me + 1]++;
+    ST.mc[e->mc + 1]++;
+    if (e->k7) ST.mck7[e->mc + 1]++;
     if (e->chiknown) ST.chi4[e->chi4]++;
     ST.k7 += e->k7;
     int md = MAXN; for (int u = 0; u < t->n; u++) if (t->deg[u] < md) md = t->deg[u];
@@ -622,6 +684,7 @@ static void stat_print(FILE *f, double secs)
                "\"chi_le_4\":%lld,\"chi_ge_5\":%lld,\"contains_K7\":%lld,"
                "\"vertex_minM\":{\"skipped_K7\":%lld,\"0\":%lld,\"1\":%lld,\"2\":%lld,\"3\":%lld,\"none\":%lld},"
                "\"edge_minM\":{\"0\":%lld,\"1\":%lld,\"2\":%lld,\"3\":%lld,\"none\":%lld},"
+               "\"contraction_minM\":{\"0\":%lld,\"1\":%lld,\"2\":%lld,\"3\":%lld,\"none\":%lld,\"none_containing_K7\":%lld},"
                "\"min_degree\":{\"3\":%lld,\"4\":%lld,\"5\":%lld,\"6\":%lld},"
                "\"A_nodes_mean\":%.2f,\"A_nodes_max\":%lld,\"undecided\":%lld,\"candidates\":%lld,"
                "\"crosschecks\":%lld,\"seconds\":%.1f}\n",
@@ -629,6 +692,7 @@ static void stat_print(FILE *f, double secs)
             ST.A[1], ST.A[2], ST.A[0], ST.chi4[1], ST.chi4[0], ST.k7,
             ST.mv[0], ST.mv[1], ST.mv[2], ST.mv[3], ST.mv[4], ST.mv[5],
             ST.me[1], ST.me[2], ST.me[3], ST.me[4], ST.me[5],
+            ST.mc[1], ST.mc[2], ST.mc[3], ST.mc[4], ST.mc[5], ST.mck7[5],
             ST.mind[3], ST.mind[4], ST.mind[5], ST.mind[6],
             ST.evals ? ST.Anodes_sum / ST.evals : 0.0, ST.Anodes_max, ST.undec, n_cand, n_crosscheck, secs);
 }
@@ -671,8 +735,8 @@ static double score(const Tri *t, Eval *e)
         return rigidity_A(t) + 0.01 * log1p((double)e->Anodes);
     }
     evaluate(t, 0, 1, 1, e);
-    int lev = (O.target == 'V') ? e->mv : e->me;
-    int wit = (O.target == 'V') ? e->mvwit : e->mewit;
+    int lev = (O.target == 'V') ? e->mv : (O.target == 'C') ? e->mc : e->me;
+    int wit = (O.target == 'V') ? e->mvwit : (O.target == 'C') ? e->mcwit : e->mewit;
     if (lev == 4) return 1e9;
     if (lev < 0) return -1e9;                    /* contains K7 (excluded) */
     if (lev == 0) return rigidity_4(t);
@@ -705,7 +769,7 @@ static void run_climb(void)
         Eval eb; double sb = score(&best, &eb);
         printf("best\t%d\t%c\t%.3f\t", r, O.target, sb);
         tri_print(stdout, &best);
-        printf("\tA=%d chi4=%d mv=%d(%d) me=%d(%d) 4c=%d rigA=%d,%d,%d,%d\n", eb.A, eb.chi4, eb.mv, eb.mvwit, eb.me, eb.mewit, full_4conn(&best),
+        printf("\tA=%d chi4=%d mv=%d(%d) me=%d(%d) mc=%d(%d) 4c=%d rigA=%d,%d,%d,%d\n", eb.A, eb.chi4, eb.mv, eb.mvwit, eb.me, eb.mewit, eb.mc, eb.mcwit, full_4conn(&best),
                rigA_last[0], rigA_last[1], rigA_last[2], rigA_last[3]);
         fflush(stdout);
         if (sb > gbest) gbest = sb;
@@ -751,7 +815,7 @@ static void run_sixreg(void)
                 stat_add(&t, &e);
                 check_candidate(&t, &e);
                 if (!e.chi4 || O.rows) {
-                    printf("sixreg\tn=%d\ta=%d b=%d c=%d\tA=%d chi4=%d k7=%d mv=%d me=%d 4c=%d\t", n, a, b, c, e.A, e.chi4, e.k7, e.mv, e.me, !sep_triangles(&t, 1));
+                    printf("sixreg\tn=%d\ta=%d b=%d c=%d\tA=%d chi4=%d k7=%d mv=%d me=%d mc=%d 4c=%d\t", n, a, b, c, e.A, e.chi4, e.k7, e.mv, e.me, e.mc, !sep_triangles(&t, 1));
                     tri_print(stdout, &t); putchar('\n');
                 }
             }
@@ -778,6 +842,7 @@ static void run_stdin(void)
             if (*p == ',') p++;
         }
         if (!tri_check(&t)) bad++;
+        if (O.fourc && (sep_triangles(&t, 1) || !full_4conn(&t))) continue;
         Eval e;
         evaluate(&t, 1, 1, 0, &e);
         stat_add(&t, &e);
@@ -816,9 +881,10 @@ int main(int argc, char **argv)
     }
     if (O.n < 7 || O.n > 63) { fprintf(stderr, "--n must be in 7..63\n"); return 2; }
     if (O.nmin == 0) O.nmin = O.n;
+    g_target = O.target;
     rng_s ^= O.seed * 0x9E3779B97F4A7C15ULL; if (!rng_s) rng_s = 1;
     for (int i = 0; i < 10; i++) rnd();
-    if (O.target == 'V' && !strcmp(O.mode, "climb")) O.k7free = 1;
+    if ((O.target == 'V' || O.target == 'C') && !strcmp(O.mode, "climb")) O.k7free = 1;
     char path[600];
     snprintf(path, sizeof path, "%s.cand.txt", O.out);
     fcand = fopen(path, "a");

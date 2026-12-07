@@ -7,6 +7,17 @@ This directory searches for counterexamples at orders the exhaustive census does
   * **V** (vertex): some induced matching $M$ with $|M| \le 3$ has $\chi(T - V(M)) \le 4$. $K_7$ and every $T \supseteq K_7$ are counterexamples, so V is searched among $K_7$-free and among 4-connected $T$.
   * **E** (edge): some matching $M$ with $|M| \le 3$ has $\chi(T - E(M)) \le 4$. Equivalently, $T$ has a 4-colouring whose monochromatic edges form a matching of at most 3 edges.
 
+**Update (Jan's correction): the matching conjecture contracts the edges of $M$, so it asks for $\chi(T/M) \le 4$.** A colouring of $T/M$ lifts to a 4-colouring of $T$ whose only monochromatic edges are the edges of $M$. Conversely, a colouring whose monochromatic edges form a matching $M'$ is a proper colouring of $T/M'$. This gives two cases:
+* **$M$ not required to be induced.** The statement is exactly the edge reading **E** below, so every E result applies unchanged.
+* **$M$ induced (target `C`, `contraction_minM`).** The statement says some 4-colouring has monochromatic edges forming an *induced* matching of size $\le 3$. This is **false already for 4-connected triangulations at $n = 8$**. On the full census, the counterexamples are:
+
+| | $n=7$ | $8$ | $9$ | $10$ | $11$ | $12$ |
+|---|---|---|---|---|---|---|
+| all triangulations (containing $K_7$) | 1 (1) | 4 (1) | 50 (5) | 646 (28) | 7710 (212) | 83302 (1505) |
+| 4-connected | 1 | 3 | 23 | 104 | 536 | 2310 |
+
+These counts match the exhaustive counts from the 4-connected-generator thread (`induced_matching.py --mode edge-induced`) for $n \le 11$, the orders where both were computed.
+
 **Everything here is sampling evidence for the orders and distributions named. It is not a proof, and it is not an exhaustive census.**
 
 ## Tools
