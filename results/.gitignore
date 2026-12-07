@@ -10,3 +10,5 @@ raw/surftri_n1[5-9]_*.vertex.cex.txt
 raw/surftri_4c_n1[5-9]_*.contract.cex.txt
 verify/*.out
 verify/jobs.txt
+compare4c/n*/
+compare4c/reducible_n*/
