@@ -110,7 +110,9 @@ colorings travel on `#@` comment lines), so the input hash and the independent
 verification are unchanged. The manifests add `method`, `stage_counts` (how
 many colorings came from each stage) and `exact_fallback`. On the $n \le 13$
 census no pair needed the exact solver, and the whole run including
-generation took 95 CPU seconds for $n = 13$ (see `fastcolor/README.md`).
+generation took 76 CPU seconds for $n = 13$. The same run certifies
+$n = 14$ (117,839,254 triangulations) in about 1,000 CPU seconds, so
+$n_0 = 14$ for all three vectors (see `fastcolor/README.md`).
 
 `--solver dfs` uses the exact backtracking solver `census/dcsolve.c` instead
 (compiled automatically into `census/build/`). It never stops undecided unless
@@ -153,6 +155,7 @@ largest $n$ with all orders $7,\dots,n$ certified.
 MAXN=10 census/reproduce_small.sh
 SOLVER=dfs MAXN=12 census/reproduce_small.sh   # about 1.5 minutes on 4 cores
 METHOD=inherit MAXN=13 SHARDS=4 census/reproduce_small.sh   # about 5.5 minutes on 4 cores, verification included
+METHOD=inherit MINN=14 MAXN=14 SHARDS=8 census/reproduce_small.sh   # n = 14: roughly 35 minutes on 4 cores (estimate), verification included
 ```
 
 This is also what CI runs on every push.

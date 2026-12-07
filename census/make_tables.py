@@ -93,7 +93,10 @@ def summarize(mans, ver):
     cpu = defaultdict(float)
     seen = set()
     for m in mans:
-        key = (m["order"], m["shard"], m["input_sha256"], m["finished_utc"])
+        # one run writes one manifest per vector, seconds apart, with the
+        # same wall and CPU times; key on those, not on finished_utc
+        key = (m["order"], m["shard"], m["input_sha256"], m.get("method", "exact"),
+               m["wall_time_s"], m["cpu_time_s_all_defects"])
         if key not in seen:
             seen.add(key)
             cpu[m["order"]] += m["cpu_time_s_all_defects"]
