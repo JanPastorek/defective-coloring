@@ -1,82 +1,98 @@
-# Defective Coloring
+# Defective coloring of toroidal graphs: computations
 
-This repository contains the paper-specific code and the `surftri` sources used to generate the triangulation inputs for the experiments on defective coloring.
+This repository holds the code behind the computational part of the paper
+*Four-color defective colorings of toroidal graphs*: an exhaustive check that
+every triangulation of the torus in the `surftri` census, up to a given order,
+admits a $(d_1,\dots,d_k)$-coloring for the defect vectors studied in the paper.
 
-## Included files
+A $(d_1,\dots,d_k)$-coloring of $G$ is a map $\varphi: V(G) \to [k]$ with
+$\Delta(G[\varphi^{-1}(i)]) \le d_i$ for every $i \in [k]$.
 
-- `defectColorability.py`: CP-SAT checker for mixed-defect colorability on triangulations.
-- `DefectColorability.ipynb`: notebook version of the same formulation and small exploratory checks.
-- `surftri/`: the source and support files needed to compile `surftri` locally.
+## Layout
 
-## Excluded files
-
-Large generated artifacts are not checked in:
-
-- `torus_triangulations_*.txt`
-- `torus_counts_*.txt`
-- `checkpoint.json`
-- `infeasible.jsonl`
-- solver logs and other transient outputs
-
-Generate the triangulation lists locally with `surftri`, then place the resulting `torus_triangulations_n*.txt` files in the repository root before running the checker.
+| Path | Purpose |
+| --- | --- |
+| `census/dc_core.py` | strict parser for `surftri -a` output and the CP-SAT 0–1 feasibility model |
+| `census/run_census.py` | runs the model on a stream of triangulations; writes certificates and a manifest per defect vector |
+| `census/verify_certificates.py` | independent checker (standard library only) for the certificates |
+| `census/reproduce_small.sh` | builds `surftri`, runs $7 \le n \le$ `MAXN` (default 10) and verifies everything |
+| `tests/` | unit and end-to-end tests (`python -m pytest tests`) |
+| `surftri/` | sources of `surftri` 0.989 by Thom Sulanke |
+| `DefectColorability.ipynb` | exploratory notebook |
 
 ## Requirements
 
-- Python 3.10+ with `networkx`, `matplotlib`, and `ortools`
-- A C compiler such as `gcc`
-- `make`
+- Python 3.10+ with `pip install -r requirements.txt` (OR-Tools, NetworkX)
+- `gcc` and `make` to build `surftri`
 
-Install the Python dependencies with:
+## Generating the triangulations
 
 ```bash
-pip install -r requirements.txt
+cd surftri && make surftri
+./surftri -a 12 1 > torus_triangulations_n12.txt      # all 605496 torus triangulations on 12 vertices
+./surftri -v -u 14 1                                    # count only (-u writes no graphs)
+./surftri -a 14 1 17/200                                # part 17 of 200 of the n = 14 census
 ```
 
-## Build `surftri`
+`-a` selects the ASCII output that the checker reads, `1` is the genus of the
+torus, and the optional `res/mod` argument splits the census into disjoint parts
+whose union is the whole census. Do not use `-u` (it suppresses the output) or
+`-p` (it generates general maps, not triangulations). The ASCII code labels
+vertices by letters, so it supports at most 26 vertices.
 
-Compile the generator from the `surftri/` directory:
+Census sizes reported by `surftri -v -u n 1`:
+
+| $n$ | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| triangulations | 1 | 7 | 112 | 2109 | 37867 | 605496 | 8778329 | 117839254 |
+
+## Running the checker
+
+`run_census.py` reads the graphs from a file or a pipe, so large orders never
+need to be stored:
 
 ```bash
 cd surftri
-make
+./surftri -a 12 1 0/4 | python ../census/run_census.py --order 12 --shard 0/4 \
+    --source-cmd "surftri -a 12 1 0/4" \
+    --defects 0,1,1,1 0,0,1,2 0,0,0,3 --out-dir ../results --jobs 8
 ```
 
-The build produces a `surftri` binary in that directory.
+For every defect vector it writes, under `results/n<order>/d<defects>/`:
 
-## Generate triangulations
+- `shardRRRR-MMMM.cert.gz`: one line per input graph, in input order, giving the
+  color of each vertex as a digit string (`-` when no coloring was found);
+- `shardRRRR-MMMM.json`: manifest with the `surftri` command, SHA-256 of the
+  input lines, the number of graphs, the numbers of `FEASIBLE`, `INFEASIBLE`
+  and `UNKNOWN` results, wall and CPU time, the solver parameters, and the
+  Python, OR-Tools, NetworkX and git versions;
+- `shardRRRR-MMMM.nonfeasible.jsonl`: every graph whose final status is not
+  `FEASIBLE`.
 
-The paper workflow uses `surftri` to enumerate triangulations, then feeds those files into the CP-SAT checker.
+Each solve uses one CP-SAT worker and a time limit (`--time-limit`, default
+30 s). A solve that ends `UNKNOWN` is retried once with `--retry-time-limit`
+(default 600 s). `UNKNOWN` is always reported as its own count and is never
+treated as a proof of non-colorability. The exit status is 0 only if every
+graph received a coloring for every defect vector.
 
-Example for toroidal triangulations:
+## Verifying the certificates
+
+`verify_certificates.py` does not import OR-Tools, NetworkX or any code from the
+checker. Feed it the same `surftri` stream:
 
 ```bash
 cd surftri
-./surftri -v -u -pc1 14 1 > ../torus_triangulations_n14.txt
+./surftri -a 12 1 0/4 | python -I ../census/verify_certificates.py ../results/n12/d*/shard0000-0004.json
 ```
 
-Repeat with the desired number of vertices and surface parameters. The checker script expects files named like `torus_triangulations_n7.txt` through `torus_triangulations_n14.txt` in the repository root.
+It confirms the input hash, the graph count, the certificate hash, that every
+graph is simple with $|E| = 3|V|$, and that every coloring satisfies
+$\Delta(G[\varphi^{-1}(i)]) \le d_i$. It exits non-zero on any failure.
 
-## Run the checker
-
-From the repository root:
+## Quick reproduction
 
 ```bash
-python defectColorability.py
+MAXN=10 census/reproduce_small.sh
 ```
 
-The script:
-
-- loads or creates `checkpoint.json`
-- writes infeasible instances to `infeasible.jsonl`
-- appends runtime information to `solver.log`
-- resumes from the latest processed line when rerun
-
-By default it checks `(0,0,1,2)`-defective colorability for triangulations with 7 to 14 vertices.
-
-## Notebook
-
-Open `DefectColorability.ipynb` in Jupyter or VS Code. The notebook mirrors the same formulation and examples, and it expects the triangulation files to be available locally in the working directory.
-
-## Paper note
-
-The computational claim in the paper is based on exhaustive checks of the generated triangulations up to 14 vertices for the defect patterns discussed above.
+This is also what CI runs on every push.
