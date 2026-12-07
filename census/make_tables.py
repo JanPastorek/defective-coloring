@@ -10,6 +10,8 @@ Writes
   <out>/census_table.tex                table of counts, statuses and times
   <out>/computational_proposition.tex   statement with n_0 filled in
   <out>/ortools_citation.bib            versioned software reference
+  <out>/census_methods.tex              sentence naming the solvers and limits that
+                                        produced the archived manifests
 
 A pair (n, defect vector) is *certified* when its shards are exactly
 0/M, ..., (M-1)/M for one M, the total graph count equals the surftri census
@@ -81,6 +83,7 @@ def summarize(mans, ver):
             "versions": sorted({json.dumps({k: v for k, v in m["versions"].items()
                                             if k in ("python", "ortools", "networkx", "git_commit")},
                                            sort_keys=True) for m in ms}),
+            "solvers": sorted({m.get("solver", "cpsat") for m in ms}),
             "time_limit_s": sorted({m["time_limit_s"] for m in ms}),
             "retry_time_limit_s": sorted({m["retry_time_limit_s"] for m in ms}),
         })
@@ -157,7 +160,8 @@ def main(argv=None):
             f.write("% No defect vector is certified yet; see summary.json.\n")
         else:
             common = min(n0[d] for d in cert)
-            parts = ", ".join(f"a ${vec(d)}$-coloring" for d in cert)
+            items = [f"a ${vec(d)}$-coloring" for d in cert]
+            parts = items[0] if len(items) == 1 else ", ".join(items[:-1]) + " and " + items[-1]
             f.write("\\begin{proposition}[computational]\\label{prop:census}\n"
                     f"Every triangulation of the torus on at most ${common}$ vertices in the "
                     "\\texttt{surftri} census (Table~\\ref{tab:census}) admits " + parts + ".\n"
@@ -166,8 +170,31 @@ def main(argv=None):
             if any(n0[d] != common for d in cert):
                 f.write("% Per-vector n_0: " + ", ".join(f"{vec(d)}: {n0[d]}" for d in cert) + "\n")
 
+    # ---- methods sentence (solvers actually used in the manifests) ----
+    used = sorted({m.get("solver", "cpsat") for m in mans})
+    parts = []
+    if "dfs" in used:
+        nl = sorted({(m.get("solver_detail") or {}).get("node_limit", 0) for m in mans
+                     if m.get("solver") == "dfs"})
+        lim = ("without a node limit, so it never stops undecided" if nl == [0]
+               else "with node limit(s) " + ", ".join(map(str, nl)))
+        parts.append("an exact backtracking search (\\texttt{census/dcsolve.c}) that branches on a "
+                     "vertex with the fewest admissible colors and breaks the symmetry between colors "
+                     "of equal defect; it was run " + lim)
+    if "cpsat" in used:
+        tl = sorted({m["time_limit_s"] for m in mans if m.get("solver", "cpsat") == "cpsat"})
+        rl = sorted({m["retry_time_limit_s"] for m in mans if m.get("solver", "cpsat") == "cpsat"})
+        orv = sorted({m["versions"]["ortools"] for m in mans if m.get("solver", "cpsat") == "cpsat"})
+        parts.append("the system \\eqref{eq:onecolor}--\\eqref{eq:binary} solved by CP-SAT "
+                     f"\\cite{{ortools_cpsat}} (OR-Tools {', '.join(orv)}) with one search worker, a time "
+                     f"limit of {'/'.join(f'{t:g}' for t in tl)}\\,s and a second attempt with "
+                     f"{'/'.join(f'{t:g}' for t in rl)}\\,s for undecided instances")
+    with open(os.path.join(a.out, "census_methods.tex"), "w") as f:
+        f.write("The instances in \\cref{tab:census} were decided by " + "; and ".join(parts) + ".\n")
+
     # ---- citation ----
-    orv = sorted({json.loads(v)["ortools"] for r in rows for v in r["versions"]})
+    orv = sorted({json.loads(v)["ortools"] for r in rows for v in r["versions"]
+                  if "cpsat" in r["solvers"]}) or ["(not used)"]
     with open(os.path.join(a.out, "ortools_citation.bib"), "w") as f:
         f.write("@software{ortools_cpsat,\n"
                 "  author  = {Perron, Laurent and Didier, Fr{\\'e}d{\\'e}ric},\n"

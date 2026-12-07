@@ -49,6 +49,12 @@ def _work(item):
     idx, line = item
     adj = parse_surftri_ascii(line, genus=_CFG["genus"])
     out = []
+    if _CFG["solver"] == "dfs":
+        from dc_fast import solve as dfs_solve
+        for d in _CFG["defects"]:
+            st, col = dfs_solve(adj, d, _CFG["node_limit"])
+            out.append((st, "".join(map(str, col)) if col else None, False))
+        return idx, line, out
     for d in _CFG["defects"]:
         st, col = solve(adj, d, _CFG["time_limit"])
         retried = False
@@ -94,6 +100,10 @@ def main(argv=None):
     ap.add_argument("--time-limit", type=float, default=30.0, help="CP-SAT limit per solve (s)")
     ap.add_argument("--retry-time-limit", type=float, default=600.0,
                     help="second attempt for UNKNOWN results (s); <= time-limit disables")
+    ap.add_argument("--solver", choices=["cpsat", "dfs"], default="cpsat",
+                    help="cpsat: 0-1 model with CP-SAT; dfs: exact backtracking (census/dcsolve.c)")
+    ap.add_argument("--node-limit", type=int, default=0,
+                    help="dfs only: search-node limit per solve, 0 = none (exhaustive)")
     ap.add_argument("--jobs", type=int, default=os.cpu_count() or 1)
     ap.add_argument("--chunksize", type=int, default=200)
     a = ap.parse_args(argv)
@@ -127,7 +137,8 @@ def main(argv=None):
     retried = {d: 0 for d in defects}
     t0 = time.time()
     cfg = {"defects": defects, "time_limit": a.time_limit,
-           "retry_time_limit": a.retry_time_limit, "genus": a.genus}
+           "retry_time_limit": a.retry_time_limit, "genus": a.genus,
+           "solver": a.solver, "node_limit": a.node_limit}
     with Pool(a.jobs, initializer=_init, initargs=(cfg,)) as pool:
         for idx, line, out in pool.imap(_work, items(), chunksize=a.chunksize):
             for d, (st, col, rt) in zip(defects, out):
@@ -142,6 +153,12 @@ def main(argv=None):
     cpu = ru_s.ru_utime + ru_s.ru_stime + ru_c.ru_utime + ru_c.ru_stime
 
     ver = versions()
+    if a.solver == "dfs":
+        from dc_fast import source_sha256
+        solver_detail = {"source": "census/dcsolve.c", "source_sha256": source_sha256(),
+                         "node_limit": a.node_limit}
+    else:
+        solver_detail = {"time_limit_s": a.time_limit, "retry_time_limit_s": a.retry_time_limit}
     for d in defects:
         certs[d].close()
         nonf[d].close()
@@ -158,6 +175,8 @@ def main(argv=None):
             "cert_file": os.path.basename(paths[d] + ".cert.gz"),
             "cert_sha256_uncompressed": cert_hash,
             "time_limit_s": a.time_limit, "retry_time_limit_s": a.retry_time_limit,
+            "solver": a.solver,
+            "solver_detail": solver_detail,
             "cpsat_workers_per_solve": 1, "jobs": a.jobs,
             "wall_time_s": round(wall, 2),
             "cpu_time_s_all_defects": round(cpu, 2),

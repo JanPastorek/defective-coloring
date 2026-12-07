@@ -11,3 +11,4 @@ results/
 surftri/surftri
 surftri/surftri_s
 *.o
+census/build/
