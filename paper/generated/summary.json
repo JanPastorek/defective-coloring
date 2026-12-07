@@ -1,0 +1,1201 @@
+{
+ "rows": [
+  {
+   "n": 7,
+   "defects": [
+    0,
+    0,
+    0,
+    3
+   ],
+   "shards": 1,
+   "complete_shard_set": true,
+   "graphs": 1,
+   "census_size": 1,
+   "FEASIBLE": 1,
+   "INFEASIBLE": 0,
+   "UNKNOWN": 0,
+   "retried_after_unknown": 0,
+   "verified": true,
+   "certified": true,
+   "wall_time_s_sum": 0.1,
+   "source_cmds": [
+    "surftri -a 7 1 0/1"
+   ],
+   "input_sha256": {
+    "0/1": "19faf96f30cf0716ef8d8f268b8d2afa448dc9ffcb46394ae0d691428208f778"
+   },
+   "versions": [
+    "{\"git_commit\": \"\", \"networkx\": \"3.6.1\", \"ortools\": \"9.15.6755\", \"python\": \"3.11.13\"}"
+   ],
+   "time_limit_s": [
+    30.0
+   ],
+   "retry_time_limit_s": [
+    600.0
+   ]
+  },
+  {
+   "n": 7,
+   "defects": [
+    0,
+    0,
+    1,
+    2
+   ],
+   "shards": 1,
+   "complete_shard_set": true,
+   "graphs": 1,
+   "census_size": 1,
+   "FEASIBLE": 1,
+   "INFEASIBLE": 0,
+   "UNKNOWN": 0,
+   "retried_after_unknown": 0,
+   "verified": true,
+   "certified": true,
+   "wall_time_s_sum": 0.1,
+   "source_cmds": [
+    "surftri -a 7 1 0/1"
+   ],
+   "input_sha256": {
+    "0/1": "19faf96f30cf0716ef8d8f268b8d2afa448dc9ffcb46394ae0d691428208f778"
+   },
+   "versions": [
+    "{\"git_commit\": \"\", \"networkx\": \"3.6.1\", \"ortools\": \"9.15.6755\", \"python\": \"3.11.13\"}"
+   ],
+   "time_limit_s": [
+    30.0
+   ],
+   "retry_time_limit_s": [
+    600.0
+   ]
+  },
+  {
+   "n": 7,
+   "defects": [
+    0,
+    1,
+    1,
+    1
+   ],
+   "shards": 1,
+   "complete_shard_set": true,
+   "graphs": 1,
+   "census_size": 1,
+   "FEASIBLE": 1,
+   "INFEASIBLE": 0,
+   "UNKNOWN": 0,
+   "retried_after_unknown": 0,
+   "verified": true,
+   "certified": true,
+   "wall_time_s_sum": 0.1,
+   "source_cmds": [
+    "surftri -a 7 1 0/1"
+   ],
+   "input_sha256": {
+    "0/1": "19faf96f30cf0716ef8d8f268b8d2afa448dc9ffcb46394ae0d691428208f778"
+   },
+   "versions": [
+    "{\"git_commit\": \"\", \"networkx\": \"3.6.1\", \"ortools\": \"9.15.6755\", \"python\": \"3.11.13\"}"
+   ],
+   "time_limit_s": [
+    30.0
+   ],
+   "retry_time_limit_s": [
+    600.0
+   ]
+  },
+  {
+   "n": 8,
+   "defects": [
+    0,
+    0,
+    0,
+    3
+   ],
+   "shards": 1,
+   "complete_shard_set": true,
+   "graphs": 7,
+   "census_size": 7,
+   "FEASIBLE": 7,
+   "INFEASIBLE": 0,
+   "UNKNOWN": 0,
+   "retried_after_unknown": 0,
+   "verified": true,
+   "certified": true,
+   "wall_time_s_sum": 0.1,
+   "source_cmds": [
+    "surftri -a 8 1 0/1"
+   ],
+   "input_sha256": {
+    "0/1": "654b6b95d38f01a76f67f457ff43ce77cb09fab5c6d3fed32e3020d275a53246"
+   },
+   "versions": [
+    "{\"git_commit\": \"\", \"networkx\": \"3.6.1\", \"ortools\": \"9.15.6755\", \"python\": \"3.11.13\"}"
+   ],
+   "time_limit_s": [
+    30.0
+   ],
+   "retry_time_limit_s": [
+    600.0
+   ]
+  },
+  {
+   "n": 8,
+   "defects": [
+    0,
+    0,
+    1,
+    2
+   ],
+   "shards": 1,
+   "complete_shard_set": true,
+   "graphs": 7,
+   "census_size": 7,
+   "FEASIBLE": 7,
+   "INFEASIBLE": 0,
+   "UNKNOWN": 0,
+   "retried_after_unknown": 0,
+   "verified": true,
+   "certified": true,
+   "wall_time_s_sum": 0.1,
+   "source_cmds": [
+    "surftri -a 8 1 0/1"
+   ],
+   "input_sha256": {
+    "0/1": "654b6b95d38f01a76f67f457ff43ce77cb09fab5c6d3fed32e3020d275a53246"
+   },
+   "versions": [
+    "{\"git_commit\": \"\", \"networkx\": \"3.6.1\", \"ortools\": \"9.15.6755\", \"python\": \"3.11.13\"}"
+   ],
+   "time_limit_s": [
+    30.0
+   ],
+   "retry_time_limit_s": [
+    600.0
+   ]
+  },
+  {
+   "n": 8,
+   "defects": [
+    0,
+    1,
+    1,
+    1
+   ],
+   "shards": 1,
+   "complete_shard_set": true,
+   "graphs": 7,
+   "census_size": 7,
+   "FEASIBLE": 7,
+   "INFEASIBLE": 0,
+   "UNKNOWN": 0,
+   "retried_after_unknown": 0,
+   "verified": true,
+   "certified": true,
+   "wall_time_s_sum": 0.1,
+   "source_cmds": [
+    "surftri -a 8 1 0/1"
+   ],
+   "input_sha256": {
+    "0/1": "654b6b95d38f01a76f67f457ff43ce77cb09fab5c6d3fed32e3020d275a53246"
+   },
+   "versions": [
+    "{\"git_commit\": \"\", \"networkx\": \"3.6.1\", \"ortools\": \"9.15.6755\", \"python\": \"3.11.13\"}"
+   ],
+   "time_limit_s": [
+    30.0
+   ],
+   "retry_time_limit_s": [
+    600.0
+   ]
+  },
+  {
+   "n": 9,
+   "defects": [
+    0,
+    0,
+    0,
+    3
+   ],
+   "shards": 1,
+   "complete_shard_set": true,
+   "graphs": 112,
+   "census_size": 112,
+   "FEASIBLE": 112,
+   "INFEASIBLE": 0,
+   "UNKNOWN": 0,
+   "retried_after_unknown": 0,
+   "verified": true,
+   "certified": true,
+   "wall_time_s_sum": 1.2,
+   "source_cmds": [
+    "surftri -a 9 1 0/1"
+   ],
+   "input_sha256": {
+    "0/1": "904b3fff79ee53ebe5d68bcbf06adbb80ab8f4d3a94b7926e8bf809f03b1a55e"
+   },
+   "versions": [
+    "{\"git_commit\": \"\", \"networkx\": \"3.6.1\", \"ortools\": \"9.15.6755\", \"python\": \"3.11.13\"}"
+   ],
+   "time_limit_s": [
+    30.0
+   ],
+   "retry_time_limit_s": [
+    600.0
+   ]
+  },
+  {
+   "n": 9,
+   "defects": [
+    0,
+    0,
+    1,
+    2
+   ],
+   "shards": 1,
+   "complete_shard_set": true,
+   "graphs": 112,
+   "census_size": 112,
+   "FEASIBLE": 112,
+   "INFEASIBLE": 0,
+   "UNKNOWN": 0,
+   "retried_after_unknown": 0,
+   "verified": true,
+   "certified": true,
+   "wall_time_s_sum": 1.2,
+   "source_cmds": [
+    "surftri -a 9 1 0/1"
+   ],
+   "input_sha256": {
+    "0/1": "904b3fff79ee53ebe5d68bcbf06adbb80ab8f4d3a94b7926e8bf809f03b1a55e"
+   },
+   "versions": [
+    "{\"git_commit\": \"\", \"networkx\": \"3.6.1\", \"ortools\": \"9.15.6755\", \"python\": \"3.11.13\"}"
+   ],
+   "time_limit_s": [
+    30.0
+   ],
+   "retry_time_limit_s": [
+    600.0
+   ]
+  },
+  {
+   "n": 9,
+   "defects": [
+    0,
+    1,
+    1,
+    1
+   ],
+   "shards": 1,
+   "complete_shard_set": true,
+   "graphs": 112,
+   "census_size": 112,
+   "FEASIBLE": 112,
+   "INFEASIBLE": 0,
+   "UNKNOWN": 0,
+   "retried_after_unknown": 0,
+   "verified": true,
+   "certified": true,
+   "wall_time_s_sum": 1.2,
+   "source_cmds": [
+    "surftri -a 9 1 0/1"
+   ],
+   "input_sha256": {
+    "0/1": "904b3fff79ee53ebe5d68bcbf06adbb80ab8f4d3a94b7926e8bf809f03b1a55e"
+   },
+   "versions": [
+    "{\"git_commit\": \"\", \"networkx\": \"3.6.1\", \"ortools\": \"9.15.6755\", \"python\": \"3.11.13\"}"
+   ],
+   "time_limit_s": [
+    30.0
+   ],
+   "retry_time_limit_s": [
+    600.0
+   ]
+  },
+  {
+   "n": 10,
+   "defects": [
+    0,
+    0,
+    0,
+    3
+   ],
+   "shards": 1,
+   "complete_shard_set": true,
+   "graphs": 2109,
+   "census_size": 2109,
+   "FEASIBLE": 2109,
+   "INFEASIBLE": 0,
+   "UNKNOWN": 0,
+   "retried_after_unknown": 0,
+   "verified": true,
+   "certified": true,
+   "wall_time_s_sum": 2.1,
+   "source_cmds": [
+    "surftri -a 10 1 0/1"
+   ],
+   "input_sha256": {
+    "0/1": "da25ba4b447b8941e7888973df09d7503fefc7e95dd07c41370e75e75d5f40cc"
+   },
+   "versions": [
+    "{\"git_commit\": \"\", \"networkx\": \"3.6.1\", \"ortools\": \"9.15.6755\", \"python\": \"3.11.13\"}"
+   ],
+   "time_limit_s": [
+    30.0
+   ],
+   "retry_time_limit_s": [
+    600.0
+   ]
+  },
+  {
+   "n": 10,
+   "defects": [
+    0,
+    0,
+    1,
+    2
+   ],
+   "shards": 1,
+   "complete_shard_set": true,
+   "graphs": 2109,
+   "census_size": 2109,
+   "FEASIBLE": 2109,
+   "INFEASIBLE": 0,
+   "UNKNOWN": 0,
+   "retried_after_unknown": 0,
+   "verified": true,
+   "certified": true,
+   "wall_time_s_sum": 2.1,
+   "source_cmds": [
+    "surftri -a 10 1 0/1"
+   ],
+   "input_sha256": {
+    "0/1": "da25ba4b447b8941e7888973df09d7503fefc7e95dd07c41370e75e75d5f40cc"
+   },
+   "versions": [
+    "{\"git_commit\": \"\", \"networkx\": \"3.6.1\", \"ortools\": \"9.15.6755\", \"python\": \"3.11.13\"}"
+   ],
+   "time_limit_s": [
+    30.0
+   ],
+   "retry_time_limit_s": [
+    600.0
+   ]
+  },
+  {
+   "n": 10,
+   "defects": [
+    0,
+    1,
+    1,
+    1
+   ],
+   "shards": 1,
+   "complete_shard_set": true,
+   "graphs": 2109,
+   "census_size": 2109,
+   "FEASIBLE": 2109,
+   "INFEASIBLE": 0,
+   "UNKNOWN": 0,
+   "retried_after_unknown": 0,
+   "verified": true,
+   "certified": true,
+   "wall_time_s_sum": 2.1,
+   "source_cmds": [
+    "surftri -a 10 1 0/1"
+   ],
+   "input_sha256": {
+    "0/1": "da25ba4b447b8941e7888973df09d7503fefc7e95dd07c41370e75e75d5f40cc"
+   },
+   "versions": [
+    "{\"git_commit\": \"\", \"networkx\": \"3.6.1\", \"ortools\": \"9.15.6755\", \"python\": \"3.11.13\"}"
+   ],
+   "time_limit_s": [
+    30.0
+   ],
+   "retry_time_limit_s": [
+    600.0
+   ]
+  },
+  {
+   "n": 11,
+   "defects": [
+    0,
+    0,
+    0,
+    3
+   ],
+   "shards": 1,
+   "complete_shard_set": true,
+   "graphs": 37867,
+   "census_size": 37867,
+   "FEASIBLE": 37867,
+   "INFEASIBLE": 0,
+   "UNKNOWN": 0,
+   "retried_after_unknown": 0,
+   "verified": true,
+   "certified": true,
+   "wall_time_s_sum": 13.7,
+   "source_cmds": [
+    "surftri -a 11 1 0/1"
+   ],
+   "input_sha256": {
+    "0/1": "608c7cc7b0e595dc49c23a43e8363b49bc726c7bccaa080e349386055d571cc8"
+   },
+   "versions": [
+    "{\"git_commit\": \"\", \"networkx\": \"3.6.1\", \"ortools\": \"9.15.6755\", \"python\": \"3.11.13\"}"
+   ],
+   "time_limit_s": [
+    30.0
+   ],
+   "retry_time_limit_s": [
+    600.0
+   ]
+  },
+  {
+   "n": 11,
+   "defects": [
+    0,
+    0,
+    1,
+    2
+   ],
+   "shards": 1,
+   "complete_shard_set": true,
+   "graphs": 37867,
+   "census_size": 37867,
+   "FEASIBLE": 37867,
+   "INFEASIBLE": 0,
+   "UNKNOWN": 0,
+   "retried_after_unknown": 0,
+   "verified": true,
+   "certified": true,
+   "wall_time_s_sum": 13.7,
+   "source_cmds": [
+    "surftri -a 11 1 0/1"
+   ],
+   "input_sha256": {
+    "0/1": "608c7cc7b0e595dc49c23a43e8363b49bc726c7bccaa080e349386055d571cc8"
+   },
+   "versions": [
+    "{\"git_commit\": \"\", \"networkx\": \"3.6.1\", \"ortools\": \"9.15.6755\", \"python\": \"3.11.13\"}"
+   ],
+   "time_limit_s": [
+    30.0
+   ],
+   "retry_time_limit_s": [
+    600.0
+   ]
+  },
+  {
+   "n": 11,
+   "defects": [
+    0,
+    1,
+    1,
+    1
+   ],
+   "shards": 1,
+   "complete_shard_set": true,
+   "graphs": 37867,
+   "census_size": 37867,
+   "FEASIBLE": 37867,
+   "INFEASIBLE": 0,
+   "UNKNOWN": 0,
+   "retried_after_unknown": 0,
+   "verified": true,
+   "certified": true,
+   "wall_time_s_sum": 13.7,
+   "source_cmds": [
+    "surftri -a 11 1 0/1"
+   ],
+   "input_sha256": {
+    "0/1": "608c7cc7b0e595dc49c23a43e8363b49bc726c7bccaa080e349386055d571cc8"
+   },
+   "versions": [
+    "{\"git_commit\": \"\", \"networkx\": \"3.6.1\", \"ortools\": \"9.15.6755\", \"python\": \"3.11.13\"}"
+   ],
+   "time_limit_s": [
+    30.0
+   ],
+   "retry_time_limit_s": [
+    600.0
+   ]
+  },
+  {
+   "n": 12,
+   "defects": [
+    0,
+    0,
+    0,
+    3
+   ],
+   "shards": 2,
+   "complete_shard_set": true,
+   "graphs": 605496,
+   "census_size": 605496,
+   "FEASIBLE": 605496,
+   "INFEASIBLE": 0,
+   "UNKNOWN": 0,
+   "retried_after_unknown": 0,
+   "verified": true,
+   "certified": true,
+   "wall_time_s_sum": 203.5,
+   "source_cmds": [
+    "surftri -a 12 1 0/2",
+    "surftri -a 12 1 1/2"
+   ],
+   "input_sha256": {
+    "1/2": "2cfa0773408f718b85d47433357687ae427f5ec12899e13796a8f7714a3b15a3",
+    "0/2": "9128ef86bf6edcaea03ace37595200d547f6f6c2d2f8ef30ffbd18d9fefa7dff"
+   },
+   "versions": [
+    "{\"git_commit\": \"\", \"networkx\": \"3.6.1\", \"ortools\": \"9.15.6755\", \"python\": \"3.11.13\"}"
+   ],
+   "time_limit_s": [
+    30.0
+   ],
+   "retry_time_limit_s": [
+    600.0
+   ]
+  },
+  {
+   "n": 12,
+   "defects": [
+    0,
+    0,
+    1,
+    2
+   ],
+   "shards": 2,
+   "complete_shard_set": true,
+   "graphs": 605496,
+   "census_size": 605496,
+   "FEASIBLE": 605496,
+   "INFEASIBLE": 0,
+   "UNKNOWN": 0,
+   "retried_after_unknown": 0,
+   "verified": true,
+   "certified": true,
+   "wall_time_s_sum": 203.5,
+   "source_cmds": [
+    "surftri -a 12 1 0/2",
+    "surftri -a 12 1 1/2"
+   ],
+   "input_sha256": {
+    "1/2": "2cfa0773408f718b85d47433357687ae427f5ec12899e13796a8f7714a3b15a3",
+    "0/2": "9128ef86bf6edcaea03ace37595200d547f6f6c2d2f8ef30ffbd18d9fefa7dff"
+   },
+   "versions": [
+    "{\"git_commit\": \"\", \"networkx\": \"3.6.1\", \"ortools\": \"9.15.6755\", \"python\": \"3.11.13\"}"
+   ],
+   "time_limit_s": [
+    30.0
+   ],
+   "retry_time_limit_s": [
+    600.0
+   ]
+  },
+  {
+   "n": 12,
+   "defects": [
+    0,
+    1,
+    1,
+    1
+   ],
+   "shards": 2,
+   "complete_shard_set": true,
+   "graphs": 605496,
+   "census_size": 605496,
+   "FEASIBLE": 605496,
+   "INFEASIBLE": 0,
+   "UNKNOWN": 0,
+   "retried_after_unknown": 0,
+   "verified": true,
+   "certified": true,
+   "wall_time_s_sum": 203.5,
+   "source_cmds": [
+    "surftri -a 12 1 0/2",
+    "surftri -a 12 1 1/2"
+   ],
+   "input_sha256": {
+    "1/2": "2cfa0773408f718b85d47433357687ae427f5ec12899e13796a8f7714a3b15a3",
+    "0/2": "9128ef86bf6edcaea03ace37595200d547f6f6c2d2f8ef30ffbd18d9fefa7dff"
+   },
+   "versions": [
+    "{\"git_commit\": \"\", \"networkx\": \"3.6.1\", \"ortools\": \"9.15.6755\", \"python\": \"3.11.13\"}"
+   ],
+   "time_limit_s": [
+    30.0
+   ],
+   "retry_time_limit_s": [
+    600.0
+   ]
+  },
+  {
+   "n": 13,
+   "defects": [
+    0,
+    0,
+    0,
+    3
+   ],
+   "shards": 8,
+   "complete_shard_set": true,
+   "graphs": 8778329,
+   "census_size": 8778329,
+   "FEASIBLE": 8778329,
+   "INFEASIBLE": 0,
+   "UNKNOWN": 0,
+   "retried_after_unknown": 0,
+   "verified": true,
+   "certified": true,
+   "wall_time_s_sum": 3338.0,
+   "source_cmds": [
+    "surftri -a 13 1 0/8",
+    "surftri -a 13 1 1/8",
+    "surftri -a 13 1 2/8",
+    "surftri -a 13 1 3/8",
+    "surftri -a 13 1 4/8",
+    "surftri -a 13 1 5/8",
+    "surftri -a 13 1 6/8",
+    "surftri -a 13 1 7/8"
+   ],
+   "input_sha256": {
+    "6/8": "0ff0263f70eb6d27e1cc083c6f8eb6b295c542fda86bbc7e586da79437fdf31d",
+    "3/8": "ca583237cd41a4e7ba0522ecb461a12d21ef40fb9804054c7e67e6f5d712fb0f",
+    "0/8": "88913e0d8eee9b84c41ae48d08951cec9485fc99ddd53c183b25deb4090dd520",
+    "2/8": "b0c2d185e814d72f4a0e0cf625ce4763cc67f4028916e541c55e8f251e1d94ba",
+    "5/8": "b7a802ecb2525561a91cfb501f4a37991a45b44715779d7d5562224a47a218d4",
+    "1/8": "6acb4f18845762b63b2233b2dcec47aeaf7cb24f3eddff52a4724106f84dac5e",
+    "4/8": "9733d26d4a37857b75fa8c1ce72590e5c5d2e1fc986b60719906cdd5e8ae86aa",
+    "7/8": "d798a0483636e37601f6aaa9d0d01749ffeafeb2cbf305830cb93aaed73b7d1c"
+   },
+   "versions": [
+    "{\"git_commit\": \"\", \"networkx\": \"3.6.1\", \"ortools\": \"9.15.6755\", \"python\": \"3.11.13\"}"
+   ],
+   "time_limit_s": [
+    30.0
+   ],
+   "retry_time_limit_s": [
+    600.0
+   ]
+  },
+  {
+   "n": 13,
+   "defects": [
+    0,
+    0,
+    1,
+    2
+   ],
+   "shards": 8,
+   "complete_shard_set": true,
+   "graphs": 8778329,
+   "census_size": 8778329,
+   "FEASIBLE": 8778329,
+   "INFEASIBLE": 0,
+   "UNKNOWN": 0,
+   "retried_after_unknown": 0,
+   "verified": true,
+   "certified": true,
+   "wall_time_s_sum": 3338.0,
+   "source_cmds": [
+    "surftri -a 13 1 0/8",
+    "surftri -a 13 1 1/8",
+    "surftri -a 13 1 2/8",
+    "surftri -a 13 1 3/8",
+    "surftri -a 13 1 4/8",
+    "surftri -a 13 1 5/8",
+    "surftri -a 13 1 6/8",
+    "surftri -a 13 1 7/8"
+   ],
+   "input_sha256": {
+    "6/8": "0ff0263f70eb6d27e1cc083c6f8eb6b295c542fda86bbc7e586da79437fdf31d",
+    "3/8": "ca583237cd41a4e7ba0522ecb461a12d21ef40fb9804054c7e67e6f5d712fb0f",
+    "0/8": "88913e0d8eee9b84c41ae48d08951cec9485fc99ddd53c183b25deb4090dd520",
+    "2/8": "b0c2d185e814d72f4a0e0cf625ce4763cc67f4028916e541c55e8f251e1d94ba",
+    "5/8": "b7a802ecb2525561a91cfb501f4a37991a45b44715779d7d5562224a47a218d4",
+    "1/8": "6acb4f18845762b63b2233b2dcec47aeaf7cb24f3eddff52a4724106f84dac5e",
+    "4/8": "9733d26d4a37857b75fa8c1ce72590e5c5d2e1fc986b60719906cdd5e8ae86aa",
+    "7/8": "d798a0483636e37601f6aaa9d0d01749ffeafeb2cbf305830cb93aaed73b7d1c"
+   },
+   "versions": [
+    "{\"git_commit\": \"\", \"networkx\": \"3.6.1\", \"ortools\": \"9.15.6755\", \"python\": \"3.11.13\"}"
+   ],
+   "time_limit_s": [
+    30.0
+   ],
+   "retry_time_limit_s": [
+    600.0
+   ]
+  },
+  {
+   "n": 13,
+   "defects": [
+    0,
+    1,
+    1,
+    1
+   ],
+   "shards": 8,
+   "complete_shard_set": true,
+   "graphs": 8778329,
+   "census_size": 8778329,
+   "FEASIBLE": 8778329,
+   "INFEASIBLE": 0,
+   "UNKNOWN": 0,
+   "retried_after_unknown": 0,
+   "verified": true,
+   "certified": true,
+   "wall_time_s_sum": 3338.0,
+   "source_cmds": [
+    "surftri -a 13 1 0/8",
+    "surftri -a 13 1 1/8",
+    "surftri -a 13 1 2/8",
+    "surftri -a 13 1 3/8",
+    "surftri -a 13 1 4/8",
+    "surftri -a 13 1 5/8",
+    "surftri -a 13 1 6/8",
+    "surftri -a 13 1 7/8"
+   ],
+   "input_sha256": {
+    "6/8": "0ff0263f70eb6d27e1cc083c6f8eb6b295c542fda86bbc7e586da79437fdf31d",
+    "3/8": "ca583237cd41a4e7ba0522ecb461a12d21ef40fb9804054c7e67e6f5d712fb0f",
+    "0/8": "88913e0d8eee9b84c41ae48d08951cec9485fc99ddd53c183b25deb4090dd520",
+    "2/8": "b0c2d185e814d72f4a0e0cf625ce4763cc67f4028916e541c55e8f251e1d94ba",
+    "5/8": "b7a802ecb2525561a91cfb501f4a37991a45b44715779d7d5562224a47a218d4",
+    "1/8": "6acb4f18845762b63b2233b2dcec47aeaf7cb24f3eddff52a4724106f84dac5e",
+    "4/8": "9733d26d4a37857b75fa8c1ce72590e5c5d2e1fc986b60719906cdd5e8ae86aa",
+    "7/8": "d798a0483636e37601f6aaa9d0d01749ffeafeb2cbf305830cb93aaed73b7d1c"
+   },
+   "versions": [
+    "{\"git_commit\": \"\", \"networkx\": \"3.6.1\", \"ortools\": \"9.15.6755\", \"python\": \"3.11.13\"}"
+   ],
+   "time_limit_s": [
+    30.0
+   ],
+   "retry_time_limit_s": [
+    600.0
+   ]
+  },
+  {
+   "n": 14,
+   "defects": [
+    0,
+    0,
+    0,
+    3
+   ],
+   "shards": 50,
+   "complete_shard_set": true,
+   "graphs": 117839254,
+   "census_size": 117839254,
+   "FEASIBLE": 117839254,
+   "INFEASIBLE": 0,
+   "UNKNOWN": 0,
+   "retried_after_unknown": 0,
+   "verified": true,
+   "certified": true,
+   "wall_time_s_sum": 48520.3,
+   "source_cmds": [
+    "surftri -a 14 1 0/50",
+    "surftri -a 14 1 1/50",
+    "surftri -a 14 1 10/50",
+    "surftri -a 14 1 11/50",
+    "surftri -a 14 1 12/50",
+    "surftri -a 14 1 13/50",
+    "surftri -a 14 1 14/50",
+    "surftri -a 14 1 15/50",
+    "surftri -a 14 1 16/50",
+    "surftri -a 14 1 17/50",
+    "surftri -a 14 1 18/50",
+    "surftri -a 14 1 19/50",
+    "surftri -a 14 1 2/50",
+    "surftri -a 14 1 20/50",
+    "surftri -a 14 1 21/50",
+    "surftri -a 14 1 22/50",
+    "surftri -a 14 1 23/50",
+    "surftri -a 14 1 24/50",
+    "surftri -a 14 1 25/50",
+    "surftri -a 14 1 26/50",
+    "surftri -a 14 1 27/50",
+    "surftri -a 14 1 28/50",
+    "surftri -a 14 1 29/50",
+    "surftri -a 14 1 3/50",
+    "surftri -a 14 1 30/50",
+    "surftri -a 14 1 31/50",
+    "surftri -a 14 1 32/50",
+    "surftri -a 14 1 33/50",
+    "surftri -a 14 1 34/50",
+    "surftri -a 14 1 35/50",
+    "surftri -a 14 1 36/50",
+    "surftri -a 14 1 37/50",
+    "surftri -a 14 1 38/50",
+    "surftri -a 14 1 39/50",
+    "surftri -a 14 1 4/50",
+    "surftri -a 14 1 40/50",
+    "surftri -a 14 1 41/50",
+    "surftri -a 14 1 42/50",
+    "surftri -a 14 1 43/50",
+    "surftri -a 14 1 44/50",
+    "surftri -a 14 1 45/50",
+    "surftri -a 14 1 46/50",
+    "surftri -a 14 1 47/50",
+    "surftri -a 14 1 48/50",
+    "surftri -a 14 1 49/50",
+    "surftri -a 14 1 5/50",
+    "surftri -a 14 1 6/50",
+    "surftri -a 14 1 7/50",
+    "surftri -a 14 1 8/50",
+    "surftri -a 14 1 9/50"
+   ],
+   "input_sha256": {
+    "43/50": "83e5112c82a6d56baa0712a4b490fbaa0809ccabd5a1e888aee996c1787d1b94",
+    "8/50": "1659bcb41433e6146ac65cdd50dd6fa1f8fd7b1572d0618f0b56f105bf4c1551",
+    "31/50": "a53249ec28c5d9c3ef74ed30e03fc756bcbac2f808383f18e15750856c05254a",
+    "10/50": "2fa15b15256c89336e374379c81e285cd712939ca2f17840d29633621bc9f035",
+    "28/50": "10e1ce929d039b2aa2adb181de07788bcbc6127758ac5c9afaeed6de1893d48f",
+    "20/50": "ddd58108f29617e4c71b0851d76a2fd5f91e62a7b2ca8efbcbd7e9ba193b74b8",
+    "22/50": "29a4c3b2249a6bb2e393b8a906d231ef8ffd8d42d9debc4d01fa329cfcc0b3e5",
+    "26/50": "0904673f0fb8e3706ec1bcbf8afe3e53e4cea80d7b17aff1eec066747c6a8767",
+    "19/50": "d9e71d791d97c459365af3a6fdf51215316403b8b7a1cd0e14df54a7d740929f",
+    "27/50": "841b3a1fdafa31ae9ffd527dba790508e49d279a51a250bac9bbf5c5c7791e67",
+    "25/50": "f060699616e579c49c4dbbd932a2faedf3cd5e1b9de52878b7102ee631f1b947",
+    "18/50": "ee7885d2abef45496c9a9200ed7874ca2248b1576b30a0ee02508e65d020ea5d",
+    "48/50": "99483958d0945405ed393b73e3c987e3539e3b6f513af0ed76261346752fcee7",
+    "12/50": "73b9fd9b39d6ff425778f160dd0dd28087b396bc89cdec5c5de33d58dbea0047",
+    "40/50": "3e70c6baee588570aefc946389ce9d30162412161ddf13bff73a48b108074ec8",
+    "36/50": "d068897df695e22ce57d564bf9798387d422d866bc70ded526d1eb8f5985653d",
+    "49/50": "6b2323a2a482e0dc297611d7b55e4139c6960340502ddccb75d78ddd3a1b788a",
+    "17/50": "ab5b37a219d437d8eefc54b5095e545461c3c1cc933ba820963e3462d9212de1",
+    "41/50": "2bae72c1e829bc347bbb19984be149428b2832f767db277b7044f28f14191c0b",
+    "45/50": "48a39fb54fd45e9d7e7147c3b2c124a7abe2aa0a9daf72cb09e7d4c8da6357d3",
+    "24/50": "20db13473fc884e3377fe5e80c204130371eb6ced77e67c3c4a8e2c98ff2e506",
+    "35/50": "72d609ffaa2aa726d752e2a45240b4a9f46306c0a1cb99f8d746c431509a70a9",
+    "47/50": "4cf0e0f85aeb36f7bd71158cd03b43286233cb2dc47d18f4009518aa5592f5ba",
+    "23/50": "b7acd541acb525808adaa4d16b98bb2604c985b481513aad56514e9eb938d6db",
+    "7/50": "1b5fe866fe36536237c06320b977c285a6b212ae3ae9bf0a9c4b94a2485e22cc",
+    "37/50": "b3270256ad014d0ecd05d6b5a3c380cdffd7c970755a2c610e6840dbd2c61586",
+    "44/50": "47fb696de92c38f8d105784fe1734b0d486f6a762b52c65ef303411f0ab1c539",
+    "16/50": "a9769341adaa0a668f6327dbe6e0d4c25e2e92743f6a2e1afe98707e8f065e93",
+    "13/50": "bb87f8094db5ab72b78c4497811aad6d60cbe02c856cf56dfb784f481db7e979",
+    "42/50": "782a518f1619a5f76bfee67e9e40a2e58aea4072ba96e7b0e66a8da36b63e2ff",
+    "1/50": "82d6dd337dc40cec564bcb32afa1ee98628815b223a4ef53e392887d1c91f5e0",
+    "29/50": "d0a634f99489a069ca4b0449528d3f62142fe9fff663271be4c0b5b390a6b3db",
+    "6/50": "3cf357163f4728b0388508097ebc15049d6a3c718caa2b09272aba3de234002a",
+    "21/50": "b5c77bd91957d9d1c7babd2d1fbbaa05b1fe5ef332984ea0ae4690e6ad627cdd",
+    "39/50": "27f9a1c50b092953f9245e9e79e62b5a1411a19b0fef5b9e350d45ebad4e3dcf",
+    "9/50": "9fb6cc47648feea3f2313338cf3b2e9ff1a75ef473bd0e8ff915492a368d81cc",
+    "3/50": "b80263fec630853180820e6e51002b0cd26aa78607650b1892e2cc0b634d1738",
+    "46/50": "68125e1c98fed25d2016ff959654eac02ba3e551e6dd4c7ab16744d5c97bd942",
+    "11/50": "a643a6a38c673378a4fcb3c079049a7407534264993cc12328eea2e6b9188679",
+    "2/50": "3abd1bdca934d34d81c70d45a1b54018e47ba5bee712fad1ca1677d938a05f9a",
+    "32/50": "980c137c5e4c5d724cafc48a1c3443fa589a4a4317b37bdffc6fb9d948540980",
+    "38/50": "c7ea46bc2025d1641b9d0b4349ca597c3ea01e72b398fcd650b1617d0929c52b",
+    "4/50": "f1f566d29b545afde36fc95630203d377cbc5f740a76a1937cce13df9adfd36f",
+    "30/50": "e9419239871c6ecb6c86c1ca1dcadd45cb24c15d253f1d9076858ac25d0342dd",
+    "14/50": "85f9d15989a1a2cd33d19bd19bf06de67f9655680f591bbdbef4e4eca5e55d5a",
+    "34/50": "818ca4021e539c53aafc45569a2d12ae547a2c1d4df12fc24c2cb4eecda25117",
+    "0/50": "9bace09be63198de605d8a4b138a01701670cbfeb480cbc880f2718c2fb3c778",
+    "5/50": "93bb91b32050a8c320d0de5cc6097d1687fbb56f011bd26a2865fa31c974792b",
+    "33/50": "df37c664d266b028d49d86be6c00578231024e22c3378de3da4ea95c3b0c61f8",
+    "15/50": "93388e08e3c58fee24e2ea4c05c6eeaf6796ad4c1e84ff40ecbed0a201d3a6f4"
+   },
+   "versions": [
+    "{\"git_commit\": \"\", \"networkx\": \"3.6.1\", \"ortools\": \"9.15.6755\", \"python\": \"3.11.13\"}"
+   ],
+   "time_limit_s": [
+    30.0
+   ],
+   "retry_time_limit_s": [
+    600.0
+   ]
+  },
+  {
+   "n": 14,
+   "defects": [
+    0,
+    0,
+    1,
+    2
+   ],
+   "shards": 50,
+   "complete_shard_set": true,
+   "graphs": 117839254,
+   "census_size": 117839254,
+   "FEASIBLE": 117839254,
+   "INFEASIBLE": 0,
+   "UNKNOWN": 0,
+   "retried_after_unknown": 0,
+   "verified": true,
+   "certified": true,
+   "wall_time_s_sum": 48520.3,
+   "source_cmds": [
+    "surftri -a 14 1 0/50",
+    "surftri -a 14 1 1/50",
+    "surftri -a 14 1 10/50",
+    "surftri -a 14 1 11/50",
+    "surftri -a 14 1 12/50",
+    "surftri -a 14 1 13/50",
+    "surftri -a 14 1 14/50",
+    "surftri -a 14 1 15/50",
+    "surftri -a 14 1 16/50",
+    "surftri -a 14 1 17/50",
+    "surftri -a 14 1 18/50",
+    "surftri -a 14 1 19/50",
+    "surftri -a 14 1 2/50",
+    "surftri -a 14 1 20/50",
+    "surftri -a 14 1 21/50",
+    "surftri -a 14 1 22/50",
+    "surftri -a 14 1 23/50",
+    "surftri -a 14 1 24/50",
+    "surftri -a 14 1 25/50",
+    "surftri -a 14 1 26/50",
+    "surftri -a 14 1 27/50",
+    "surftri -a 14 1 28/50",
+    "surftri -a 14 1 29/50",
+    "surftri -a 14 1 3/50",
+    "surftri -a 14 1 30/50",
+    "surftri -a 14 1 31/50",
+    "surftri -a 14 1 32/50",
+    "surftri -a 14 1 33/50",
+    "surftri -a 14 1 34/50",
+    "surftri -a 14 1 35/50",
+    "surftri -a 14 1 36/50",
+    "surftri -a 14 1 37/50",
+    "surftri -a 14 1 38/50",
+    "surftri -a 14 1 39/50",
+    "surftri -a 14 1 4/50",
+    "surftri -a 14 1 40/50",
+    "surftri -a 14 1 41/50",
+    "surftri -a 14 1 42/50",
+    "surftri -a 14 1 43/50",
+    "surftri -a 14 1 44/50",
+    "surftri -a 14 1 45/50",
+    "surftri -a 14 1 46/50",
+    "surftri -a 14 1 47/50",
+    "surftri -a 14 1 48/50",
+    "surftri -a 14 1 49/50",
+    "surftri -a 14 1 5/50",
+    "surftri -a 14 1 6/50",
+    "surftri -a 14 1 7/50",
+    "surftri -a 14 1 8/50",
+    "surftri -a 14 1 9/50"
+   ],
+   "input_sha256": {
+    "43/50": "83e5112c82a6d56baa0712a4b490fbaa0809ccabd5a1e888aee996c1787d1b94",
+    "8/50": "1659bcb41433e6146ac65cdd50dd6fa1f8fd7b1572d0618f0b56f105bf4c1551",
+    "31/50": "a53249ec28c5d9c3ef74ed30e03fc756bcbac2f808383f18e15750856c05254a",
+    "10/50": "2fa15b15256c89336e374379c81e285cd712939ca2f17840d29633621bc9f035",
+    "28/50": "10e1ce929d039b2aa2adb181de07788bcbc6127758ac5c9afaeed6de1893d48f",
+    "20/50": "ddd58108f29617e4c71b0851d76a2fd5f91e62a7b2ca8efbcbd7e9ba193b74b8",
+    "22/50": "29a4c3b2249a6bb2e393b8a906d231ef8ffd8d42d9debc4d01fa329cfcc0b3e5",
+    "26/50": "0904673f0fb8e3706ec1bcbf8afe3e53e4cea80d7b17aff1eec066747c6a8767",
+    "19/50": "d9e71d791d97c459365af3a6fdf51215316403b8b7a1cd0e14df54a7d740929f",
+    "27/50": "841b3a1fdafa31ae9ffd527dba790508e49d279a51a250bac9bbf5c5c7791e67",
+    "25/50": "f060699616e579c49c4dbbd932a2faedf3cd5e1b9de52878b7102ee631f1b947",
+    "18/50": "ee7885d2abef45496c9a9200ed7874ca2248b1576b30a0ee02508e65d020ea5d",
+    "48/50": "99483958d0945405ed393b73e3c987e3539e3b6f513af0ed76261346752fcee7",
+    "12/50": "73b9fd9b39d6ff425778f160dd0dd28087b396bc89cdec5c5de33d58dbea0047",
+    "40/50": "3e70c6baee588570aefc946389ce9d30162412161ddf13bff73a48b108074ec8",
+    "36/50": "d068897df695e22ce57d564bf9798387d422d866bc70ded526d1eb8f5985653d",
+    "49/50": "6b2323a2a482e0dc297611d7b55e4139c6960340502ddccb75d78ddd3a1b788a",
+    "17/50": "ab5b37a219d437d8eefc54b5095e545461c3c1cc933ba820963e3462d9212de1",
+    "41/50": "2bae72c1e829bc347bbb19984be149428b2832f767db277b7044f28f14191c0b",
+    "45/50": "48a39fb54fd45e9d7e7147c3b2c124a7abe2aa0a9daf72cb09e7d4c8da6357d3",
+    "24/50": "20db13473fc884e3377fe5e80c204130371eb6ced77e67c3c4a8e2c98ff2e506",
+    "35/50": "72d609ffaa2aa726d752e2a45240b4a9f46306c0a1cb99f8d746c431509a70a9",
+    "47/50": "4cf0e0f85aeb36f7bd71158cd03b43286233cb2dc47d18f4009518aa5592f5ba",
+    "23/50": "b7acd541acb525808adaa4d16b98bb2604c985b481513aad56514e9eb938d6db",
+    "7/50": "1b5fe866fe36536237c06320b977c285a6b212ae3ae9bf0a9c4b94a2485e22cc",
+    "37/50": "b3270256ad014d0ecd05d6b5a3c380cdffd7c970755a2c610e6840dbd2c61586",
+    "44/50": "47fb696de92c38f8d105784fe1734b0d486f6a762b52c65ef303411f0ab1c539",
+    "16/50": "a9769341adaa0a668f6327dbe6e0d4c25e2e92743f6a2e1afe98707e8f065e93",
+    "13/50": "bb87f8094db5ab72b78c4497811aad6d60cbe02c856cf56dfb784f481db7e979",
+    "42/50": "782a518f1619a5f76bfee67e9e40a2e58aea4072ba96e7b0e66a8da36b63e2ff",
+    "1/50": "82d6dd337dc40cec564bcb32afa1ee98628815b223a4ef53e392887d1c91f5e0",
+    "29/50": "d0a634f99489a069ca4b0449528d3f62142fe9fff663271be4c0b5b390a6b3db",
+    "6/50": "3cf357163f4728b0388508097ebc15049d6a3c718caa2b09272aba3de234002a",
+    "21/50": "b5c77bd91957d9d1c7babd2d1fbbaa05b1fe5ef332984ea0ae4690e6ad627cdd",
+    "39/50": "27f9a1c50b092953f9245e9e79e62b5a1411a19b0fef5b9e350d45ebad4e3dcf",
+    "9/50": "9fb6cc47648feea3f2313338cf3b2e9ff1a75ef473bd0e8ff915492a368d81cc",
+    "3/50": "b80263fec630853180820e6e51002b0cd26aa78607650b1892e2cc0b634d1738",
+    "46/50": "68125e1c98fed25d2016ff959654eac02ba3e551e6dd4c7ab16744d5c97bd942",
+    "11/50": "a643a6a38c673378a4fcb3c079049a7407534264993cc12328eea2e6b9188679",
+    "2/50": "3abd1bdca934d34d81c70d45a1b54018e47ba5bee712fad1ca1677d938a05f9a",
+    "32/50": "980c137c5e4c5d724cafc48a1c3443fa589a4a4317b37bdffc6fb9d948540980",
+    "38/50": "c7ea46bc2025d1641b9d0b4349ca597c3ea01e72b398fcd650b1617d0929c52b",
+    "4/50": "f1f566d29b545afde36fc95630203d377cbc5f740a76a1937cce13df9adfd36f",
+    "30/50": "e9419239871c6ecb6c86c1ca1dcadd45cb24c15d253f1d9076858ac25d0342dd",
+    "14/50": "85f9d15989a1a2cd33d19bd19bf06de67f9655680f591bbdbef4e4eca5e55d5a",
+    "34/50": "818ca4021e539c53aafc45569a2d12ae547a2c1d4df12fc24c2cb4eecda25117",
+    "0/50": "9bace09be63198de605d8a4b138a01701670cbfeb480cbc880f2718c2fb3c778",
+    "5/50": "93bb91b32050a8c320d0de5cc6097d1687fbb56f011bd26a2865fa31c974792b",
+    "33/50": "df37c664d266b028d49d86be6c00578231024e22c3378de3da4ea95c3b0c61f8",
+    "15/50": "93388e08e3c58fee24e2ea4c05c6eeaf6796ad4c1e84ff40ecbed0a201d3a6f4"
+   },
+   "versions": [
+    "{\"git_commit\": \"\", \"networkx\": \"3.6.1\", \"ortools\": \"9.15.6755\", \"python\": \"3.11.13\"}"
+   ],
+   "time_limit_s": [
+    30.0
+   ],
+   "retry_time_limit_s": [
+    600.0
+   ]
+  },
+  {
+   "n": 14,
+   "defects": [
+    0,
+    1,
+    1,
+    1
+   ],
+   "shards": 50,
+   "complete_shard_set": true,
+   "graphs": 117839254,
+   "census_size": 117839254,
+   "FEASIBLE": 117839254,
+   "INFEASIBLE": 0,
+   "UNKNOWN": 0,
+   "retried_after_unknown": 0,
+   "verified": true,
+   "certified": true,
+   "wall_time_s_sum": 48520.3,
+   "source_cmds": [
+    "surftri -a 14 1 0/50",
+    "surftri -a 14 1 1/50",
+    "surftri -a 14 1 10/50",
+    "surftri -a 14 1 11/50",
+    "surftri -a 14 1 12/50",
+    "surftri -a 14 1 13/50",
+    "surftri -a 14 1 14/50",
+    "surftri -a 14 1 15/50",
+    "surftri -a 14 1 16/50",
+    "surftri -a 14 1 17/50",
+    "surftri -a 14 1 18/50",
+    "surftri -a 14 1 19/50",
+    "surftri -a 14 1 2/50",
+    "surftri -a 14 1 20/50",
+    "surftri -a 14 1 21/50",
+    "surftri -a 14 1 22/50",
+    "surftri -a 14 1 23/50",
+    "surftri -a 14 1 24/50",
+    "surftri -a 14 1 25/50",
+    "surftri -a 14 1 26/50",
+    "surftri -a 14 1 27/50",
+    "surftri -a 14 1 28/50",
+    "surftri -a 14 1 29/50",
+    "surftri -a 14 1 3/50",
+    "surftri -a 14 1 30/50",
+    "surftri -a 14 1 31/50",
+    "surftri -a 14 1 32/50",
+    "surftri -a 14 1 33/50",
+    "surftri -a 14 1 34/50",
+    "surftri -a 14 1 35/50",
+    "surftri -a 14 1 36/50",
+    "surftri -a 14 1 37/50",
+    "surftri -a 14 1 38/50",
+    "surftri -a 14 1 39/50",
+    "surftri -a 14 1 4/50",
+    "surftri -a 14 1 40/50",
+    "surftri -a 14 1 41/50",
+    "surftri -a 14 1 42/50",
+    "surftri -a 14 1 43/50",
+    "surftri -a 14 1 44/50",
+    "surftri -a 14 1 45/50",
+    "surftri -a 14 1 46/50",
+    "surftri -a 14 1 47/50",
+    "surftri -a 14 1 48/50",
+    "surftri -a 14 1 49/50",
+    "surftri -a 14 1 5/50",
+    "surftri -a 14 1 6/50",
+    "surftri -a 14 1 7/50",
+    "surftri -a 14 1 8/50",
+    "surftri -a 14 1 9/50"
+   ],
+   "input_sha256": {
+    "43/50": "83e5112c82a6d56baa0712a4b490fbaa0809ccabd5a1e888aee996c1787d1b94",
+    "8/50": "1659bcb41433e6146ac65cdd50dd6fa1f8fd7b1572d0618f0b56f105bf4c1551",
+    "31/50": "a53249ec28c5d9c3ef74ed30e03fc756bcbac2f808383f18e15750856c05254a",
+    "10/50": "2fa15b15256c89336e374379c81e285cd712939ca2f17840d29633621bc9f035",
+    "28/50": "10e1ce929d039b2aa2adb181de07788bcbc6127758ac5c9afaeed6de1893d48f",
+    "20/50": "ddd58108f29617e4c71b0851d76a2fd5f91e62a7b2ca8efbcbd7e9ba193b74b8",
+    "22/50": "29a4c3b2249a6bb2e393b8a906d231ef8ffd8d42d9debc4d01fa329cfcc0b3e5",
+    "26/50": "0904673f0fb8e3706ec1bcbf8afe3e53e4cea80d7b17aff1eec066747c6a8767",
+    "19/50": "d9e71d791d97c459365af3a6fdf51215316403b8b7a1cd0e14df54a7d740929f",
+    "27/50": "841b3a1fdafa31ae9ffd527dba790508e49d279a51a250bac9bbf5c5c7791e67",
+    "25/50": "f060699616e579c49c4dbbd932a2faedf3cd5e1b9de52878b7102ee631f1b947",
+    "18/50": "ee7885d2abef45496c9a9200ed7874ca2248b1576b30a0ee02508e65d020ea5d",
+    "48/50": "99483958d0945405ed393b73e3c987e3539e3b6f513af0ed76261346752fcee7",
+    "12/50": "73b9fd9b39d6ff425778f160dd0dd28087b396bc89cdec5c5de33d58dbea0047",
+    "40/50": "3e70c6baee588570aefc946389ce9d30162412161ddf13bff73a48b108074ec8",
+    "36/50": "d068897df695e22ce57d564bf9798387d422d866bc70ded526d1eb8f5985653d",
+    "49/50": "6b2323a2a482e0dc297611d7b55e4139c6960340502ddccb75d78ddd3a1b788a",
+    "17/50": "ab5b37a219d437d8eefc54b5095e545461c3c1cc933ba820963e3462d9212de1",
+    "41/50": "2bae72c1e829bc347bbb19984be149428b2832f767db277b7044f28f14191c0b",
+    "45/50": "48a39fb54fd45e9d7e7147c3b2c124a7abe2aa0a9daf72cb09e7d4c8da6357d3",
+    "24/50": "20db13473fc884e3377fe5e80c204130371eb6ced77e67c3c4a8e2c98ff2e506",
+    "35/50": "72d609ffaa2aa726d752e2a45240b4a9f46306c0a1cb99f8d746c431509a70a9",
+    "47/50": "4cf0e0f85aeb36f7bd71158cd03b43286233cb2dc47d18f4009518aa5592f5ba",
+    "23/50": "b7acd541acb525808adaa4d16b98bb2604c985b481513aad56514e9eb938d6db",
+    "7/50": "1b5fe866fe36536237c06320b977c285a6b212ae3ae9bf0a9c4b94a2485e22cc",
+    "37/50": "b3270256ad014d0ecd05d6b5a3c380cdffd7c970755a2c610e6840dbd2c61586",
+    "44/50": "47fb696de92c38f8d105784fe1734b0d486f6a762b52c65ef303411f0ab1c539",
+    "16/50": "a9769341adaa0a668f6327dbe6e0d4c25e2e92743f6a2e1afe98707e8f065e93",
+    "13/50": "bb87f8094db5ab72b78c4497811aad6d60cbe02c856cf56dfb784f481db7e979",
+    "42/50": "782a518f1619a5f76bfee67e9e40a2e58aea4072ba96e7b0e66a8da36b63e2ff",
+    "1/50": "82d6dd337dc40cec564bcb32afa1ee98628815b223a4ef53e392887d1c91f5e0",
+    "29/50": "d0a634f99489a069ca4b0449528d3f62142fe9fff663271be4c0b5b390a6b3db",
+    "6/50": "3cf357163f4728b0388508097ebc15049d6a3c718caa2b09272aba3de234002a",
+    "21/50": "b5c77bd91957d9d1c7babd2d1fbbaa05b1fe5ef332984ea0ae4690e6ad627cdd",
+    "39/50": "27f9a1c50b092953f9245e9e79e62b5a1411a19b0fef5b9e350d45ebad4e3dcf",
+    "9/50": "9fb6cc47648feea3f2313338cf3b2e9ff1a75ef473bd0e8ff915492a368d81cc",
+    "3/50": "b80263fec630853180820e6e51002b0cd26aa78607650b1892e2cc0b634d1738",
+    "46/50": "68125e1c98fed25d2016ff959654eac02ba3e551e6dd4c7ab16744d5c97bd942",
+    "11/50": "a643a6a38c673378a4fcb3c079049a7407534264993cc12328eea2e6b9188679",
+    "2/50": "3abd1bdca934d34d81c70d45a1b54018e47ba5bee712fad1ca1677d938a05f9a",
+    "32/50": "980c137c5e4c5d724cafc48a1c3443fa589a4a4317b37bdffc6fb9d948540980",
+    "38/50": "c7ea46bc2025d1641b9d0b4349ca597c3ea01e72b398fcd650b1617d0929c52b",
+    "4/50": "f1f566d29b545afde36fc95630203d377cbc5f740a76a1937cce13df9adfd36f",
+    "30/50": "e9419239871c6ecb6c86c1ca1dcadd45cb24c15d253f1d9076858ac25d0342dd",
+    "14/50": "85f9d15989a1a2cd33d19bd19bf06de67f9655680f591bbdbef4e4eca5e55d5a",
+    "34/50": "818ca4021e539c53aafc45569a2d12ae547a2c1d4df12fc24c2cb4eecda25117",
+    "0/50": "9bace09be63198de605d8a4b138a01701670cbfeb480cbc880f2718c2fb3c778",
+    "5/50": "93bb91b32050a8c320d0de5cc6097d1687fbb56f011bd26a2865fa31c974792b",
+    "33/50": "df37c664d266b028d49d86be6c00578231024e22c3378de3da4ea95c3b0c61f8",
+    "15/50": "93388e08e3c58fee24e2ea4c05c6eeaf6796ad4c1e84ff40ecbed0a201d3a6f4"
+   },
+   "versions": [
+    "{\"git_commit\": \"\", \"networkx\": \"3.6.1\", \"ortools\": \"9.15.6755\", \"python\": \"3.11.13\"}"
+   ],
+   "time_limit_s": [
+    30.0
+   ],
+   "retry_time_limit_s": [
+    600.0
+   ]
+  }
+ ],
+ "cpu_time_s_by_order": {
+  "14": 2036095.2200000004,
+  "12": 9591.02,
+  "13": 133083.0,
+  "9": 4.96,
+  "8": 3.82,
+  "11": 423.01,
+  "7": 2.86,
+  "10": 23.27
+ },
+ "n0": {
+  "(0,1,1,1)": 14,
+  "(0,0,1,2)": 14,
+  "(0,0,0,3)": 14
+ }
+}
