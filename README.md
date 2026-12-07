@@ -14,6 +14,9 @@ $\Delta(G[\varphi^{-1}(i)]) \le d_i$ for every $i \in [k]$.
 | --- | --- |
 | `census/dc_core.py` | strict parser for `surftri -a` output and the CP-SAT 0–1 feasibility model |
 | `census/run_census.py` | runs the model on a stream of triangulations; writes certificates and a manifest per defect vector |
+| `census/dcsolve.c`, `census/dc_fast.py` | exact backtracking solver (C, used through ctypes with `--solver dfs`), about 150 times faster than CP-SAT in the census pipeline |
+| `census/bench_solvers.py` | benchmark and cross-check of CP-SAT, CP-SAT with enforcement literals, SAT (CaDiCaL) and the backtracking solver; see `census/BENCHMARK.md` |
+| `census/manifests/` | archived run records (manifests and verification reports; certificates are archived separately) |
 | `census/verify_certificates.py` | independent checker (standard library only) for the certificates |
 | `census/make_tables.py` | builds `summary.json`, the LaTeX table, the computational proposition (with $n_0$) and the OR-Tools citation from the manifests |
 | `paper/computational-section.md` | replacement text for the paper's computational section |
@@ -77,6 +80,14 @@ Each solve uses one CP-SAT worker and a time limit (`--time-limit`, default
 treated as a proof of non-colorability. The exit status is 0 only if every
 graph received a coloring for every defect vector.
 
+`--solver dfs` uses the exact backtracking solver `census/dcsolve.c` instead
+(compiled automatically into `census/build/`). It never stops undecided unless
+`--node-limit` is set, it is deterministic (the same input gives byte-identical
+certificates), and the manifest records the SHA-256 of `dcsolve.c`. For the
+census vectors it is about 150 times faster than CP-SAT per graph (see
+`census/BENCHMARK.md`). The certificates are checked by the same independent
+checker, so the solver choice does not affect what is certified.
+
 ## Verifying the certificates
 
 `verify_certificates.py` does not import OR-Tools, NetworkX or any code from the
@@ -106,6 +117,7 @@ largest $n$ with all orders $7,\dots,n$ certified.
 
 ```bash
 MAXN=10 census/reproduce_small.sh
+SOLVER=dfs MAXN=12 census/reproduce_small.sh   # about 1.5 minutes on 4 cores
 ```
 
 This is also what CI runs on every push.
