@@ -163,7 +163,11 @@ def embed(n, rot):
     return base, Dv, b1, b2, E, faces
 
 
-def svg(line, out, title="", sub="", highlight=None, hverts=None):
+PALETTE = ["#0072B2", "#E69F00", "#009E73", "#CC79A7"]   # Okabe-Ito: blue, orange, green, pink
+
+
+def svg(line, out, title="", sub="", highlight=None, hverts=None, vcol=None, defects=None):
+    """vcol: colour index 0..3 per vertex; defects: list of (u, v) monochromatic edges."""
     n, rot = parse(line)
     base, Dv, b1, b2, E, faces = embed(n, rot)
     L = max(math.hypot(*b1), math.hypot(*b2))
@@ -189,20 +193,43 @@ def svg(line, out, title="", sub="", highlight=None, hverts=None):
         o.append(f'<text x="{W/2:.0f}" y="44" text-anchor="middle" font-size="12.5" fill="#555">{sub}</text>')
     hl = set(highlight or [])
 
+    def vis(*pts):  # bounding box of the points meets the view (world coords)
+        xs_ = [q[0] for q in pts]; ys_ = [q[1] for q in pts]; m = 0.05 * L
+        return max(xs_) >= x0 - m and min(xs_) <= x1 + m and max(ys_) >= y0 - m and min(ys_) <= y1 + m
+
     def edges_layer(opacity, clip):
         g = [f'<g clip-path="url(#{clip})" opacity="{opacity}">']
+        dset = {(min(e), max(e)) for e in (defects or [])}
         for (u, v) in E:
+            if (u, v) in dset:
+                continue
             d = Dv[(u, v)]
             for sx, sy in shifts:
                 ax, ay = base[u][0] + sx, base[u][1] + sy
+                if not vis((ax, ay), (ax + d[0], ay + d[1])):
+                    continue
                 col, wdt = ("#c0392b", 3.2) if (u, v) in hl else ("#34495e", 1.6)
                 g.append(f'<line x1="{X(ax):.1f}" y1="{Y(ay):.1f}" x2="{X(ax + d[0]):.1f}" y2="{Y(ay + d[1]):.1f}" stroke="{col}" stroke-width="{wdt}" stroke-linecap="round"/>')
+        for (u, v) in sorted(dset):
+            d = Dv[(u, v)]
+            c = PALETTE[vcol[u]] if vcol else "#c0392b"
+            for sx, sy in shifts:
+                ax, ay = base[u][0] + sx, base[u][1] + sy
+                if not vis((ax, ay), (ax + d[0], ay + d[1])):
+                    continue
+                p1, q1, p2, q2 = X(ax), Y(ay), X(ax + d[0]), Y(ay + d[1])
+                g.append(f'<line x1="{p1:.1f}" y1="{q1:.1f}" x2="{p2:.1f}" y2="{q2:.1f}" stroke="#111" stroke-width="10" stroke-linecap="round"/>'
+                         f'<line x1="{p1:.1f}" y1="{q1:.1f}" x2="{p2:.1f}" y2="{q2:.1f}" stroke="{c}" stroke-width="6" stroke-linecap="round"/>')
         for u in range(n):
             for sx, sy in shifts:
+                if not vis((base[u][0] + sx, base[u][1] + sy)):
+                    continue
                 cx, cy = X(base[u][0] + sx), Y(base[u][1] + sy)
-                fill = "#f5b041" if u in (hverts or ()) else "#fdfefe"
-                g.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="11" fill="{fill}" stroke="#1b2631" stroke-width="1.6"/>'
-                         f'<text x="{cx:.1f}" y="{cy + 4.5:.1f}" text-anchor="middle" font-size="13" font-weight="bold" fill="#1b2631">{chr(97 + u)}</text>')
+                fill = PALETTE[vcol[u]] if vcol else ("#f5b041" if u in (hverts or ()) else "#fdfefe")
+                tcol = "#ffffff" if vcol else "#1b2631"
+                ring = ' stroke="#111" stroke-width="3"' if any(u in e for e in (defects or [])) else ' stroke="#1b2631" stroke-width="1.4"'
+                g.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="11.5" fill="{fill}"{ring}/>'
+                         f'<text x="{cx:.1f}" y="{cy + 4.5:.1f}" text-anchor="middle" font-size="13" font-weight="bold" fill="{tcol}">{chr(97 + u)}</text>')
         g.append('</g>')
         return "\n".join(g)
     o.append(edges_layer(0.18, "vw"))
@@ -225,7 +252,14 @@ if __name__ == "__main__":
     ap.add_argument("alpha"); ap.add_argument("out")
     ap.add_argument("--title", default=""); ap.add_argument("--sub", default="")
     ap.add_argument("--clique", default="", help="vertex letters to highlight with all edges among them, e.g. abcdef")
+    ap.add_argument("--cert", default="", help="certificate 'M<TAB>colouring' (or the full cert line); draws the 4-colouring and the monochromatic edges")
     a = ap.parse_args()
+    if a.cert:
+        parts = a.cert.split("\t")
+        ms, cs = parts[-2], parts[-1]
+        M = [] if ms == "-" else [tuple(sorted(map(int, e.split("-")))) for e in ms.split(";")]
+        svg(a.alpha.split("\t")[0], a.out, a.title, a.sub, vcol=[int(c) for c in cs], defects=M)
+        raise SystemExit
     hv = [ord(c) - 97 for c in a.clique]
     n, rot = parse(a.alpha)
     he = [(u, v) for u in hv for v in hv if u < v and chr(97 + v) in "".join(chr(97 + w) for w in rot[u])]
