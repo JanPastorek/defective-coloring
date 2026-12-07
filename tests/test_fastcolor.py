@@ -143,3 +143,25 @@ def test_sat_baseline_k7():
     for d in [(0, 1, 1, 1), (0, 0, 1, 2), (0, 0, 0, 3)]:
         col = color_sat(adj, d)
         assert vc.check_coloring(n, adj, "".join(map(str, col)), list(d))
+
+
+# n = 32 instance on which the deterministic dfs exhausts its node limit
+# although CP-SAT colors it at once (found by the counterexample search, PR 6).
+HEAVY_TAIL = ("cgiqEDny,jcen,pFwzkCBebjsgay,lgsm,cBnb,hoEq,acsdli,vrofqtu,lqag,AvxscbnD,"
+              "pwFnCcz,dmtqig,xtlds,CkFyaDjbeB,Efhr,kzFcyw,Eailthf,hvADEo,jxmdgc,mxuhql,"
+              "txvh,jArhux,yzcFkp,msjvut,pcanFzw,pkcwyF,jDrv,cCne,nBck,AjnaEr,orDaqf,pzynkwc")
+
+
+def test_dfs_unknown_falls_back_to_cpsat():
+    import string
+    import run_census as rc
+    from dc_core import FEASIBLE, UNKNOWN
+    from dc_fast import solve as dfs
+    lab = string.ascii_lowercase + string.ascii_uppercase
+    adj = [sorted({lab.index(c) for c in w}) for w in HEAVY_TAIL.split(",")]
+    assert dfs(adj, (0, 1, 1, 1), 10**5)[0] == UNKNOWN
+    cfg = dict(solver="dfs", node_limit=10**5, time_limit=10, retry_time_limit=0)
+    st, col, _, stage = rc._solve_one(adj, (0, 1, 1, 1), cfg)
+    assert (st, stage) == (FEASIBLE, "cpsat")
+    c = [int(x) for x in col]
+    assert all(sum(c[u] == c[v] for u in adj[v]) <= (0, 1, 1, 1)[c[v]] for v in range(32))

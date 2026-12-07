@@ -117,7 +117,11 @@ $n_0 = 14$ for all three vectors (see `fastcolor/README.md`).
 `--solver dfs` uses the exact backtracking solver `census/dcsolve.c` instead
 (compiled automatically into `census/build/`). It never stops undecided unless
 `--node-limit` is set, it is deterministic (the same input gives byte-identical
-certificates), and the manifest records the SHA-256 of `dcsolve.c`. For the
+certificates), and the manifest records the SHA-256 of `dcsolve.c`. If it reaches
+the node limit, the pair goes to CP-SAT (with the usual time limits) before
+anything is reported as `UNKNOWN`: the deterministic search has a heavy tail,
+and the counterexample search found $(0,1,1,1)$ instances at $n = 32$ that
+exhaust $10^8$ nodes but that CP-SAT colors in milliseconds. For the
 census vectors it is about 150 times faster than CP-SAT per graph (see
 `census/BENCHMARK.md`). The certificates are checked by the same independent
 checker, so the solver choice does not affect what is certified.
