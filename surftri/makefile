@@ -21,3 +21,8 @@ surftri-dist:
 # 4-connected (no separating triangle) triangulations, see ../fourconn/README.md
 surftri_4c: surftri.c extend.c plugin_4conn.c
 	${CC} -o surftri_4c ${CFLAGS} '-DPLUGIN="plugin_4conn.c"' surftri.c ${LDFLAGS}
+
+# 4-connected triangulations via the min-degree-4 generator (-m4) plus an
+# output filter; much faster than surftri_4c.  Run as: ./surftri_m4c -m4 n 1
+surftri_m4c: surftri.c extend.c plugin_m4sep.c
+	${CC} -o surftri_m4c ${CFLAGS} '-DPLUGIN="plugin_m4sep.c"' surftri.c ${LDFLAGS}
