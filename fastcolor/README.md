@@ -65,8 +65,23 @@ triangulations; local repair handled every other case.
 census/reproduce_small.sh` certified every order $7 \le n \le 13$ for all
 three vectors (84 shard reports, all passing the independent verifier) in 5.5
 minutes of wall time on 4 cores, verification included. The coloring run used
-95 CPU seconds for $n = 13$, generation included; PR 4's `--solver dfs` run
-used 762 CPU seconds. `make_tables.py` gives $n_0 = 13$.
+76 CPU seconds for $n = 13$, generation included; PR 4's `--solver dfs` run
+used 762 CPU seconds. (An earlier draft said 95 s: `make_tables.py` counted
+part of the run twice because the three per-vector manifests of one run carry
+slightly different finish times. That is fixed.)
+
+**$n = 14$.** The same pipeline with 8 shards colored all 117,839,254
+triangulations of order 14 for all three vectors. Each shard took about 315 s
+of wall time and 128 CPU seconds, 1,026 CPU seconds in all, generation
+included. No pair needed the exact solver; the parent's coloring was still
+valid in 99.81 % ($(0,0,0,3)$), 99.71 % ($(0,0,1,2)$) and 99.69 %
+($(0,1,1,1)$) of the cases, and local repair handled the rest. All 24 shard
+reports pass the independent verifier, so `make_tables.py` now gives
+$n_0 = 14$ for every vector. The first verification attempt ran out of memory
+(about 3.5 GB per vector per process), so `verify_certificates.py` now streams
+the input and the certificates in one pass; verifying $n = 14$ took 29 minutes
+of wall time on 4 cores (8 shard jobs). Manifests and reports:
+`census/manifests/inherit-container-2026-12-07/n14/`.
 
 ## 2. Random triangulations beyond the census
 
