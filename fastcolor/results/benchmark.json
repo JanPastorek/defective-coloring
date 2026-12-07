@@ -1,0 +1,1491 @@
+{
+ "meta": {
+  "platform": "Linux-6.18.44-fc-v1300-x86_64-with-glibc2.39",
+  "python": "3.13.18",
+  "cpu": "model name\t: Intel(R) Xeon(R) Processor @ 2.30GHz",
+  "defects": [
+   [
+    0,
+    1,
+    1,
+    1
+   ],
+   [
+    0,
+    0,
+    1,
+    2
+   ],
+   [
+    0,
+    0,
+    0,
+    3
+   ]
+  ]
+ },
+ "rows": [
+  {
+   "n": 7,
+   "method": "surftri alone",
+   "graphs": 1,
+   "wall_s": 0.002,
+   "graphs_per_s": 478
+  },
+  {
+   "n": 7,
+   "method": "cpsat",
+   "graphs": 1,
+   "sampled": false,
+   "wall_s": 0.01,
+   "graphs_per_s": 96.2,
+   "us_per_instance": 3465.1,
+   "exact_fallback_frac": 1.0,
+   "failed": 0
+  },
+  {
+   "n": 7,
+   "method": "sat",
+   "graphs": 1,
+   "sampled": false,
+   "wall_s": 0.001,
+   "graphs_per_s": 680.3,
+   "us_per_instance": 490.0,
+   "exact_fallback_frac": 1.0,
+   "failed": 0
+  },
+  {
+   "n": 7,
+   "method": "exact",
+   "graphs": 1,
+   "sampled": false,
+   "wall_s": 0.001,
+   "graphs_per_s": 741,
+   "us_per_instance": 450.13,
+   "exact_fallback": 3,
+   "exact_fallback_frac": 1.0,
+   "undecided": 0,
+   "failed": 0,
+   "stages": [
+    {
+     "defects": "0,1,1,1",
+     "G": 0,
+     "W": 0,
+     "L": 0,
+     "E": 1,
+     "I": 0,
+     "U": 0,
+     "exact_calls": 1
+    },
+    {
+     "defects": "0,0,1,2",
+     "G": 0,
+     "W": 0,
+     "L": 0,
+     "E": 1,
+     "I": 0,
+     "U": 0,
+     "exact_calls": 1
+    },
+    {
+     "defects": "0,0,0,3",
+     "G": 0,
+     "W": 0,
+     "L": 0,
+     "E": 1,
+     "I": 0,
+     "U": 0,
+     "exact_calls": 1
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "method": "ls",
+   "graphs": 1,
+   "sampled": false,
+   "wall_s": 0.001,
+   "graphs_per_s": 855,
+   "us_per_instance": 389.73,
+   "exact_fallback": 0,
+   "exact_fallback_frac": 0.0,
+   "undecided": 0,
+   "failed": 0,
+   "stages": [
+    {
+     "defects": "0,1,1,1",
+     "G": 1,
+     "W": 0,
+     "L": 0,
+     "E": 0,
+     "I": 0,
+     "U": 0,
+     "exact_calls": 0
+    },
+    {
+     "defects": "0,0,1,2",
+     "G": 1,
+     "W": 0,
+     "L": 0,
+     "E": 0,
+     "I": 0,
+     "U": 0,
+     "exact_calls": 0
+    },
+    {
+     "defects": "0,0,0,3",
+     "G": 1,
+     "W": 0,
+     "L": 0,
+     "E": 0,
+     "I": 0,
+     "U": 0,
+     "exact_calls": 0
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "method": "warm",
+   "graphs": 1,
+   "sampled": false,
+   "wall_s": 0.001,
+   "graphs_per_s": 690,
+   "us_per_instance": 482.88,
+   "exact_fallback": 0,
+   "exact_fallback_frac": 0.0,
+   "undecided": 0,
+   "failed": 0,
+   "stages": [
+    {
+     "defects": "0,1,1,1",
+     "G": 1,
+     "W": 0,
+     "L": 0,
+     "E": 0,
+     "I": 0,
+     "U": 0,
+     "exact_calls": 0
+    },
+    {
+     "defects": "0,0,1,2",
+     "G": 1,
+     "W": 0,
+     "L": 0,
+     "E": 0,
+     "I": 0,
+     "U": 0,
+     "exact_calls": 0
+    },
+    {
+     "defects": "0,0,0,3",
+     "G": 1,
+     "W": 0,
+     "L": 0,
+     "E": 0,
+     "I": 0,
+     "U": 0,
+     "exact_calls": 0
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "method": "inherit",
+   "graphs": 1,
+   "sampled": false,
+   "wall_s": 0.002,
+   "graphs_per_s": 635,
+   "us_per_instance": 524.76,
+   "exact_fallback": 0,
+   "exact_fallback_frac": 0.0,
+   "undecided": 0,
+   "failed": 0,
+   "stages": [
+    {
+     "defects": "0,1,1,1",
+     "P": 0,
+     "R": 0,
+     "G": 1,
+     "L": 0,
+     "E": 0,
+     "I": 0,
+     "U": 0,
+     "interior_fail": 0
+    },
+    {
+     "defects": "0,0,1,2",
+     "P": 0,
+     "R": 0,
+     "G": 1,
+     "L": 0,
+     "E": 0,
+     "I": 0,
+     "U": 0,
+     "interior_fail": 0
+    },
+    {
+     "defects": "0,0,0,3",
+     "P": 0,
+     "R": 0,
+     "G": 1,
+     "L": 0,
+     "E": 0,
+     "I": 0,
+     "U": 0,
+     "interior_fail": 0
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "method": "surftri alone",
+   "graphs": 7,
+   "wall_s": 0.002,
+   "graphs_per_s": 4145
+  },
+  {
+   "n": 8,
+   "method": "cpsat",
+   "graphs": 7,
+   "sampled": false,
+   "wall_s": 0.071,
+   "graphs_per_s": 98.8,
+   "us_per_instance": 3373.5,
+   "exact_fallback_frac": 1.0,
+   "failed": 0
+  },
+  {
+   "n": 8,
+   "method": "sat",
+   "graphs": 7,
+   "sampled": false,
+   "wall_s": 0.009,
+   "graphs_per_s": 788.3,
+   "us_per_instance": 422.9,
+   "exact_fallback_frac": 1.0,
+   "failed": 0
+  },
+  {
+   "n": 8,
+   "method": "exact",
+   "graphs": 7,
+   "sampled": false,
+   "wall_s": 0.001,
+   "graphs_per_s": 4841,
+   "us_per_instance": 68.86,
+   "exact_fallback": 21,
+   "exact_fallback_frac": 1.0,
+   "undecided": 0,
+   "failed": 0,
+   "stages": [
+    {
+     "defects": "0,1,1,1",
+     "G": 0,
+     "W": 0,
+     "L": 0,
+     "E": 7,
+     "I": 0,
+     "U": 0,
+     "exact_calls": 7
+    },
+    {
+     "defects": "0,0,1,2",
+     "G": 0,
+     "W": 0,
+     "L": 0,
+     "E": 7,
+     "I": 0,
+     "U": 0,
+     "exact_calls": 7
+    },
+    {
+     "defects": "0,0,0,3",
+     "G": 0,
+     "W": 0,
+     "L": 0,
+     "E": 7,
+     "I": 0,
+     "U": 0,
+     "exact_calls": 7
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "method": "ls",
+   "graphs": 7,
+   "sampled": false,
+   "wall_s": 0.002,
+   "graphs_per_s": 4562,
+   "us_per_instance": 73.07,
+   "exact_fallback": 0,
+   "exact_fallback_frac": 0.0,
+   "undecided": 0,
+   "failed": 0,
+   "stages": [
+    {
+     "defects": "0,1,1,1",
+     "G": 4,
+     "W": 0,
+     "L": 3,
+     "E": 0,
+     "I": 0,
+     "U": 0,
+     "exact_calls": 0
+    },
+    {
+     "defects": "0,0,1,2",
+     "G": 5,
+     "W": 0,
+     "L": 2,
+     "E": 0,
+     "I": 0,
+     "U": 0,
+     "exact_calls": 0
+    },
+    {
+     "defects": "0,0,0,3",
+     "G": 6,
+     "W": 0,
+     "L": 1,
+     "E": 0,
+     "I": 0,
+     "U": 0,
+     "exact_calls": 0
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "method": "warm",
+   "graphs": 7,
+   "sampled": false,
+   "wall_s": 0.001,
+   "graphs_per_s": 5362,
+   "us_per_instance": 62.17,
+   "exact_fallback": 0,
+   "exact_fallback_frac": 0.0,
+   "undecided": 0,
+   "failed": 0,
+   "stages": [
+    {
+     "defects": "0,1,1,1",
+     "G": 1,
+     "W": 4,
+     "L": 2,
+     "E": 0,
+     "I": 0,
+     "U": 0,
+     "exact_calls": 0
+    },
+    {
+     "defects": "0,0,1,2",
+     "G": 1,
+     "W": 3,
+     "L": 3,
+     "E": 0,
+     "I": 0,
+     "U": 0,
+     "exact_calls": 0
+    },
+    {
+     "defects": "0,0,0,3",
+     "G": 1,
+     "W": 4,
+     "L": 2,
+     "E": 0,
+     "I": 0,
+     "U": 0,
+     "exact_calls": 0
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "method": "inherit",
+   "graphs": 7,
+   "sampled": false,
+   "wall_s": 0.002,
+   "graphs_per_s": 3816,
+   "us_per_instance": 87.34,
+   "exact_fallback": 0,
+   "exact_fallback_frac": 0.0,
+   "undecided": 0,
+   "failed": 0,
+   "stages": [
+    {
+     "defects": "0,1,1,1",
+     "P": 3,
+     "R": 0,
+     "G": 3,
+     "L": 1,
+     "E": 0,
+     "I": 0,
+     "U": 0,
+     "interior_fail": 0
+    },
+    {
+     "defects": "0,0,1,2",
+     "P": 3,
+     "R": 0,
+     "G": 2,
+     "L": 2,
+     "E": 0,
+     "I": 0,
+     "U": 0,
+     "interior_fail": 0
+    },
+    {
+     "defects": "0,0,0,3",
+     "P": 3,
+     "R": 0,
+     "G": 3,
+     "L": 1,
+     "E": 0,
+     "I": 0,
+     "U": 0,
+     "interior_fail": 0
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "method": "surftri alone",
+   "graphs": 112,
+   "wall_s": 0.002,
+   "graphs_per_s": 59789
+  },
+  {
+   "n": 9,
+   "method": "cpsat",
+   "graphs": 112,
+   "sampled": false,
+   "wall_s": 1.042,
+   "graphs_per_s": 107.4,
+   "us_per_instance": 3102.6,
+   "exact_fallback_frac": 1.0,
+   "failed": 0
+  },
+  {
+   "n": 9,
+   "method": "sat",
+   "graphs": 112,
+   "sampled": false,
+   "wall_s": 0.144,
+   "graphs_per_s": 778.5,
+   "us_per_instance": 428.1,
+   "exact_fallback_frac": 1.0,
+   "failed": 0
+  },
+  {
+   "n": 9,
+   "method": "exact",
+   "graphs": 112,
+   "sampled": false,
+   "wall_s": 0.003,
+   "graphs_per_s": 40760,
+   "us_per_instance": 8.18,
+   "exact_fallback": 336,
+   "exact_fallback_frac": 1.0,
+   "undecided": 0,
+   "failed": 0,
+   "stages": [
+    {
+     "defects": "0,1,1,1",
+     "G": 0,
+     "W": 0,
+     "L": 0,
+     "E": 112,
+     "I": 0,
+     "U": 0,
+     "exact_calls": 112
+    },
+    {
+     "defects": "0,0,1,2",
+     "G": 0,
+     "W": 0,
+     "L": 0,
+     "E": 112,
+     "I": 0,
+     "U": 0,
+     "exact_calls": 112
+    },
+    {
+     "defects": "0,0,0,3",
+     "G": 0,
+     "W": 0,
+     "L": 0,
+     "E": 112,
+     "I": 0,
+     "U": 0,
+     "exact_calls": 112
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "method": "ls",
+   "graphs": 112,
+   "sampled": false,
+   "wall_s": 0.002,
+   "graphs_per_s": 71241,
+   "us_per_instance": 4.68,
+   "exact_fallback": 0,
+   "exact_fallback_frac": 0.0,
+   "undecided": 0,
+   "failed": 0,
+   "stages": [
+    {
+     "defects": "0,1,1,1",
+     "G": 91,
+     "W": 0,
+     "L": 21,
+     "E": 0,
+     "I": 0,
+     "U": 0,
+     "exact_calls": 0
+    },
+    {
+     "defects": "0,0,1,2",
+     "G": 97,
+     "W": 0,
+     "L": 15,
+     "E": 0,
+     "I": 0,
+     "U": 0,
+     "exact_calls": 0
+    },
+    {
+     "defects": "0,0,0,3",
+     "G": 107,
+     "W": 0,
+     "L": 5,
+     "E": 0,
+     "I": 0,
+     "U": 0,
+     "exact_calls": 0
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "method": "warm",
+   "graphs": 112,
+   "sampled": false,
+   "wall_s": 0.002,
+   "graphs_per_s": 64131,
+   "us_per_instance": 5.2,
+   "exact_fallback": 0,
+   "exact_fallback_frac": 0.0,
+   "undecided": 0,
+   "failed": 0,
+   "stages": [
+    {
+     "defects": "0,1,1,1",
+     "G": 1,
+     "W": 25,
+     "L": 86,
+     "E": 0,
+     "I": 0,
+     "U": 0,
+     "exact_calls": 0
+    },
+    {
+     "defects": "0,0,1,2",
+     "G": 1,
+     "W": 31,
+     "L": 80,
+     "E": 0,
+     "I": 0,
+     "U": 0,
+     "exact_calls": 0
+    },
+    {
+     "defects": "0,0,0,3",
+     "G": 1,
+     "W": 31,
+     "L": 80,
+     "E": 0,
+     "I": 0,
+     "U": 0,
+     "exact_calls": 0
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "method": "inherit",
+   "graphs": 112,
+   "sampled": false,
+   "wall_s": 0.003,
+   "graphs_per_s": 38220,
+   "us_per_instance": 8.72,
+   "exact_fallback": 0,
+   "exact_fallback_frac": 0.0,
+   "undecided": 0,
+   "failed": 0,
+   "stages": [
+    {
+     "defects": "0,1,1,1",
+     "P": 88,
+     "R": 9,
+     "G": 14,
+     "L": 1,
+     "E": 0,
+     "I": 0,
+     "U": 0,
+     "interior_fail": 0
+    },
+    {
+     "defects": "0,0,1,2",
+     "P": 93,
+     "R": 4,
+     "G": 15,
+     "L": 0,
+     "E": 0,
+     "I": 0,
+     "U": 0,
+     "interior_fail": 0
+    },
+    {
+     "defects": "0,0,0,3",
+     "P": 95,
+     "R": 2,
+     "G": 15,
+     "L": 0,
+     "E": 0,
+     "I": 0,
+     "U": 0,
+     "interior_fail": 0
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "method": "surftri alone",
+   "graphs": 2109,
+   "wall_s": 0.004,
+   "graphs_per_s": 479005
+  },
+  {
+   "n": 10,
+   "method": "cpsat",
+   "graphs": 2109,
+   "sampled": false,
+   "wall_s": 24.417,
+   "graphs_per_s": 86.4,
+   "us_per_instance": 3859.2,
+   "exact_fallback_frac": 1.0,
+   "failed": 0
+  },
+  {
+   "n": 10,
+   "method": "sat",
+   "graphs": 2109,
+   "sampled": false,
+   "wall_s": 3.187,
+   "graphs_per_s": 661.7,
+   "us_per_instance": 503.7,
+   "exact_fallback_frac": 1.0,
+   "failed": 0
+  },
+  {
+   "n": 10,
+   "method": "exact",
+   "graphs": 2109,
+   "sampled": false,
+   "wall_s": 0.025,
+   "graphs_per_s": 84178,
+   "us_per_instance": 3.96,
+   "exact_fallback": 6327,
+   "exact_fallback_frac": 1.0,
+   "undecided": 0,
+   "failed": 0,
+   "stages": [
+    {
+     "defects": "0,1,1,1",
+     "G": 0,
+     "W": 0,
+     "L": 0,
+     "E": 2109,
+     "I": 0,
+     "U": 0,
+     "exact_calls": 2109
+    },
+    {
+     "defects": "0,0,1,2",
+     "G": 0,
+     "W": 0,
+     "L": 0,
+     "E": 2109,
+     "I": 0,
+     "U": 0,
+     "exact_calls": 2109
+    },
+    {
+     "defects": "0,0,0,3",
+     "G": 0,
+     "W": 0,
+     "L": 0,
+     "E": 2109,
+     "I": 0,
+     "U": 0,
+     "exact_calls": 2109
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "method": "ls",
+   "graphs": 2109,
+   "sampled": false,
+   "wall_s": 0.011,
+   "graphs_per_s": 200653,
+   "us_per_instance": 1.66,
+   "exact_fallback": 0,
+   "exact_fallback_frac": 0.0,
+   "undecided": 0,
+   "failed": 0,
+   "stages": [
+    {
+     "defects": "0,1,1,1",
+     "G": 1754,
+     "W": 0,
+     "L": 355,
+     "E": 0,
+     "I": 0,
+     "U": 0,
+     "exact_calls": 0
+    },
+    {
+     "defects": "0,0,1,2",
+     "G": 1960,
+     "W": 0,
+     "L": 149,
+     "E": 0,
+     "I": 0,
+     "U": 0,
+     "exact_calls": 0
+    },
+    {
+     "defects": "0,0,0,3",
+     "G": 2063,
+     "W": 0,
+     "L": 46,
+     "E": 0,
+     "I": 0,
+     "U": 0,
+     "exact_calls": 0
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "method": "warm",
+   "graphs": 2109,
+   "sampled": false,
+   "wall_s": 0.011,
+   "graphs_per_s": 199238,
+   "us_per_instance": 1.67,
+   "exact_fallback": 0,
+   "exact_fallback_frac": 0.0,
+   "undecided": 0,
+   "failed": 0,
+   "stages": [
+    {
+     "defects": "0,1,1,1",
+     "G": 1,
+     "W": 654,
+     "L": 1454,
+     "E": 0,
+     "I": 0,
+     "U": 0,
+     "exact_calls": 0
+    },
+    {
+     "defects": "0,0,1,2",
+     "G": 1,
+     "W": 709,
+     "L": 1399,
+     "E": 0,
+     "I": 0,
+     "U": 0,
+     "exact_calls": 0
+    },
+    {
+     "defects": "0,0,0,3",
+     "G": 1,
+     "W": 705,
+     "L": 1403,
+     "E": 0,
+     "I": 0,
+     "U": 0,
+     "exact_calls": 0
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "method": "inherit",
+   "graphs": 2109,
+   "sampled": false,
+   "wall_s": 0.01,
+   "graphs_per_s": 201164,
+   "us_per_instance": 1.66,
+   "exact_fallback": 0,
+   "exact_fallback_frac": 0.0,
+   "undecided": 0,
+   "failed": 0,
+   "stages": [
+    {
+     "defects": "0,1,1,1",
+     "P": 2025,
+     "R": 83,
+     "G": 1,
+     "L": 0,
+     "E": 0,
+     "I": 0,
+     "U": 0,
+     "interior_fail": 0
+    },
+    {
+     "defects": "0,0,1,2",
+     "P": 2059,
+     "R": 49,
+     "G": 1,
+     "L": 0,
+     "E": 0,
+     "I": 0,
+     "U": 0,
+     "interior_fail": 0
+    },
+    {
+     "defects": "0,0,0,3",
+     "P": 2084,
+     "R": 24,
+     "G": 1,
+     "L": 0,
+     "E": 0,
+     "I": 0,
+     "U": 0,
+     "interior_fail": 0
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "method": "surftri alone",
+   "graphs": 37867,
+   "wall_s": 0.042,
+   "graphs_per_s": 911838
+  },
+  {
+   "n": 11,
+   "method": "cpsat",
+   "graphs": 3000,
+   "sampled": true,
+   "wall_s": 34.892,
+   "graphs_per_s": 86.0,
+   "us_per_instance": 3876.9,
+   "exact_fallback_frac": 1.0,
+   "failed": 0
+  },
+  {
+   "n": 11,
+   "method": "sat",
+   "graphs": 3000,
+   "sampled": true,
+   "wall_s": 6.19,
+   "graphs_per_s": 484.7,
+   "us_per_instance": 687.8,
+   "exact_fallback_frac": 1.0,
+   "failed": 0
+  },
+  {
+   "n": 11,
+   "method": "exact",
+   "graphs": 37867,
+   "sampled": false,
+   "wall_s": 0.383,
+   "graphs_per_s": 98751,
+   "us_per_instance": 3.38,
+   "exact_fallback": 113601,
+   "exact_fallback_frac": 1.0,
+   "undecided": 0,
+   "failed": 0,
+   "stages": [
+    {
+     "defects": "0,1,1,1",
+     "G": 0,
+     "W": 0,
+     "L": 0,
+     "E": 37867,
+     "I": 0,
+     "U": 0,
+     "exact_calls": 37867
+    },
+    {
+     "defects": "0,0,1,2",
+     "G": 0,
+     "W": 0,
+     "L": 0,
+     "E": 37867,
+     "I": 0,
+     "U": 0,
+     "exact_calls": 37867
+    },
+    {
+     "defects": "0,0,0,3",
+     "G": 0,
+     "W": 0,
+     "L": 0,
+     "E": 37867,
+     "I": 0,
+     "U": 0,
+     "exact_calls": 37867
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "method": "ls",
+   "graphs": 37867,
+   "sampled": false,
+   "wall_s": 0.151,
+   "graphs_per_s": 250460,
+   "us_per_instance": 1.33,
+   "exact_fallback": 0,
+   "exact_fallback_frac": 0.0,
+   "undecided": 0,
+   "failed": 0,
+   "stages": [
+    {
+     "defects": "0,1,1,1",
+     "G": 32465,
+     "W": 0,
+     "L": 5402,
+     "E": 0,
+     "I": 0,
+     "U": 0,
+     "exact_calls": 0
+    },
+    {
+     "defects": "0,0,1,2",
+     "G": 35951,
+     "W": 0,
+     "L": 1916,
+     "E": 0,
+     "I": 0,
+     "U": 0,
+     "exact_calls": 0
+    },
+    {
+     "defects": "0,0,0,3",
+     "G": 37472,
+     "W": 0,
+     "L": 395,
+     "E": 0,
+     "I": 0,
+     "U": 0,
+     "exact_calls": 0
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "method": "warm",
+   "graphs": 37867,
+   "sampled": false,
+   "wall_s": 0.185,
+   "graphs_per_s": 204590,
+   "us_per_instance": 1.63,
+   "exact_fallback": 2,
+   "exact_fallback_frac": 1.7605478825010344e-05,
+   "undecided": 0,
+   "failed": 0,
+   "stages": [
+    {
+     "defects": "0,1,1,1",
+     "G": 1,
+     "W": 12094,
+     "L": 25771,
+     "E": 1,
+     "I": 0,
+     "U": 0,
+     "exact_calls": 1
+    },
+    {
+     "defects": "0,0,1,2",
+     "G": 1,
+     "W": 12535,
+     "L": 25330,
+     "E": 1,
+     "I": 0,
+     "U": 0,
+     "exact_calls": 1
+    },
+    {
+     "defects": "0,0,0,3",
+     "G": 1,
+     "W": 13278,
+     "L": 24588,
+     "E": 0,
+     "I": 0,
+     "U": 0,
+     "exact_calls": 0
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "method": "inherit",
+   "graphs": 37867,
+   "sampled": false,
+   "wall_s": 0.153,
+   "graphs_per_s": 246940,
+   "us_per_instance": 1.35,
+   "exact_fallback": 0,
+   "exact_fallback_frac": 0.0,
+   "undecided": 0,
+   "failed": 0,
+   "stages": [
+    {
+     "defects": "0,1,1,1",
+     "P": 37293,
+     "R": 574,
+     "G": 0,
+     "L": 0,
+     "E": 0,
+     "I": 0,
+     "U": 0,
+     "interior_fail": 0
+    },
+    {
+     "defects": "0,0,1,2",
+     "P": 37370,
+     "R": 497,
+     "G": 0,
+     "L": 0,
+     "E": 0,
+     "I": 0,
+     "U": 0,
+     "interior_fail": 0
+    },
+    {
+     "defects": "0,0,0,3",
+     "P": 37635,
+     "R": 232,
+     "G": 0,
+     "L": 0,
+     "E": 0,
+     "I": 0,
+     "U": 0,
+     "interior_fail": 0
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "method": "surftri alone",
+   "graphs": 605496,
+   "wall_s": 0.652,
+   "graphs_per_s": 928965
+  },
+  {
+   "n": 12,
+   "method": "cpsat",
+   "graphs": 3000,
+   "sampled": true,
+   "wall_s": 36.161,
+   "graphs_per_s": 83.0,
+   "us_per_instance": 4017.9,
+   "exact_fallback_frac": 1.0,
+   "failed": 0
+  },
+  {
+   "n": 12,
+   "method": "sat",
+   "graphs": 3000,
+   "sampled": true,
+   "wall_s": 6.521,
+   "graphs_per_s": 460.1,
+   "us_per_instance": 724.5,
+   "exact_fallback_frac": 1.0,
+   "failed": 0
+  },
+  {
+   "n": 12,
+   "method": "exact",
+   "graphs": 605496,
+   "sampled": false,
+   "wall_s": 7.041,
+   "graphs_per_s": 85995,
+   "us_per_instance": 3.88,
+   "exact_fallback": 1816488,
+   "exact_fallback_frac": 1.0,
+   "undecided": 0,
+   "failed": 0,
+   "stages": [
+    {
+     "defects": "0,1,1,1",
+     "G": 0,
+     "W": 0,
+     "L": 0,
+     "E": 605496,
+     "I": 0,
+     "U": 0,
+     "exact_calls": 605496
+    },
+    {
+     "defects": "0,0,1,2",
+     "G": 0,
+     "W": 0,
+     "L": 0,
+     "E": 605496,
+     "I": 0,
+     "U": 0,
+     "exact_calls": 605496
+    },
+    {
+     "defects": "0,0,0,3",
+     "G": 0,
+     "W": 0,
+     "L": 0,
+     "E": 605496,
+     "I": 0,
+     "U": 0,
+     "exact_calls": 605496
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "method": "ls",
+   "graphs": 605496,
+   "sampled": false,
+   "wall_s": 2.812,
+   "graphs_per_s": 215326,
+   "us_per_instance": 1.55,
+   "exact_fallback": 4,
+   "exact_fallback_frac": 2.202051431113225e-06,
+   "undecided": 0,
+   "failed": 0,
+   "stages": [
+    {
+     "defects": "0,1,1,1",
+     "G": 532596,
+     "W": 0,
+     "L": 72897,
+     "E": 3,
+     "I": 0,
+     "U": 0,
+     "exact_calls": 3
+    },
+    {
+     "defects": "0,0,1,2",
+     "G": 583979,
+     "W": 0,
+     "L": 21517,
+     "E": 0,
+     "I": 0,
+     "U": 0,
+     "exact_calls": 0
+    },
+    {
+     "defects": "0,0,0,3",
+     "G": 601975,
+     "W": 0,
+     "L": 3520,
+     "E": 1,
+     "I": 0,
+     "U": 0,
+     "exact_calls": 1
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "method": "warm",
+   "graphs": 605496,
+   "sampled": false,
+   "wall_s": 3.851,
+   "graphs_per_s": 157236,
+   "us_per_instance": 2.12,
+   "exact_fallback": 36,
+   "exact_fallback_frac": 1.9818462880019025e-05,
+   "undecided": 0,
+   "failed": 0,
+   "stages": [
+    {
+     "defects": "0,1,1,1",
+     "G": 1,
+     "W": 209014,
+     "L": 396445,
+     "E": 36,
+     "I": 0,
+     "U": 0,
+     "exact_calls": 36
+    },
+    {
+     "defects": "0,0,1,2",
+     "G": 1,
+     "W": 210052,
+     "L": 395443,
+     "E": 0,
+     "I": 0,
+     "U": 0,
+     "exact_calls": 0
+    },
+    {
+     "defects": "0,0,0,3",
+     "G": 0,
+     "W": 216007,
+     "L": 389489,
+     "E": 0,
+     "I": 0,
+     "U": 0,
+     "exact_calls": 0
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "method": "inherit",
+   "graphs": 605496,
+   "sampled": false,
+   "wall_s": 2.196,
+   "graphs_per_s": 275774,
+   "us_per_instance": 1.21,
+   "exact_fallback": 0,
+   "exact_fallback_frac": 0.0,
+   "undecided": 0,
+   "failed": 0,
+   "stages": [
+    {
+     "defects": "0,1,1,1",
+     "P": 600954,
+     "R": 4542,
+     "G": 0,
+     "L": 0,
+     "E": 0,
+     "I": 0,
+     "U": 0,
+     "interior_fail": 0
+    },
+    {
+     "defects": "0,0,1,2",
+     "P": 601088,
+     "R": 4408,
+     "G": 0,
+     "L": 0,
+     "E": 0,
+     "I": 0,
+     "U": 0,
+     "interior_fail": 0
+    },
+    {
+     "defects": "0,0,0,3",
+     "P": 603198,
+     "R": 2298,
+     "G": 0,
+     "L": 0,
+     "E": 0,
+     "I": 0,
+     "U": 0,
+     "interior_fail": 0
+    }
+   ]
+  },
+  {
+   "n": 13,
+   "method": "surftri alone",
+   "graphs": 8778329,
+   "wall_s": 7.88,
+   "graphs_per_s": 1114011
+  },
+  {
+   "n": 13,
+   "method": "exact",
+   "graphs": 8778329,
+   "sampled": false,
+   "wall_s": 119.634,
+   "graphs_per_s": 73377,
+   "us_per_instance": 4.54,
+   "exact_fallback": 26334987,
+   "exact_fallback_frac": 1.0,
+   "undecided": 0,
+   "failed": 0,
+   "stages": [
+    {
+     "defects": "0,1,1,1",
+     "G": 0,
+     "W": 0,
+     "L": 0,
+     "E": 8778329,
+     "I": 0,
+     "U": 0,
+     "exact_calls": 8778329
+    },
+    {
+     "defects": "0,0,1,2",
+     "G": 0,
+     "W": 0,
+     "L": 0,
+     "E": 8778329,
+     "I": 0,
+     "U": 0,
+     "exact_calls": 8778329
+    },
+    {
+     "defects": "0,0,0,3",
+     "G": 0,
+     "W": 0,
+     "L": 0,
+     "E": 8778329,
+     "I": 0,
+     "U": 0,
+     "exact_calls": 8778329
+    }
+   ]
+  },
+  {
+   "n": 13,
+   "method": "ls",
+   "graphs": 8778329,
+   "sampled": false,
+   "wall_s": 43.402,
+   "graphs_per_s": 202256,
+   "us_per_instance": 1.65,
+   "exact_fallback": 38,
+   "exact_fallback_frac": 1.4429473612422895e-06,
+   "undecided": 0,
+   "failed": 0,
+   "stages": [
+    {
+     "defects": "0,1,1,1",
+     "G": 7874661,
+     "W": 0,
+     "L": 903631,
+     "E": 37,
+     "I": 0,
+     "U": 0,
+     "exact_calls": 37
+    },
+    {
+     "defects": "0,0,1,2",
+     "G": 8541247,
+     "W": 0,
+     "L": 237082,
+     "E": 0,
+     "I": 0,
+     "U": 0,
+     "exact_calls": 0
+    },
+    {
+     "defects": "0,0,0,3",
+     "G": 8743649,
+     "W": 0,
+     "L": 34679,
+     "E": 1,
+     "I": 0,
+     "U": 0,
+     "exact_calls": 1
+    }
+   ]
+  },
+  {
+   "n": 13,
+   "method": "warm",
+   "graphs": 8778329,
+   "sampled": false,
+   "wall_s": 54.504,
+   "graphs_per_s": 161060,
+   "us_per_instance": 2.07,
+   "exact_fallback": 277,
+   "exact_fallback_frac": 1.051832681747669e-05,
+   "undecided": 0,
+   "failed": 0,
+   "stages": [
+    {
+     "defects": "0,1,1,1",
+     "G": 1,
+     "W": 3135054,
+     "L": 5643004,
+     "E": 270,
+     "I": 0,
+     "U": 0,
+     "exact_calls": 270
+    },
+    {
+     "defects": "0,0,1,2",
+     "G": 1,
+     "W": 3125618,
+     "L": 5652709,
+     "E": 1,
+     "I": 0,
+     "U": 0,
+     "exact_calls": 1
+    },
+    {
+     "defects": "0,0,0,3",
+     "G": 1,
+     "W": 3144965,
+     "L": 5633357,
+     "E": 6,
+     "I": 0,
+     "U": 0,
+     "exact_calls": 6
+    }
+   ]
+  },
+  {
+   "n": 13,
+   "method": "inherit",
+   "graphs": 8778329,
+   "sampled": false,
+   "wall_s": 31.573,
+   "graphs_per_s": 278036,
+   "us_per_instance": 1.2,
+   "exact_fallback": 0,
+   "exact_fallback_frac": 0.0,
+   "undecided": 0,
+   "failed": 0,
+   "stages": [
+    {
+     "defects": "0,1,1,1",
+     "P": 8734955,
+     "R": 43374,
+     "G": 0,
+     "L": 0,
+     "E": 0,
+     "I": 0,
+     "U": 0,
+     "interior_fail": 0
+    },
+    {
+     "defects": "0,0,1,2",
+     "P": 8737705,
+     "R": 40624,
+     "G": 0,
+     "L": 0,
+     "E": 0,
+     "I": 0,
+     "U": 0,
+     "interior_fail": 0
+    },
+    {
+     "defects": "0,0,0,3",
+     "P": 8754664,
+     "R": 23665,
+     "G": 0,
+     "L": 0,
+     "E": 0,
+     "I": 0,
+     "U": 0,
+     "interior_fail": 0
+    }
+   ]
+  }
+ ]
+}
