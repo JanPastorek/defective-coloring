@@ -100,8 +100,9 @@ Edge-width and colourability play no part in the generator's decisions.
 * **Completeness assumption, checked.** `tools/check_reducible.c` builds
   $T/uv$ from scratch for every edge with two common neighbours and tests
   4-connectivity independently of split4. Every 4-connected toroidal
-  triangulation with $n \le 16$ is irreducible or has a 4-connectivity-
-  preserving contraction (482,638,809 graphs at $n = 16$, 0 "stuck"). No
+  triangulation with $n \le 17$ is irreducible or has a 4-connectivity-
+  preserving contraction (482,638,809 graphs at $n = 16$ and
+  3,699,372,970 at $n = 17$, 0 "stuck"). No
   theorem in the literature that guarantees this for all $n$ is cited here.
   D. Barnette, *Generating the 4-connected and strongly 4-connected
   triangulations on the torus and projective plane* (Discrete Math., 1990) is
@@ -109,7 +110,8 @@ Edge-width and colourability play no part in the generator's decisions.
 * **Agreement with the other generators** (`fourconn/compare_generators.py`):
   the same counts and the same isomorphism classes of maps (canonical codes)
   as `surftri_4c` and `surftri -m4` + filter for $n \le 13$, and the same
-  counts at $n = 14$ (7,500,641).
+  counts at $n = 14$ (7,500,641) and $n = 16$ (482,638,809, all three
+  generators; see `results/compare4c/summary.md`).
 
 ## Benchmarks (one core, $n = 14$, 7,500,641 maps)
 
@@ -119,6 +121,8 @@ Edge-width and colourability play no part in the generator's decisions.
 | `surftri_4c` (all triangulations, with pruning on separating triangles) | 120 s |
 | `split4` | 136 s |
 
-At $n = 13$ the times are 1.5 s, 11 s and 14 s. `surftri -m4` generates the
+At $n = 13$ the times are 1.5 s, 11 s and 14 s. At $n = 16$ (CPU summed
+over parts on PERUN): `surftri_m4c` 686 s, `split4` 8,366 s, `surftri_4c`
+11,246 s. `surftri -m4` generates the
 min-degree-4 triangulations directly, and only about 2–11 % of those
 ($n = 13$ to $17$) have a separating triangle, so filtering them is cheap.
