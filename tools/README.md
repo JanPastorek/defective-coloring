@@ -120,5 +120,5 @@ Edge-width and colourability play no part in the generator's decisions.
 | `split4` | 136 s |
 
 At $n = 13$ the times are 1.5 s, 11 s and 14 s. `surftri -m4` generates the
-min-degree-4 triangulations directly, and only about 2–9 % of those
+min-degree-4 triangulations directly, and only about 2–11 % of those
 ($n = 13$ to $17$) have a separating triangle, so filtering them is cheap.
