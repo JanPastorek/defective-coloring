@@ -130,6 +130,8 @@ cd surftri
 ./surftri -a 12 1 0/4 | python -I ../census/verify_certificates.py ../results/n12/d*/shard0000-0004.json
 ```
 
+It reads the input and the certificates as streams, parses each graph once
+for all manifests given, and uses a few megabytes of memory at any order.
 It confirms the input hash, the graph count, the certificate hash, that every
 graph is simple with $|E| = 3|V|$, and that every coloring satisfies
 $\Delta(G[\varphi^{-1}(i)]) \le d_i$. It exits non-zero on any failure.
