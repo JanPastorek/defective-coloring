@@ -17,3 +17,8 @@ chromatic number, clique number, the least number of monochromatic edges in a
 3-colouring whose monochromatic edges form a matching ("none" if there is no such
 3-colouring), whether that is <= 3 (i.e. chi(T/M) <= 3 for a matching M, |M| <= 3),
 the same minimum for 4 colours, edge-width and face-width.
+
+`all_M3_4c_defect_classes.tsv` (`conjecture/defect_classes.py`): the least number of
+colour classes that contain all the monochromatic edges, in a 4-colouring whose
+monochromatic edges form a matching of at most 3 edges (and with no bound on the
+number of edges), with one realised defect vector (monochromatic edges per class).
