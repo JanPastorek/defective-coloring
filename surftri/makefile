@@ -17,3 +17,8 @@ surftri-dist:
 	cp -aL surftri.c extend.c makefile surftri-guide.txt surftri-counts.txt genus0.alpha genus0m4.alpha genus1.alpha genus-1.alpha genus-2.alpha genus0.holes genus1.holes genus-1.holes genus-2.holes genus0.quad genus0m3.quad genus1.quad genus-1m3.quad  genus-1.quad genus-2.quad surftri.989
 	tar -C surftri.989 -zcvf surftri.0.989.tgz .
 	rm -R surftri.989
+
+# defective coloring during generation (parent-coloring inheritance), see ../fastcolor/README.md
+DCINC=../fastcolor
+surftri_dc: surftri.c extend.c plugin_dcolor.c ${DCINC}/dc_search.h
+	${CC} -o surftri_dc ${CFLAGS} -I${DCINC} '-DPLUGIN="plugin_dcolor.c"' surftri.c ${LDFLAGS}

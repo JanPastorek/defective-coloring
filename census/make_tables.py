@@ -76,6 +76,8 @@ def summarize(mans, ver):
             "n": n, "defects": list(d), "shards": len(ms), "complete_shard_set": complete,
             "graphs": tot, "census_size": CENSUS.get(n), **c,
             "retried_after_unknown": sum(m["retried_after_unknown"] for m in ms),
+            "methods": sorted({m.get("method", "exact") for m in ms}),
+            "exact_fallback": sum(m.get("exact_fallback", m["n_graphs"]) for m in ms),
             "verified": verified, "certified": cert,
             "wall_time_s_sum": round(sum(m["wall_time_s"] for m in ms), 1),
             "source_cmds": sorted({m["source_cmd"] for m in ms}),
@@ -127,9 +129,9 @@ def main(argv=None):
     orders = sorted({r["n"] for r in rows})
     by = {(r["n"], tuple(r["defects"])): r for r in rows}
     L = [r"\begin{table}[ht]", r"\centering", r"\small",
-         r"\begin{tabular}{r r " + " ".join(["c"] * len(defects)) + r" r}", r"\hline",
+         r"\begin{tabular}{r r " + " ".join(["c"] * len(defects)) + r" r r}", r"\hline",
          r"$n$ & triangulations & " + " & ".join(f"${vec(d)}$" for d in defects)
-         + r" & CPU time (h) \\", r"\hline"]
+         + r" & exact solver & CPU time (s) \\", r"\hline"]
     for n in orders:
         cells = []
         for d in defects:
@@ -141,14 +143,17 @@ def main(argv=None):
             else:
                 cells.append(f"{r['FEASIBLE']}/{r['INFEASIBLE']}/{r['UNKNOWN']}")
         g = max(by[(n, d)]["graphs"] for d in defects if (n, d) in by)
+        ex = sum(by[(n, d)]["exact_fallback"] for d in defects if (n, d) in by)
         L.append(f"{n} & {fmt_int(g)} & " + " & ".join(cells)
-                 + f" & {cpu.get(n, 0) / 3600:.1f} \\\\")
+                 + f" & {fmt_int(ex)} & {cpu.get(n, 0):.0f} \\\\")
     L += [r"\hline", r"\end{tabular}",
           r"\caption{Exhaustive check of the \texttt{surftri} census of triangulations of the torus. "
           r"A \checkmark{} means that every triangulation of that order received a coloring with the "
           r"given defect vector and that every coloring was confirmed by the independent checker; "
           r"otherwise the entry gives the numbers of feasible, infeasible and undecided instances. "
-          r"CPU time is summed over all defect vectors.}",
+          r"`Exact solver' counts the pairs (triangulation, defect vector) for which the coloring "
+          r"came from an exact solver rather than from the heuristic stage; with the CP-SAT method "
+          r"this is every pair. CPU time is summed over all defect vectors.}",
           r"\label{tab:census}", r"\end{table}"]
     with open(os.path.join(a.out, "census_table.tex"), "w") as f:
         f.write("\n".join(L) + "\n")
@@ -171,7 +176,24 @@ def main(argv=None):
                 f.write("% Per-vector n_0: " + ", ".join(f"{vec(d)}: {n0[d]}" for d in cert) + "\n")
 
     # ---- methods sentence (solvers actually used in the manifests) ----
-    used = sorted({m.get("solver", "cpsat") for m in mans})
+    def _exact_used(m):
+        return m.get("method", "exact") in ("exact", "cpsat") or m.get("exact_fallback", 0) > 0
+    used = sorted({m.get("solver", "cpsat") for m in mans if _exact_used(m)})
+    heur = sorted({m.get("method") for m in mans if m.get("method") in ("fast", "inherit")})
+    hparts = []
+    if "inherit" in heur:
+        hparts.append("inheriting, along the generation tree of \\texttt{surftri}, the coloring of the "
+                      "parent triangulation, coloring the new vertex greedily and repairing any conflict "
+                      "by tabu local search (\\texttt{surftri/plugin\\_dcolor.c})")
+    if "fast" in heur:
+        hparts.append("a greedy coloring followed by tabu local search (\\texttt{fastcolor/dcfast.c})")
+    hsent = ""
+    if hparts:
+        nfb = sum(m.get("exact_fallback", 0) for m in mans if m.get("method") in ("fast", "inherit"))
+        ntot = sum(m["n_graphs"] for m in mans if m.get("method") in ("fast", "inherit"))
+        hsent = ("Colorings were first sought by " + "; or by ".join(hparts) + ". "
+                 f"Of the {fmt_int(ntot)} pairs (triangulation, defect vector) treated this way, "
+                 f"{fmt_int(nfb)} needed an exact solver. ")
     parts = []
     if "dfs" in used:
         nl = sorted({(m.get("solver_detail") or {}).get("node_limit", 0) for m in mans
@@ -190,7 +212,11 @@ def main(argv=None):
                      f"limit of {'/'.join(f'{t:g}' for t in tl)}\\,s and a second attempt with "
                      f"{'/'.join(f'{t:g}' for t in rl)}\\,s for undecided instances")
     with open(os.path.join(a.out, "census_methods.tex"), "w") as f:
-        f.write("The instances in \\cref{tab:census} were decided by " + "; and ".join(parts) + ".\n")
+        if parts:
+            f.write(hsent + ("The instances in \\cref{tab:census} were decided by " if not hsent else
+                             "The exact solver was ") + "; and ".join(parts) + ".\n")
+        else:
+            f.write(hsent.strip() + "\n")
 
     # ---- citation ----
     orv = sorted({json.loads(v)["ortools"] for r in rows for v in r["versions"]
