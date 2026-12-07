@@ -154,9 +154,10 @@ def main(argv=None):
           r"A \checkmark{} means that every triangulation of that order received a coloring with the "
           r"given defect vector and that every coloring was confirmed by the independent checker; "
           r"otherwise the entry gives the numbers of feasible, infeasible and undecided instances. "
-          r"`Exact solver' counts the pairs (triangulation, defect vector) for which the coloring "
-          r"came from an exact solver rather than from the heuristic stage; with the CP-SAT method "
-          r"this is every pair. CPU time is summed over all defect vectors.}",
+           r"`Exact solver' counts the pairs (triangulation, defect vector) for which the coloring "
+           r"came from an exact solver rather than from the heuristic stage; with the CP-SAT method "
+           r"this is every pair. CPU time is the processes' user plus system time, summed over all "
+           r"shards and defect vectors.}",
           r"\label{tab:census}", r"\end{table}"]
     with open(os.path.join(a.out, "census_table.tex"), "w") as f:
         f.write("\n".join(L) + "\n")
