@@ -11,3 +11,5 @@ results/
 surftri/surftri
 surftri/surftri_s
 *.o
+slurm-logs/
+census-results/
