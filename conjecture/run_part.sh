@@ -29,12 +29,13 @@ cd "$SDIR"
 # build: gen | tee >(checker m1) >(checker m2) ... | checker mlast
 set -- $MODES
 last=${!#}
-cmd="./$GEN -a $N 1 $SPLIT 2> \"$TAG.gen.txt\" | tee"
+GENOPT=""; [ "$GEN" = surftri_m4c ] && GENOPT="-m4"   # min-degree-4 generator + separating-triangle filter
+cmd="./$GEN $GENOPT -a $N 1 $SPLIT 2> \"$TAG.gen.txt\" | tee"
 for m in "$@"; do
   [ "$m" = "$last" ] && break
-  cmd+=" >( \"$IMCHECK\" $(flag $m) $(certopt) -x \"$TAG.$m.cex.txt\" -s \"$TAG.$m.summary.json\" -l \"${GEN} n=$N part $RES/$MOD\" 3> >(gzip -c > \"$TAG.$m.certs.gz\") )"
+  cmd+=" >( \"$IMCHECK\" $(flag $m) $(certopt) -x \"$TAG.$m.cex.txt\" -t \"$TAG.$m.min3.txt\" -s \"$TAG.$m.summary.json\" -l \"${GEN} n=$N part $RES/$MOD\" 3> >(gzip -c > \"$TAG.$m.certs.gz\") )"
 done
-cmd+=" | \"$IMCHECK\" $(flag $last) $(certopt) -x \"$TAG.$last.cex.txt\" -s \"$TAG.$last.summary.json\" -l \"${GEN} n=$N part $RES/$MOD\" 3> >(gzip -c > \"$TAG.$last.certs.gz\")"
+cmd+=" | \"$IMCHECK\" $(flag $last) $(certopt) -x \"$TAG.$last.cex.txt\" -t \"$TAG.$last.min3.txt\" -s \"$TAG.$last.summary.json\" -l \"${GEN} n=$N part $RES/$MOD\" 3> >(gzip -c > \"$TAG.$last.certs.gz\")"
 eval "$cmd"
 wait
 sleep 2   # let the gzip process substitutions flush; verify with --expect

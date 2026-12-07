@@ -14,7 +14,7 @@
                        (equivalently: a 4-colouring whose monochromatic edges
                        form an induced matching of size <= k).
 
-   Usage: imcheck [-e|-k] [-c certfile] [-x cexfile] [-s summaryfile] [-l label]
+   Usage: imcheck [-e|-k] [-c certfile] [-x cexfile] [-t min3file] [-s summaryfile] [-l label]
 
    Certificates (-c): one line per graph,
        <alpha line> TAB <M as u-v;u-v or -> TAB <colour digit per vertex, '.' if deleted>
@@ -191,7 +191,7 @@ int
 main(int argc, char *argv[])
 {
   int emode = 0, i, k;   /* emode: 0 vertex, 1 edge, 2 contract */
-  FILE *cf = NULL, *xf = NULL;
+  FILE *cf = NULL, *xf = NULL, *tf = NULL;   /* tf: certificate lines of graphs whose minimum |M| is 3 */
   const char *sumfile = NULL, *label = "";
   static char line[8192];
   long long graphs = 0, bymin[4] = {0, 0, 0, 0}, cex = 0, k7 = 0, k7cex = 0;
@@ -206,13 +206,14 @@ main(int argc, char *argv[])
       else if (!strcmp(argv[i], "-k")) { emode = 2; induced_mono = 1; }
       else if (!strcmp(argv[i], "-c") && i + 1 < argc) cf = fopen(argv[++i], "w");
       else if (!strcmp(argv[i], "-x") && i + 1 < argc) xf = fopen(argv[++i], "a");
+      else if (!strcmp(argv[i], "-t") && i + 1 < argc) tf = fopen(argv[++i], "a");
       else if (!strcmp(argv[i], "-s") && i + 1 < argc) sumfile = argv[++i];
       else if (!strcmp(argv[i], "-l") && i + 1 < argc) label = argv[++i];
-      else { fprintf(stderr, "usage: imcheck [-e|-k] [-c cert] [-x cex] [-s summary] [-l label]\n"); return 2; }
+      else { fprintf(stderr, "usage: imcheck [-e|-k] [-c cert] [-x cex] [-t min3file] [-s summary] [-l label]\n"); return 2; }
     }
 
   for (i = 1; i < argc; ++i)
-    if ((!strcmp(argv[i], "-c") && !cf) || (!strcmp(argv[i], "-x") && !xf))
+    if ((!strcmp(argv[i], "-c") && !cf) || (!strcmp(argv[i], "-x") && !xf) || (!strcmp(argv[i], "-t") && !tf))
       { fprintf(stderr, "imcheck: cannot open %s\n", i + 1 < argc ? argv[i+1] : "?"); return 2; }
 
   while (fgets(line, sizeof line, stdin))
@@ -242,28 +243,32 @@ main(int argc, char *argv[])
         }
       bymin[found]++; byn[n][1 + found]++;
       if (!isk7) bymin_k7free[found]++;
-      if (cf)
+      for (int pass = 0; pass < 2; ++pass)
         {
-          fprintf(cf, "%s\t", line);
+          FILE *of = pass ? tf : cf;
+          if (!of || (pass && found != 3)) continue;
+          fprintf(of, "%s\t", line);
           if (emode)
             {
               int first = 1;
               for (i = 0; i < n; ++i)
                 if (monomate[i] > i)
-                  { fprintf(cf, "%s%d-%d", first ? "" : ";", i, monomate[i]); first = 0; }
-              if (first) fputc('-', cf);
+                  { fprintf(of, "%s%d-%d", first ? "" : ";", i, monomate[i]); first = 0; }
+              if (first) fputc('-', of);
             }
-          else if (found == 0) fputc('-', cf);
+          else if (found == 0) fputc('-', of);
           else
             for (i = 0; i < found; ++i)
-              fprintf(cf, "%s%d-%d", i ? ";" : "", Mu[i], Mv[i]);
-          fputc('\t', cf);
-          for (i = 0; i < n; ++i) fputc(col[i] < 0 ? '.' : '0' + col[i], cf);
-          fputc('\n', cf);
+              fprintf(of, "%s%d-%d", i ? ";" : "", Mu[i], Mv[i]);
+          fputc('\t', of);
+          for (i = 0; i < n; ++i) fputc(col[i] < 0 ? '.' : '0' + col[i], of);
+          fputc('\n', of);
+          if (pass) fflush(of);
         }
     }
   if (cf) fclose(cf);
   if (xf) fclose(xf);
+  if (tf) fclose(tf);
 
   FILE *sf = sumfile ? fopen(sumfile, "w") : stderr;
   if (!sf) { fprintf(stderr, "imcheck: cannot open %s\n", sumfile); sf = stderr; }
