@@ -15,6 +15,8 @@ $\Delta(G[\varphi^{-1}(i)]) \le d_i$ for every $i \in [k]$.
 | `census/dc_core.py` | strict parser for `surftri -a` output and the CP-SAT 0–1 feasibility model |
 | `census/run_census.py` | runs the model on a stream of triangulations; writes certificates and a manifest per defect vector |
 | `census/verify_certificates.py` | independent checker (standard library only) for the certificates |
+| `census/make_tables.py` | builds `summary.json`, the LaTeX table, the computational proposition (with $n_0$) and the OR-Tools citation from the manifests |
+| `paper/computational-section.md` | replacement text for the paper's computational section |
 | `census/reproduce_small.sh` | builds `surftri`, runs $7 \le n \le$ `MAXN` (default 10) and verifies everything |
 | `tests/` | unit and end-to-end tests (`python -m pytest tests`) |
 | `surftri/` | sources of `surftri` 0.989 by Thom Sulanke |
@@ -88,6 +90,17 @@ cd surftri
 It confirms the input hash, the graph count, the certificate hash, that every
 graph is simple with $|E| = 3|V|$, and that every coloring satisfies
 $\Delta(G[\varphi^{-1}(i)]) \le d_i$. It exits non-zero on any failure.
+
+## Paper table
+
+```bash
+python census/make_tables.py census/manifests --out paper/generated
+```
+
+A pair (order, defect vector) counts as certified only if its shards form a
+complete `res/mod` set, the total equals the census size, every graph is
+`FEASIBLE`, and every shard has a passing verification report. $n_0$ is the
+largest $n$ with all orders $7,\dots,n$ certified.
 
 ## Quick reproduction
 
