@@ -83,7 +83,13 @@ Two A-climbs ($n = 15$, and $n = 17$ 4-connected; 1.1 M graphs) also found every
 
 **No counterexample and no undecided solve so far.**
 
-The PERUN sweep (`configs.txt`, 218 configurations × 90 min) will be added here.
+### PERUN sweep 1: 4.73 billion evaluations at $n = 15$–$40$
+
+Details are in `results/perun-sweep1/README.md`.
+
+* **(0,1,1,1)**: no failure. 28 node-limit cases were all resolved as colourable by CP-SAT and SAT.
+* **Matching conjecture, contraction with any matching**: no failure. The maximum level needed is $|M| = 3$.
+* **Vertex reading on $K_7$-free graphs**: no failure.
 
 ## Running
 

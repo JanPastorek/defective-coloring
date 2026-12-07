@@ -1,0 +1,22 @@
+# PERUN sweep 1 (job 202592, 2026-12-07)
+
+The sweep ran on 7 nodes × 32 cores for 90 min per configuration, using `configs.txt` at commit bc98e82.
+216 of the 218 configurations finished. `sample_n36_k5_4c` and `sample_n40_k5_4c` hit the walltime and wrote no summary.
+No `FATAL` line appeared, so `flipsearch` and `dc_solve` never disagreed.
+
+Total row of the merged `summary.md` (`merge_runs.py`, all configurations):
+
+| graphs evaluated | (0,1,1,1) not colourable | $\chi\ge5$ | contain $K_7$ | vertex $|M|$=0/1/2/3/none | edge $|M|$=0/1/2/3/none | undecided |
+|---|---|---|---|---|---|---|
+| 4,731,596,958 | 0 | 2,979,670,675 | 2,805,039 | 1679713142/2978434666/17/0/0 | 1679713142/2614771877/363662699/1236099/0 | 597 |
+
+* **(0,1,1,1)**: no instance is non-colourable. On 28 distinct graphs ($n = 32$–$40$, all from the $K_5$-biased chains) both C solvers hit the $2\cdot10^8$-node limit. CP-SAT and SAT (`check_undecided_A.py`) show all 28 colourable in about 0.02 s each. Every colouring was checked, and each graph was confirmed to be a torus triangulation (`A_undecided_verified.jsonl`). On one of them, `dc_solve` is still undecided after $10^8$ nodes, but three random relabellings each solve it in under 0.01 s. The backtracking therefore has a heavy tail.
+* **Matching conjecture, contraction reading with $M$ any matching** (the edge reading): no graph needs more than $|M| = 3$. 1,236,099 evaluations needed exactly 3. Most of these contain $K_7$; the climbs also reached 3 at $n = 28, 30$.
+* **Vertex reading**: no failure among $K_7$-free graphs. $|M| = 2$ was needed only 17 times.
+* **Undecided**: the 788 undecided candidate lines collapse to 757 distinct graphs. 28 of them are the (0,1,1,1) cases above. In the others, a node limit was hit only in the *induced* contraction reading. That reading is known to be false, so these are not counterexamples to anything open.
+* **Induced contraction reading (`C_cex_*`)**: 234 M candidate lines. This reading is false already at $n = 8$, so these lines are expected and are not counterexamples to the conjecture.
+
+The raw run directory (48 GB, almost all `C_cex` lines), `summary.md` per configuration, `summary.json`, `best.txt` and `distinct.txt` are on PERUN under
+`/mnt/home/japake298/projects/main/defective-coloring-search/search/results/perun-sweep1/` and `search/runs/sweep1/`.
+
+This is sampling evidence for the distributions sampled. It is not a proof.
