@@ -15,12 +15,14 @@ $\Delta(G[\varphi^{-1}(i)]) \le d_i$ for every $i \in [k]$.
 | `census/dc_core.py` | strict parser for `surftri -a` output and the CP-SAT 0–1 feasibility model |
 | `census/run_census.py` | runs the model on a stream of triangulations; writes certificates and a manifest per defect vector |
 | `census/dcsolve.c`, `census/dc_fast.py` | exact backtracking solver (C, used through ctypes with `--solver dfs`), about 150 times faster than CP-SAT in the census pipeline |
+| `surftri/plugin_dcolor.c` | `surftri_dc`: surftri that colors every triangulation while generating it, by inheriting the parent's coloring and repairing it locally (`--method inherit`) |
+| `fastcolor/` | C greedy + tabu local search + exact search (`dcfast`, `--method fast`), benchmark of all methods, random samplers beyond the census, reducibility exploration; see `fastcolor/README.md` |
 | `census/bench_solvers.py` | benchmark and cross-check of CP-SAT, CP-SAT with enforcement literals, SAT (CaDiCaL) and the backtracking solver; see `census/BENCHMARK.md` |
 | `census/manifests/` | archived run records (manifests and verification reports; certificates are archived separately) |
 | `census/verify_certificates.py` | independent checker (standard library only) for the certificates |
 | `census/make_tables.py` | builds `summary.json`, the LaTeX table, the computational proposition (with $n_0$) and the OR-Tools citation from the manifests |
 | `paper/computational-section.md` | replacement text for the paper's computational section |
-| `census/reproduce_small.sh` | builds `surftri`, runs $7 \le n \le$ `MAXN` (default 10) and verifies everything |
+| `census/reproduce_small.sh` | builds `surftri`, runs `MINN` $\le n \le$ `MAXN` (default 7 to 10) and verifies everything |
 | `tests/` | unit and end-to-end tests (`python -m pytest tests`) |
 | `surftri/` | sources of `surftri` 0.989 by Thom Sulanke |
 | `DefectColorability.ipynb` | exploratory notebook |
@@ -29,6 +31,7 @@ $\Delta(G[\varphi^{-1}(i)]) \le d_i$ for every $i \in [k]$.
 
 - Python 3.10+ with `pip install -r requirements.txt` (OR-Tools, NetworkX)
 - `gcc` and `make` to build `surftri`
+- optional, for the benchmark and the samplers in `fastcolor/`: `python-sat`, `scipy`
 
 ## Generating the triangulations
 
@@ -80,6 +83,35 @@ Each solve uses one CP-SAT worker and a time limit (`--time-limit`, default
 treated as a proof of non-colorability. The exit status is 0 only if every
 graph received a coloring for every defect vector.
 
+### Faster methods (`--method`)
+
+`--method exact` (the default) runs the exact solver chosen by `--solver` on
+every graph. Two heuristic-first methods call that solver only for the graphs
+they did not color:
+
+- `--method fast` pipes the graphs through `fastcolor/dcfast` (greedy
+  coloring, tabu local search, then exact backtracking).
+- `--method inherit` reads the stream of `surftri_dc`, which colors each
+  triangulation while `surftri` generates it: a triangulation inherits the
+  coloring of its parent in the generation tree (one vertex splitting
+  smaller), the new vertex takes the least conflicting color, and tabu local
+  search repairs what is left. Use `--generate` so the generator's CPU time is
+  recorded:
+
+```bash
+make -C surftri surftri surftri_dc
+DCOLOR_DEFECTS="0,1,1,1 0,0,1,2 0,0,0,3" python census/run_census.py --order 13 --shard 0/4 \
+    --method inherit --solver dfs --generate "./surftri_dc -a 13 1 0/4" --generate-cwd surftri \
+    --defects 0,1,1,1 0,0,1,2 0,0,0,3 --out-dir results
+```
+
+The graph lines of `surftri_dc` are byte-identical to those of `surftri` (the
+colorings travel on `#@` comment lines), so the input hash and the independent
+verification are unchanged. The manifests add `method`, `stage_counts` (how
+many colorings came from each stage) and `exact_fallback`. On the $n \le 13$
+census no pair needed the exact solver, and the whole run including
+generation took 95 CPU seconds for $n = 13$ (see `fastcolor/README.md`).
+
 `--solver dfs` uses the exact backtracking solver `census/dcsolve.c` instead
 (compiled automatically into `census/build/`). It never stops undecided unless
 `--node-limit` is set, it is deterministic (the same input gives byte-identical
@@ -118,6 +150,7 @@ largest $n$ with all orders $7,\dots,n$ certified.
 ```bash
 MAXN=10 census/reproduce_small.sh
 SOLVER=dfs MAXN=12 census/reproduce_small.sh   # about 1.5 minutes on 4 cores
+METHOD=inherit MAXN=13 SHARDS=4 census/reproduce_small.sh   # about 5.5 minutes on 4 cores, verification included
 ```
 
 This is also what CI runs on every push.
