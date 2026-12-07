@@ -145,7 +145,7 @@ def main(argv=None):
           r"A \checkmark{} means that every triangulation of that order received a coloring with the "
           r"given defect vector and that every coloring was confirmed by the independent checker; "
           r"otherwise the entry gives the numbers of feasible, infeasible and undecided instances. "
-          r"CPU time is summed over all defect vectors.}",
+          r"CPU time is the processes' user plus system time, summed over all shards and defect vectors.}",
           r"\label{tab:census}", r"\end{table}"]
     with open(os.path.join(a.out, "census_table.tex"), "w") as f:
         f.write("\n".join(L) + "\n")
@@ -157,7 +157,8 @@ def main(argv=None):
             f.write("% No defect vector is certified yet; see summary.json.\n")
         else:
             common = min(n0[d] for d in cert)
-            parts = ", ".join(f"a ${vec(d)}$-coloring" for d in cert)
+            items = [f"a ${vec(d)}$-coloring" for d in cert]
+            parts = items[0] if len(items) == 1 else ", ".join(items[:-1]) + " and " + items[-1]
             f.write("\\begin{proposition}[computational]\\label{prop:census}\n"
                     f"Every triangulation of the torus on at most ${common}$ vertices in the "
                     "\\texttt{surftri} census (Table~\\ref{tab:census}) admits " + parts + ".\n"
