@@ -1,0 +1,3 @@
+./surftri_m4c -m4 -a 19 1 14304/16384 
+plugin_m4sep: rejected 2349426 min-degree-4 triangulations with a separating triangle
+21993644 triangulations written to stdout; cpu=38.71 sec
