@@ -13,6 +13,7 @@ for n in $(seq 7 "${MAXN:-10}"); do
     | python3 "$HERE/census/run_census.py" --order "$n" --source-cmd "surftri -a $n 1" \
         --defects "${DEFECTS[@]}" --out-dir "$OUT" --jobs "${JOBS:-$(nproc)}"
   ( cd "$BUILD" && ./surftri -a "$n" 1 2>/dev/null ) \
-    | python3 -I "$HERE/census/verify_certificates.py" "$OUT"/n"$n"/d*/shard0000-0001.json
+    | python3 -I "$HERE/census/verify_certificates.py" "$OUT"/n"$n"/d*/shard0000-0001.json > "$OUT/n$n/verify_0000.jsonl"
+  cat "$OUT/n$n/verify_0000.jsonl"
 done
 rm -rf "$BUILD"
