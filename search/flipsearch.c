@@ -14,6 +14,8 @@
  *            current T is evaluated for A, V, E.
  *   climb  : simulated annealing over flips, maximising a hardness score for
  *            one target (see score_* below); restarts from fresh random T.
+ *   --start6 K : climb restarts from the 6-regular C_n(1,2,3)-type triangulation
+ *            (hardest known for E) followed by K-1 random flips.
  *   sixreg : every 6-regular torus triangulation (quotient of the triangular
  *            lattice by a sublattice of index n) for n in [--nmin, --n].
  *
@@ -342,6 +344,7 @@ typedef struct {
     int A;            /* 1 colourable, 0 not, -1 undecided */
     long long Anodes;
     int chi4;         /* 1 if chi <= 4 */
+    int chiknown;
     int k7;           /* contains K7 */
     int mv;           /* min |M| vertex reading (4 = none <= 3), -1 skipped (K7) */
     int mvwit;        /* number of witnesses at level mv (if counted) */
@@ -438,7 +441,7 @@ static void evaluate(const Tri *t, int want_A, int want_M, int count_wit, Eval *
         long long nn;
         int r = decide_crosschecked(t, D0000, &nn);
         if (r < 0) e->undecided++;
-        e->chi4 = (r == 1);
+        e->chi4 = (r == 1); e->chiknown = 1;
         if (r == 1) { e->mv = e->k7 ? -1 : 0; e->me = 0; }
         else {
             if (!e->k7) e->mv = vertex_level(t, &e->mvwit, count_wit ? 100000 : 1, &e->undecided);
@@ -500,6 +503,7 @@ static struct {
     char mode[16], target, out[512];
     uint64_t seed;
     double seconds;
+    int start6;
 } O = { .n = 20, .mindeg = 4, .steps = 100000, .thin = 50, .restarts = 1, .T0 = 2.0, .T1 = 0.05,
         .mode = "sample", .target = 'A', .out = "flipsearch", .seed = 1 };
 
@@ -553,9 +557,19 @@ static int random_flip(Tri *t, int mindeg, int *w, int *x)
     return 0;
 }
 
+static int build_sixreg(Tri *t, int a, int b, int c);
 /* random T on n vertices satisfying the constraints */
 static void random_tri(Tri *t, int n)
 {
+    if (O.start6) {                 /* C_n(1,2,3)-type 6-regular start, then a few random flips */
+        if (!build_sixreg(t, n, 2, 1)) die("start6: C_n(1,2,3) not simple", t);
+        int w, x;
+        for (int s = 0; s < O.start6 - 1; s++) {
+            if (!random_flip(t, O.mindeg, &w, &x)) break;
+            if (!feasible_now(t)) undo_flip(t, w, x);
+        }
+        return;
+    }
     for (;;) {
         tri_k7(t);
         while (t->n < n) { int u = rndi(t->n); tri_insert(t, u, rndi(t->deg[u])); }
@@ -593,7 +607,7 @@ static void stat_add(const Tri *t, const Eval *e)
     ST.A[e->A + 1]++;
     ST.mv[e->mv + 1]++;
     ST.me[e->me + 1]++;
-    ST.chi4[e->chi4]++;
+    if (e->chiknown) ST.chi4[e->chi4]++;
     ST.k7 += e->k7;
     int md = MAXN; for (int u = 0; u < t->n; u++) if (t->deg[u] < md) md = t->deg[u];
     ST.mind[md < 7 ? md : 7]++;
@@ -698,10 +712,30 @@ static void run_climb(void)
     }
 }
 
-/* 6-regular torus triangulations: Z^2 / L, L with HNF basis (a,0),(b,c), a*c = n */
-static void run_sixreg(void)
+/* 6-regular torus triangulation Z^2 / L, L with HNF basis (a,0),(b,c), n = a*c;
+ * returns 0 if not simple */
+static int build_sixreg(Tri *t, int a, int b, int c)
 {
     static const int dx[6] = {1, 0, -1, -1, 0, 1}, dy[6] = {0, 1, 1, 0, -1, -1};
+    memset(t, 0, sizeof *t); t->n = a * c;
+    for (int y = 0; y < c; y++) for (int x = 0; x < a; x++) {
+        int v = y * a + x;
+        t->deg[v] = 6;
+        for (int j = 0; j < 6; j++) {
+            int X = x + dx[j], Y = y + dy[j];
+            int q = (Y >= 0) ? Y / c : -((-Y + c - 1) / c);
+            Y -= q * c; X -= q * b;
+            X = ((X % a) + a) % a;
+            int u = Y * a + X;
+            if (u == v || (t->adj[v] & BIT(u))) return 0;
+            t->rot[v][j] = u; t->adj[v] |= BIT(u);
+        }
+    }
+    return tri_check(t);
+}
+
+static void run_sixreg(void)
+{
     for (int n = O.nmin; n <= O.n; n++) {
         long lat = 0, simple = 0;
         for (int a = 1; a <= n; a++) {
@@ -709,23 +743,8 @@ static void run_sixreg(void)
             int c = n / a;
             for (int b = 0; b < a; b++) {
                 lat++;
-                /* vertex (x,y), 0<=y<c, 0<=x<a ; reduce (x,y): y mod c with x -= b*floor(y/c) */
-                Tri t; memset(&t, 0, sizeof t); t.n = n;
-                int ok = 1;
-                for (int y = 0; y < c && ok; y++) for (int x = 0; x < a && ok; x++) {
-                    int v = y * a + x;
-                    t.deg[v] = 6;
-                    for (int j = 0; j < 6; j++) {
-                        int X = x + dx[j], Y = y + dy[j];
-                        int q = (Y >= 0) ? Y / c : -((-Y + c - 1) / c);
-                        Y -= q * c; X -= q * b;
-                        X = ((X % a) + a) % a;
-                        int u = Y * a + X;
-                        if (u == v || (t.adj[v] & BIT(u))) ok = 0;
-                        t.rot[v][j] = u; t.adj[v] |= BIT(u);
-                    }
-                }
-                if (!ok || !tri_check(&t)) continue;
+                Tri t;
+                if (!build_sixreg(&t, a, b, c)) continue;
                 simple++;
                 Eval e;
                 evaluate(&t, 1, 1, 0, &e);
@@ -787,6 +806,7 @@ int main(int argc, char **argv)
         else if (OPT("--T0")) O.T0 = atof(v);
         else if (OPT("--T1")) O.T1 = atof(v);
         else if (OPT("--limit")) g_limit = atoll(v);
+        else if (OPT("--start6")) O.start6 = atoi(v);
         else if (OPT("--seconds")) O.seconds = atof(v);
         else if (OPT("--out")) snprintf(O.out, sizeof O.out, "%s", v);
         else if (!strcmp(a, "--4c")) O.fourc = 1;

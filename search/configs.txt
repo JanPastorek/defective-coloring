@@ -204,3 +204,15 @@ climbE_n35 --mode climb --target E --n 35 --steps 20000 --T0 2 --T1 0.05 --seed 
 climbE_n35_4c --mode climb --target E --n 35 --steps 20000 --T0 2 --T1 0.05 --4c --seed 204
 climbE_n40 --mode climb --target E --n 40 --steps 20000 --T0 2 --T1 0.05 --seed 205
 climbE_n40_4c --mode climb --target E --n 40 --steps 20000 --T0 2 --T1 0.05 --4c --seed 206
+climbE_start6_n19 --mode climb --target E --n 19 --start6 1 --steps 5000 --T0 0.5 --T1 0.05 --seed 207
+climbE_start6_n23 --mode climb --target E --n 23 --start6 1 --steps 5000 --T0 0.5 --T1 0.05 --seed 208
+climbE_start6_n27 --mode climb --target E --n 27 --start6 1 --steps 5000 --T0 0.5 --T1 0.05 --seed 209
+climbE_start6_n31 --mode climb --target E --n 31 --start6 1 --steps 5000 --T0 0.5 --T1 0.05 --seed 210
+climbE_start6_n35 --mode climb --target E --n 35 --start6 1 --steps 5000 --T0 0.5 --T1 0.05 --seed 211
+climbE_start6_n39 --mode climb --target E --n 39 --start6 1 --steps 5000 --T0 0.5 --T1 0.05 --seed 212
+climbV_start6_n19 --mode climb --target V --n 19 --start6 1 --steps 5000 --T0 0.5 --T1 0.05 --seed 213
+climbV_start6_n23 --mode climb --target V --n 23 --start6 1 --steps 5000 --T0 0.5 --T1 0.05 --seed 214
+climbV_start6_n27 --mode climb --target V --n 27 --start6 1 --steps 5000 --T0 0.5 --T1 0.05 --seed 215
+climbV_start6_n31 --mode climb --target V --n 31 --start6 1 --steps 5000 --T0 0.5 --T1 0.05 --seed 216
+climbV_start6_n35 --mode climb --target V --n 35 --start6 1 --steps 5000 --T0 0.5 --T1 0.05 --seed 217
+climbV_start6_n39 --mode climb --target V --n 39 --start6 1 --steps 5000 --T0 0.5 --T1 0.05 --seed 218
