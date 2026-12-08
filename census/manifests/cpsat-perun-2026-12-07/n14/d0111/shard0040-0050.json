@@ -1,0 +1,39 @@
+{
+ "schema": 1,
+ "order": 14,
+ "genus": 1,
+ "shard": "40/50",
+ "defects": [
+  0,
+  1,
+  1,
+  1
+ ],
+ "source_cmd": "surftri -a 14 1 40/50",
+ "surftri_version": "0.989",
+ "input_sha256": "3e70c6baee588570aefc946389ce9d30162412161ddf13bff73a48b108074ec8",
+ "n_graphs": 2305050,
+ "counts": {
+  "FEASIBLE": 2305050,
+  "INFEASIBLE": 0,
+  "UNKNOWN": 0
+ },
+ "retried_after_unknown": 0,
+ "cert_file": "shard0040-0050.cert.gz",
+ "cert_sha256_uncompressed": "406ee1abfb3111bb6014cbed7d259db919ec922ff316a6d80b9e5422833f7a2c",
+ "time_limit_s": 30.0,
+ "retry_time_limit_s": 600.0,
+ "cpsat_workers_per_solve": 1,
+ "jobs": 32,
+ "wall_time_s": 1098.66,
+ "cpu_time_s_all_defects": 34772.59,
+ "versions": {
+  "python": "3.11.13",
+  "ortools": "9.15.6755",
+  "networkx": "3.6.1",
+  "platform": "Linux-5.14.0-611.55.1.el9_7.x86_64-x86_64-with-glibc2.34",
+  "hostname": "cn03",
+  "git_commit": ""
+ },
+ "finished_utc": "2026-12-07T10:21:47Z"
+}

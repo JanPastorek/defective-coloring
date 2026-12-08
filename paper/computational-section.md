@@ -28,13 +28,14 @@ $d_i$ neighbours of color $i$. $\square$
 
 ## Solver description (replaces "default CP-SAT configuration")
 
-> Each instance was solved with CP-SAT [ortools_cpsat] (version from
-> `paper/generated/ortools_citation.bib`) using one search worker and a time
-> limit of 30 s; instances that ended without a decision were rerun with a
-> limit of 600 s. Every coloring found was checked by an independent program
-> that does not use the solver.
-
-Adjust the two limits if `summary.json` lists different values.
+Use `\input{generated/census_methods.tex}`. `make_tables.py` writes this
+sentence from the manifests, so it names the solver that actually produced the
+archived record: the exact backtracking search `census/dcsolve.c`
+(`run_census.py --solver dfs`, no node limit, never undecided) and/or CP-SAT
+with its time limits and OR-Tools version. Then say that every coloring was
+checked by an independent program that does not use the solver, and that the
+backtracking solver agrees with CP-SAT on every triangulation with at most 10
+vertices, including 1924 non-colorable instances (`census/BENCHMARK.md`).
 
 ## Statement (replaces Theorem 5.2; review item 13)
 

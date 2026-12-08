@@ -1,0 +1,4 @@
+19 bcdefghij,ajedklmnopqc,abqkd,ackbe,adbjf,aejig,afiorh,agrsoi,ahogfj,aifeb,bdcql,bkqpm,blposn,bmsro,bnrgihsmp,bomlq,bplkc,gonsh,hrnmo	0-1;2-3;6-14	0011231321312313220
+19 bcdefghijklm,amednc,abnojd,acjnbe,adbmf,aemlg,aflkh,agkjpi,ahpqj,aiqrndcosphk,ajhgl,akgfm,alfeb,bdjroc,cnrsj,hjsqi,ipsrj,jqson,jorqp	0-9;1-13;2-3	0211321320231231312
+19 bcdefg,agedhc,abhid,acijklmngfopqrshbe,adbgnf,aenodg,afdneb,bdsic,chsjd,disrk,djrql,dkqpm,dlpon,dmofeg,dfnmp,domlq,dplkr,dqkjs,drjih	0-3;1-4;5-6	0130122212312313213
+19 bcdefg,aghic,abijklmnhgfd,acfome,admpof,aeodcg,afchb,bgcni,bhnjc,cinmk,cjmql,ckqrm,clrpedosqkjn,cmjih,dfepsm,emrso,kmsrl,lqspm,moprq	0-3;2-12;4-5	1201223131320231132

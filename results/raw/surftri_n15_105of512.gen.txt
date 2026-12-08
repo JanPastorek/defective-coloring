@@ -1,0 +1,2 @@
+./surftri -a 15 1 105/512 
+3002551 triangulations written to stdout; cpu=3.00 sec

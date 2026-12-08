@@ -1,0 +1,174 @@
+{
+ "input": "n12.txt",
+ "n_graphs": 2000,
+ "seed": 1,
+ "sample": 2000,
+ "python": "3.13.18",
+ "cpu": "x86_64",
+ "rows": [
+  {
+   "defects": [
+    0,
+    1,
+    1,
+    1
+   ],
+   "method": "cpsat",
+   "counts": {
+    "FEASIBLE": 2000,
+    "INFEASIBLE": 0,
+    "UNKNOWN": 0
+   },
+   "wall_s": 8.5159,
+   "us_per_graph": 4257.9
+  },
+  {
+   "defects": [
+    0,
+    1,
+    1,
+    1
+   ],
+   "method": "cpsat_enf",
+   "counts": {
+    "FEASIBLE": 2000,
+    "INFEASIBLE": 0,
+    "UNKNOWN": 0
+   },
+   "wall_s": 3.9679,
+   "us_per_graph": 1983.9
+  },
+  {
+   "defects": [
+    0,
+    1,
+    1,
+    1
+   ],
+   "method": "sat",
+   "counts": {
+    "FEASIBLE": 2000,
+    "INFEASIBLE": 0,
+    "UNKNOWN": 0
+   },
+   "wall_s": 2.005,
+   "us_per_graph": 1002.5
+  },
+  {
+   "defects": [
+    0,
+    1,
+    1,
+    1
+   ],
+   "method": "dfs",
+   "counts": {
+    "FEASIBLE": 2000,
+    "INFEASIBLE": 0,
+    "UNKNOWN": 0
+   },
+   "wall_s": 0.037,
+   "us_per_graph": 18.5
+  },
+  {
+   "defects": [
+    0,
+    1,
+    1,
+    1
+   ],
+   "method": "dfs_stream",
+   "counts": {
+    "FEASIBLE": 2000,
+    "INFEASIBLE": 0,
+    "UNKNOWN": 0
+   },
+   "wall_s": 0.0104,
+   "us_per_graph": 5.2
+  },
+  {
+   "defects": [
+    0,
+    0,
+    1,
+    2
+   ],
+   "method": "cpsat",
+   "counts": {
+    "FEASIBLE": 2000,
+    "INFEASIBLE": 0,
+    "UNKNOWN": 0
+   },
+   "wall_s": 7.8862,
+   "us_per_graph": 3943.1
+  },
+  {
+   "defects": [
+    0,
+    0,
+    1,
+    2
+   ],
+   "method": "cpsat_enf",
+   "counts": {
+    "FEASIBLE": 2000,
+    "INFEASIBLE": 0,
+    "UNKNOWN": 0
+   },
+   "wall_s": 3.8443,
+   "us_per_graph": 1922.2
+  },
+  {
+   "defects": [
+    0,
+    0,
+    1,
+    2
+   ],
+   "method": "sat",
+   "counts": {
+    "FEASIBLE": 2000,
+    "INFEASIBLE": 0,
+    "UNKNOWN": 0
+   },
+   "wall_s": 1.3276,
+   "us_per_graph": 663.8
+  },
+  {
+   "defects": [
+    0,
+    0,
+    1,
+    2
+   ],
+   "method": "dfs",
+   "counts": {
+    "FEASIBLE": 2000,
+    "INFEASIBLE": 0,
+    "UNKNOWN": 0
+   },
+   "wall_s": 0.0363,
+   "us_per_graph": 18.2
+  },
+  {
+   "defects": [
+    0,
+    0,
+    1,
+    2
+   ],
+   "method": "dfs_stream",
+   "counts": {
+    "FEASIBLE": 2000,
+    "INFEASIBLE": 0,
+    "UNKNOWN": 0
+   },
+   "wall_s": 0.0152,
+   "us_per_graph": 7.6
+  }
+ ],
+ "ortools": "9.15.6755",
+ "pysat": "1.9.dev26",
+ "invalid_colorings": 0,
+ "disagreements": 0
+}

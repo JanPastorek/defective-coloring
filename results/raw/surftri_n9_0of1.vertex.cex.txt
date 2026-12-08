@@ -1,0 +1,5 @@
+9 bcdefg,aghidfec,abegfd,acfbige,adgcbf,aebdcg,afcedihb,bgi,bhgd
+9 bcdefg,aghdifec,abegfd,acfibhge,adgcbf,aebidcg,afcedhb,bgd,bdf
+9 bcdefg,aghdfiec,abegfd,acfbhge,adgcbif,aeibdcg,afcedhb,bgd,bfe
+9 bcdefg,aghdfeic,abiegfd,acfbhge,adgcibf,aebdcg,afcedhb,bgd,bec
+9 bcdefgh,ahedgc,abgehid,acihgbe,adbhcgf,aeg,afecbdh,agdiceb,chd

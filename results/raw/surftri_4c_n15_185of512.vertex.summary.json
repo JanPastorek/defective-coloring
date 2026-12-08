@@ -1,0 +1,1 @@
+{"label": "surftri_4c n=15 part 185/512", "mode": "vertex", "graphs": 124793, "by_min_M": {"0": 51402, "1": 73391, "2": 0, "3": 0}, "counterexamples": 0, "contain_K7": 0, "counterexamples_containing_K7": 0, "K7_free_by_min_M": {"0": 51402, "1": 73391, "2": 0, "3": 0}, "by_n": {"15": {"graphs": 124793, "0": 51402, "1": 73391, "2": 0, "3": 0, "cex": 0}}, "cpu_seconds": 0.25}
