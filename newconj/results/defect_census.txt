@@ -1,4 +1,5 @@
 # newconj/defect.py on all surftri torus triangulations (counts: yes / no_K7 / no_K7free)
+/tmp/all_n11.txt d=0011 yes=37655 no_K7=212 no_K7free=0
 /tmp/all_n11.txt (0, 0, 0, 2) {'no_K7': 212, 'yes': 37655} 37867
 /tmp/all_n12.txt (0, 0, 1, 1) {'no_K7': 1505, 'yes': 603991} 605496
 /tmp/all_n12.txt (0, 0, 0, 2) {'no_K7': 1505, 'yes': 603991} 605496
