@@ -1,0 +1,15 @@
+surftri_4c n=13 vertex: lines=875999 verified=875999 counterexamples=0 failed=0 nonzero_rc=0 count_mismatch=0
+surftri_4c n=13 edge: lines=875999 verified=875999 counterexamples=0 failed=0 nonzero_rc=0 count_mismatch=0
+surftri_4c n=13 contract: lines=875999 verified=865138 counterexamples=10861 failed=0 nonzero_rc=0 count_mismatch=0
+surftri_4c n=14 vertex: lines=7500641 verified=7500641 counterexamples=0 failed=0 nonzero_rc=0 count_mismatch=0
+surftri_4c n=14 edge: lines=7500641 verified=7500641 counterexamples=0 failed=0 nonzero_rc=0 count_mismatch=0
+surftri_4c n=14 contract: lines=7500641 verified=7448350 counterexamples=52291 failed=0 nonzero_rc=0 count_mismatch=0
+surftri_4c n=15 vertex: lines=61256431 verified=61256431 counterexamples=0 failed=0 nonzero_rc=0 count_mismatch=0
+surftri_4c n=15 edge: lines=61256431 verified=61256431 counterexamples=0 failed=0 nonzero_rc=0 count_mismatch=0
+surftri_4c n=15 contract: lines=61256431 verified=60988295 counterexamples=268136 failed=0 nonzero_rc=0 count_mismatch=0
+surftri_4c n=16 vertex: lines=482638809 verified=482638809 counterexamples=0 failed=0 nonzero_rc=0 count_mismatch=0
+surftri_4c n=16 edge: lines=482638809 verified=482638809 counterexamples=0 failed=0 nonzero_rc=0 count_mismatch=0
+surftri_4c n=16 contract: lines=482638809 verified=481213878 counterexamples=1424931 failed=0 nonzero_rc=0 count_mismatch=0
+surftri_4c n=17 vertex: lines=3699372970 verified=3699372970 counterexamples=0 failed=0 nonzero_rc=0 count_mismatch=0
+surftri_4c n=17 edge: lines=3699372970 verified=3699372970 counterexamples=0 failed=0 nonzero_rc=0 count_mismatch=0
+surftri_4c n=17 contract: lines=3699372970 verified=3691587552 counterexamples=7785418 failed=0 nonzero_rc=0 count_mismatch=0

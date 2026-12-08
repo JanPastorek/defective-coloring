@@ -6663,6 +6663,13 @@ scansimple(int nbtot, int nbop)
       return;
     }
   
+#ifndef PRE_CANON_OK
+#define PRE_CANON_OK 1  /* plugin hook: test a child before canon() */
+#endif
+#ifndef PRE_EXTEND_OK
+#define PRE_EXTEND_OK 1 /* plugin hook: test an extension before doing it */
+#endif
+
 #ifndef FIND_EXTENSIONS_SIMPLE
 #define FIND_EXTENSIONS_SIMPLE find_extensions
 #endif
@@ -6677,6 +6684,7 @@ scansimple(int nbtot, int nbop)
     FIND_EXTENSIONS_HOLES(nbtot,nbop,ext,degext,&numext);
   
   for (i = 0; i < numext; ++i) {
+    if (!(PRE_EXTEND_OK)) continue;  /* plugin hook: skip this extension */
     if (degext[i] == 3)
       {
 	nc = make_colours(colour,ext[i]);
@@ -6687,7 +6695,9 @@ scansimple(int nbtot, int nbop)
 	    else
 	      extend3_holes(ext[i]);
 	    
-	    if (nc == 1 && nv == maxnv && !needgroup)
+	    if (!(PRE_CANON_OK))
+	      {}
+	    else if (nc == 1 && nv == maxnv && !needgroup)
 	      got_one(1,1,3);
 	    else if (canon(colour,numbering,&xnbtot,&xnbop))
 	      scansimple(xnbtot,xnbop);
@@ -6705,7 +6715,7 @@ scansimple(int nbtot, int nbop)
 	else
 	  extend4_holes(ext[i],save_list);
 	
-	if (canon(degree,numbering,&xnbtot,&xnbop))
+	if ((PRE_CANON_OK) && canon(degree,numbering,&xnbtot,&xnbop))
 	  {
 	    e1 = ext[i]->next->invers;
 	    e2 = e1->next->next;
@@ -6727,7 +6737,7 @@ scansimple(int nbtot, int nbop)
 	else
 	  extendn_holes(degext[i],ext[i],save_list);
 	
-	if (canon(degree,numbering,&xnbtot,&xnbop))
+	if ((PRE_CANON_OK) && canon(degree,numbering,&xnbtot,&xnbop))
 	  {
 	    e1 = ext[i]->next->invers;
 	    e2 = numbering[0][0];

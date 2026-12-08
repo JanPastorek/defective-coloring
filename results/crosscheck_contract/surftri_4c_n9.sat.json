@@ -1,0 +1,23 @@
+{
+ "label": "",
+ "mode": "edge-induced",
+ "graphs": 75,
+ "by_min_M": {
+  "0": 5,
+  "1": 45,
+  "2": 2,
+  "3": 0
+ },
+ "counterexamples": 23,
+ "by_n": {
+  "9": {
+   "graphs": 75,
+   "0": 5,
+   "1": 45,
+   "2": 2,
+   "3": 0,
+   "cex": 23
+  }
+ },
+ "seconds": 0.14
+}
