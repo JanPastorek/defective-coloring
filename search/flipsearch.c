@@ -396,7 +396,7 @@ static int vertex_level(const Tri *t, int *wit, int cap, int *undec)
     for (int i = 0; i < m; i++) { cov[i] = BIT(eu[i]) | BIT(ev[i]); nbh[i] = cov[i] | t->adj[eu[i]] | t->adj[ev[i]]; }
     int col[MAXN];
     for (int k = 1; k <= 3; k++) {
-        int w = 0;
+        int w = 0, undec0 = *undec;
         for (int a = 0; a < m && w < cap; a++) {
             if (k == 1) {
                 int r = gsolve(t, all & ~cov[a], 4, D0000, -1, NULL, g_limit, col, NULL);
@@ -423,6 +423,7 @@ static int vertex_level(const Tri *t, int *wit, int cap, int *undec)
             }
         }
         if (w > 0) { *wit = w; return k; }
+        if (*undec > undec0) { *wit = 0; return -1; }   /* some M of size k undecided */
     }
     *wit = 0;
     return 4;
@@ -434,7 +435,7 @@ static int edge_level(const Tri *t, int count_wit, int *wit, int *undec)
     set all = allv(t->n);
     for (int k = 1; k <= 3; k++) {
         int r = gsolve(t, all, 4, D1111, k, NULL, g_limit, col, NULL);
-        if (r < 0) (*undec)++;
+        if (r < 0) { (*undec)++; *wit = 0; return -1; }   /* level k undecided: minimum unknown */
         if (r == 1) {
             if (!check_col(t, all, D1111, k, col)) die("bad edge-reading col", t);
             *wit = 1;
@@ -464,7 +465,7 @@ static int contraction_level(const Tri *t, int count_wit, int *wit, int *undec)
     for (int k = 1; k <= 3; k++) {
         g_induced_next = 1;
         int r = gsolve(t, all, 4, D1111, k, NULL, g_limit, col, NULL);
-        if (r < 0) (*undec)++;
+        if (r < 0) { (*undec)++; *wit = 0; return -1; }   /* level k undecided: minimum unknown */
         if (r == 1) {
             if (!check_col(t, all, D1111, k, col) || !check_induced_mono(t, col)) die("bad contraction-reading col", t);
             *wit = 1;
@@ -665,9 +666,9 @@ static void stat_add(const Tri *t, const Eval *e)
 {
     ST.evals++;
     ST.A[e->A + 1]++;
-    ST.mv[e->mv + 1]++;
-    ST.me[e->me + 1]++;
-    ST.mc[e->mc + 1]++;
+    if (e->mv >= 0 || e->k7) ST.mv[e->mv + 1]++;   /* -1 without K7 = undecided (counted in undecided) */
+    if (e->me >= 0) ST.me[e->me + 1]++;
+    if (e->mc >= 0) ST.mc[e->mc + 1]++;
     if (e->k7) ST.mck7[e->mc + 1]++;
     if (e->chiknown) ST.chi4[e->chi4]++;
     ST.k7 += e->k7;

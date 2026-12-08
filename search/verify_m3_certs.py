@@ -23,6 +23,10 @@ for fn in a.files:
             continue
         rot, alpha = parse(f[0])
         n, E, k = len(rot), set(edges_of(rot)), int(f[1])
+        if k < 0 or f[3] == "-":               # flipsearch could not decide this graph
+            cnt[(n, k, False)] += 1
+            bad += 1
+            continue
         ok = k >= 0 and check_torus(rot)[0]
         M = [] if f[2] == "-" else [tuple(sorted(map(int, e.split("-")))) for e in f[2].split(";")]
         col = [int(c) for c in f[3]]
