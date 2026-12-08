@@ -13,3 +13,5 @@ surftri/surftri_s
 *.o
 census/build/
 surftri/surftri_dc
+slurm-logs/
+census-results/
