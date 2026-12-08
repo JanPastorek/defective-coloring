@@ -396,7 +396,7 @@ static int vertex_level(const Tri *t, int *wit, int cap, int *undec)
     for (int i = 0; i < m; i++) { cov[i] = BIT(eu[i]) | BIT(ev[i]); nbh[i] = cov[i] | t->adj[eu[i]] | t->adj[ev[i]]; }
     int col[MAXN];
     for (int k = 1; k <= 3; k++) {
-        int w = 0;
+        int w = 0, undec0 = *undec;
         for (int a = 0; a < m && w < cap; a++) {
             if (k == 1) {
                 int r = gsolve(t, all & ~cov[a], 4, D0000, -1, NULL, g_limit, col, NULL);
@@ -423,6 +423,7 @@ static int vertex_level(const Tri *t, int *wit, int cap, int *undec)
             }
         }
         if (w > 0) { *wit = w; return k; }
+        if (*undec > undec0) { *wit = 0; return -1; }   /* some M of size k undecided */
     }
     *wit = 0;
     return 4;
@@ -434,7 +435,7 @@ static int edge_level(const Tri *t, int count_wit, int *wit, int *undec)
     set all = allv(t->n);
     for (int k = 1; k <= 3; k++) {
         int r = gsolve(t, all, 4, D1111, k, NULL, g_limit, col, NULL);
-        if (r < 0) (*undec)++;
+        if (r < 0) { (*undec)++; *wit = 0; return -1; }   /* level k undecided: minimum unknown */
         if (r == 1) {
             if (!check_col(t, all, D1111, k, col)) die("bad edge-reading col", t);
             *wit = 1;
@@ -464,7 +465,7 @@ static int contraction_level(const Tri *t, int count_wit, int *wit, int *undec)
     for (int k = 1; k <= 3; k++) {
         g_induced_next = 1;
         int r = gsolve(t, all, 4, D1111, k, NULL, g_limit, col, NULL);
-        if (r < 0) (*undec)++;
+        if (r < 0) { (*undec)++; *wit = 0; return -1; }   /* level k undecided: minimum unknown */
         if (r == 1) {
             if (!check_col(t, all, D1111, k, col) || !check_induced_mono(t, col)) die("bad contraction-reading col", t);
             *wit = 1;
@@ -665,9 +666,9 @@ static void stat_add(const Tri *t, const Eval *e)
 {
     ST.evals++;
     ST.A[e->A + 1]++;
-    ST.mv[e->mv + 1]++;
-    ST.me[e->me + 1]++;
-    ST.mc[e->mc + 1]++;
+    if (e->mv >= 0 || e->k7) ST.mv[e->mv + 1]++;   /* -1 without K7 = undecided (counted in undecided) */
+    if (e->me >= 0) ST.me[e->me + 1]++;
+    if (e->mc >= 0) ST.mc[e->mc + 1]++;
     if (e->k7) ST.mck7[e->mc + 1]++;
     if (e->chiknown) ST.chi4[e->chi4]++;
     ST.k7 += e->k7;
@@ -851,6 +852,61 @@ static void run_stdin(void)
     fprintf(stderr, "stdin: %ld graphs failed tri_check\n", bad);
 }
 
+/* certify mode: for each input line (any tab-separated field of the form
+ * "n rot,rot,..."), print the minimum k <= 3 for the edge/contraction reading
+ * (a 4-colouring whose monochromatic edges form a matching of size k, i.e.
+ * chi(T/M) <= 4 with M = those edges), the matching and the colouring:
+ *   alpha TAB k TAB u-v;u-v;... TAB colour digits
+ * Minimality of k is by exhaustive search of every smaller k (UNKNOWN never
+ * printed as a certificate: such lines get k = -1). */
+static void run_certify(void)
+{
+    static char line[16384];
+    while (fgets(line, sizeof line, stdin)) {
+        char *f = line, *alpha = NULL;
+        line[strcspn(line, "\r\n")] = 0;
+        for (;;) {
+            char *tab = strchr(f, '\t');
+            char *q = f; while (*q >= '0' && *q <= '9') q++;
+            if (q > f && *q == ' ') { alpha = f; if (tab) *tab = 0; break; }
+            if (!tab) break;
+            f = tab + 1;
+        }
+        if (!alpha) continue;
+        char *p = alpha; int n = (int)strtol(p, &p, 10);
+        if (n < 4 || n > 52) continue;
+        while (*p == ' ') p++;
+        Tri t; memset(&t, 0, sizeof t); t.n = n;
+        for (int v = 0; v < n; v++) {
+            while ((*p >= 'a' && *p <= 'z') || (*p >= 'A' && *p <= 'Z')) {
+                int u = (*p >= 'a') ? *p - 'a' : *p - 'A' + 26; p++;
+                t.rot[v][t.deg[v]++] = u; t.adj[v] |= BIT(u);
+            }
+            if (*p == ',') p++;
+        }
+        if (!tri_check(&t)) { printf("%s\tNOT_A_TORUS_TRIANGULATION\n", alpha); continue; }
+        int col[MAXN], k, found = -1;
+        set all = allv(n);
+        for (k = 0; k <= 3; k++) {
+            int r = (k == 0) ? gsolve(&t, all, 4, D0000, -1, NULL, g_limit, col, NULL)
+                             : gsolve(&t, all, 4, D1111, k, NULL, g_limit, col, NULL);
+            if (r < 0) break;
+            if (r == 1) { found = k; break; }
+        }
+        if (found < 0 || !check_col(&t, all, D1111, found, col)) { printf("%s\t-1\t-\t-\n", alpha); continue; }
+        printf("%s\t%d\t", alpha, found);
+        int first = 1;
+        for (int u = 0; u < n; u++) for (int i = 0; i < t.deg[u]; i++) {
+            int v = t.rot[u][i];
+            if (v > u && col[u] == col[v]) { printf("%s%d-%d", first ? "" : ";", u, v); first = 0; }
+        }
+        if (first) putchar('-');
+        putchar('\t');
+        for (int v = 0; v < n; v++) putchar('0' + col[v]);
+        putchar('\n');
+    }
+}
+
 int main(int argc, char **argv)
 {
     for (int i = 1; i < argc; i++) {
@@ -897,6 +953,7 @@ int main(int argc, char **argv)
     else if (!strcmp(O.mode, "climb")) run_climb();
     else if (!strcmp(O.mode, "sixreg")) run_sixreg();
     else if (!strcmp(O.mode, "stdin")) run_stdin();
+    else if (!strcmp(O.mode, "certify")) run_certify();
     else { fprintf(stderr, "unknown mode\n"); return 2; }
     snprintf(path, sizeof path, "%s.summary.json", O.out);
     FILE *fs = fopen(path, "w");
