@@ -11,3 +11,4 @@
 /tmp/all_n9.txt d=0002 yes=107 no_K7=5 no_K7free=0
 /tmp/all_n10.txt d=0011 yes=2081 no_K7=28 no_K7free=0
 /tmp/all_n10.txt d=0002 yes=2081 no_K7=28 no_K7free=0
+n=13 (64 parts, run_n13_parts.sh): d=0011 yes=8767109 no_K7=11220 no_K7free=0 total=8778329; d=0002 yes=8767109 no_K7=11220 no_K7free=0 total=8778329

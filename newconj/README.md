@@ -29,7 +29,7 @@ $C_{11}^3=T_{11}$.
 | # | statement | status |
 |---|---|---|
 | 1 | $m(C_n^3)=n \bmod 4$ for all $n\ge 7$; every 4-colouring of $C_n^3$ has $\ge n\bmod 4$ monochromatic edges | **proved** (and independently computer-assisted) |
-| 2 | $T$ is $(0,0,1,1)$-colourable $\iff$ $T\not\supseteq K_7$; the same for $(0,0,0,2)$ | "$\Rightarrow$" **proved**; "$\Leftarrow$" **computer-checked**, all $T$, $n\le 12$ ($n=13$: see below) |
+| 2 | $T$ is $(0,0,1,1)$-colourable $\iff$ $T\not\supseteq K_7$; the same for $(0,0,0,2)$ | "$\Rightarrow$" **proved**; "$\Leftarrow$" **computer-checked**, all $T$, $n\le 13$ |
 | 3 | $T$ 6-regular $\Rightarrow$ $m(T)=0$ if $\chi(T)\le4$, and $m(T)=n\bmod 4$ if $\chi(T)\ge5$ | **proved** for $T(1,n,2)$ (item 1); **computer-checked**, all 6-regular $T$, $n\le 44$ |
 | 4 | $T$ 4-connected, $n$ even $\Rightarrow$ $m(T)\le 2$ | **computer-checked** $n\le 18$ (repository census); no counterexample in a targeted split search to $n\le 20$; false without 4-connectivity |
 | 5 | edge-width $\ge4\Rightarrow m(T)\le 2$ | **disproved** (6-regular, $n=19$, edge-width 5, $m=3$) |
@@ -115,13 +115,12 @@ non-contractible in $T$. Hence Conjecture 2 implies that every toroidal triangul
 edge-width $\ge4$ is $(0,0,1,1)$- and $(0,0,0,2)$-colourable.
 
 *Evidence* (`newconj/defect.py`, SAT with CaDiCaL, each witness colouring re-checked
-in the program): all toroidal triangulations from `surftri`, $7\le n\le 12$
-(645,592 graphs). The non-colourable ones are exactly those containing $K_7$:
-1, 1, 5, 28, 212, 1505 for $n=7,\dots,12$, for both vectors. These are the same numbers
+in the program): all toroidal triangulations from `surftri`, $7\le n\le 13$
+(9,423,921 graphs; $n=13$ in 64 `res/mod` parts by `run_n13_parts.sh`, totals 8,778,329 per vector). The non-colourable ones are exactly those containing $K_7$:
+1, 1, 5, 28, 212, 1505, 11220 for $n=7,\dots,13$, for both vectors. These are the same numbers
 as the $K_7$-containing counterexamples of the vertex reading in `results/summary.md`.
 Failure control: $(0,0,0,1)$ has 45 non-colourable $K_7$-free graphs at $n=9$, so the
-pipeline does report $K_7$-free failures when they exist. $n=13$: see the run note at the
-end.
+pipeline does report $K_7$-free failures when they exist.
 
 *Context (cited, read through a fetch tool's extraction of the arXiv HTML, not in full).*
 Kolačkovská, Maceková, Soták, Švecová, *Improper coloring of toroidal graphs*,
