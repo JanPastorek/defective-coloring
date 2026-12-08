@@ -12,9 +12,12 @@
   4-connected order 13..17, all readings. `crosscheck_contract/crosscheck.txt`:
   three-way agreement for the contract reading at small $n$.
   `figures/`: the $n = 8$ contraction counterexamples.
-* Certificates (`*.certs.gz`) are committed for $n \le 11$ only. For larger
-  orders they are kept next to the run directories on the cluster and in the
-  project files, because they are large (one line per graph).
+* Certificates (`*.certs.gz`, one line per graph) are not in the repository.
+  They can be regenerated with `conjecture/run_part.sh`, and each part's
+  `*.summary.json` records its counts. The certificate lines of every graph
+  that needs $|M| = 3$ in the edge reading are kept in `extremal/`
+  (`edge_M3_all_n7-11.tsv`, `edge_M3_4c_n7-11.tsv` and the files listed in
+  `extremal/README.md`), together with the `*.edge.min3.txt` files in `raw/`.
 * `summary.md` and `summary.json` are produced by
   `python3 conjecture/merge_summaries.py results/raw --md results/summary.md --json results/summary.json`.
 

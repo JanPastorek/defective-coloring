@@ -2,6 +2,11 @@
 
 Certificate lines: `<alpha> TAB <M> TAB <colouring>` (see conjecture/README.md).
 
+* `edge_M3_all_n7-11.tsv` (248 lines: 1, 1, 5, 28, 213 for $n = 7..11$) and
+  `edge_M3_4c_n7-11.tsv` (2 lines: $n = 7$ and $11$): every certificate line
+  with $|M| = 3$ from the edge certificates of all triangulations and of the
+  4-connected ones, extracted before those certificates were removed from the
+  repository; re-verified with `verify_matching_certs.py --mode edge --expect`.
 * `edge_M3_4c_n{11,13,15}.tsv`: added by another thread (see `conjecture/draw_defects.py`).
 * `edge_M3_4c_n{13,15,17}_surftri4c.tsv`: extracted on PERUN from the verified
   `surftri_4c` edge certificates (all lines whose M has 3 edges; job 202688,
