@@ -1,0 +1,1 @@
+{"label": "surftri_4c n=14 part 54/64", "mode": "edge", "graphs": 136202, "by_min_M": {"0": 48159, "1": 85411, "2": 2632, "3": 0}, "counterexamples": 0, "contain_K7": 0, "counterexamples_containing_K7": 0, "K7_free_by_min_M": {"0": 48159, "1": 85411, "2": 2632, "3": 0}, "by_n": {"14": {"graphs": 136202, "0": 48159, "1": 85411, "2": 2632, "3": 0, "cex": 0}}, "cpu_seconds": 0.26}

@@ -1,0 +1,24 @@
+# 4-connected toroidal triangulations needing |M| = 3 (edge reading)
+
+Certificate lines: `<alpha> TAB <M> TAB <colouring>` (see conjecture/README.md).
+
+* `edge_M3_4c_n{11,13,15}.tsv`: added by another thread (see `conjecture/draw_defects.py`).
+* `edge_M3_4c_n{13,15,17}_surftri4c.tsv`: extracted on PERUN from the verified
+  `surftri_4c` edge certificates (all lines whose M has 3 edges; job 202688,
+  `slurm/extract_m3.sh`) and re-verified with `verify_matching_certs.py --mode edge`.
+  Counts 5, 2, 6. The alpha lines can differ from the files above for the
+  same map, since each generator writes its own labelling.
+
+## All 4-connected graphs needing |M| = 3, n <= 19
+
+`all_M3_4c.tsv` collects the 39 certificate lines (K7, then n = 11, 13, 15, 17, 19);
+`all_M3_4c_props.tsv` is the output of `python3 conjecture/extremal_props.py all_M3_4c.tsv`:
+chromatic number, clique number, the least number of monochromatic edges in a
+3-colouring whose monochromatic edges form a matching ("none" if there is no such
+3-colouring), whether that is <= 3 (i.e. chi(T/M) <= 3 for a matching M, |M| <= 3),
+the same minimum for 4 colours, edge-width and face-width.
+
+`all_M3_4c_defect_classes.tsv` (`conjecture/defect_classes.py`): the least number of
+colour classes that contain all the monochromatic edges, in a 4-colouring whose
+monochromatic edges form a matching of at most 3 edges (and with no bound on the
+number of edges), with one realised defect vector (monochromatic edges per class).
