@@ -1,0 +1,1562 @@
+[
+ {
+  "generator": "surftri",
+  "n": 7,
+  "mode": "contract",
+  "mod": 1,
+  "graphs": 1,
+  "generated": 1,
+  "by_min_M": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "counterexamples": 1,
+  "contain_K7": 1,
+  "counterexamples_containing_K7": 1,
+  "K7_free_by_min_M": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "checker_cpu_seconds": 0.0,
+  "complete": true,
+  "problems": []
+ },
+ {
+  "generator": "surftri",
+  "n": 7,
+  "mode": "edge",
+  "mod": 1,
+  "graphs": 1,
+  "generated": 1,
+  "by_min_M": [
+   0,
+   0,
+   0,
+   1
+  ],
+  "counterexamples": 0,
+  "contain_K7": 1,
+  "counterexamples_containing_K7": 0,
+  "K7_free_by_min_M": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "checker_cpu_seconds": 0.0,
+  "complete": true,
+  "problems": []
+ },
+ {
+  "generator": "surftri",
+  "n": 7,
+  "mode": "vertex",
+  "mod": 1,
+  "graphs": 1,
+  "generated": 1,
+  "by_min_M": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "counterexamples": 1,
+  "contain_K7": 1,
+  "counterexamples_containing_K7": 1,
+  "K7_free_by_min_M": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "checker_cpu_seconds": 0.0,
+  "complete": true,
+  "problems": []
+ },
+ {
+  "generator": "surftri",
+  "n": 8,
+  "mode": "contract",
+  "mod": 1,
+  "graphs": 7,
+  "generated": 7,
+  "by_min_M": [
+   1,
+   2,
+   0,
+   0
+  ],
+  "counterexamples": 4,
+  "contain_K7": 1,
+  "counterexamples_containing_K7": 1,
+  "K7_free_by_min_M": [
+   1,
+   2,
+   0,
+   0
+  ],
+  "checker_cpu_seconds": 0.0,
+  "complete": true,
+  "problems": []
+ },
+ {
+  "generator": "surftri",
+  "n": 8,
+  "mode": "edge",
+  "mod": 1,
+  "graphs": 7,
+  "generated": 7,
+  "by_min_M": [
+   1,
+   2,
+   3,
+   1
+  ],
+  "counterexamples": 0,
+  "contain_K7": 1,
+  "counterexamples_containing_K7": 0,
+  "K7_free_by_min_M": [
+   1,
+   2,
+   3,
+   0
+  ],
+  "checker_cpu_seconds": 0.0,
+  "complete": true,
+  "problems": []
+ },
+ {
+  "generator": "surftri",
+  "n": 8,
+  "mode": "vertex",
+  "mod": 1,
+  "graphs": 7,
+  "generated": 7,
+  "by_min_M": [
+   1,
+   5,
+   0,
+   0
+  ],
+  "counterexamples": 1,
+  "contain_K7": 1,
+  "counterexamples_containing_K7": 1,
+  "K7_free_by_min_M": [
+   1,
+   5,
+   0,
+   0
+  ],
+  "checker_cpu_seconds": 0.0,
+  "complete": true,
+  "problems": []
+ },
+ {
+  "generator": "surftri",
+  "n": 9,
+  "mode": "contract",
+  "mod": 1,
+  "graphs": 112,
+  "generated": 112,
+  "by_min_M": [
+   6,
+   54,
+   2,
+   0
+  ],
+  "counterexamples": 50,
+  "contain_K7": 5,
+  "counterexamples_containing_K7": 5,
+  "K7_free_by_min_M": [
+   6,
+   54,
+   2,
+   0
+  ],
+  "checker_cpu_seconds": 0.0,
+  "complete": true,
+  "problems": []
+ },
+ {
+  "generator": "surftri",
+  "n": 9,
+  "mode": "edge",
+  "mod": 1,
+  "graphs": 112,
+  "generated": 112,
+  "by_min_M": [
+   6,
+   54,
+   47,
+   5
+  ],
+  "counterexamples": 0,
+  "contain_K7": 5,
+  "counterexamples_containing_K7": 0,
+  "K7_free_by_min_M": [
+   6,
+   54,
+   47,
+   0
+  ],
+  "checker_cpu_seconds": 0.0,
+  "complete": true,
+  "problems": []
+ },
+ {
+  "generator": "surftri",
+  "n": 9,
+  "mode": "vertex",
+  "mod": 1,
+  "graphs": 112,
+  "generated": 112,
+  "by_min_M": [
+   6,
+   101,
+   0,
+   0
+  ],
+  "counterexamples": 5,
+  "contain_K7": 5,
+  "counterexamples_containing_K7": 5,
+  "K7_free_by_min_M": [
+   6,
+   101,
+   0,
+   0
+  ],
+  "checker_cpu_seconds": 0.0,
+  "complete": true,
+  "problems": []
+ },
+ {
+  "generator": "surftri",
+  "n": 10,
+  "mode": "contract",
+  "mod": 1,
+  "graphs": 2109,
+  "generated": 2109,
+  "by_min_M": [
+   165,
+   1218,
+   80,
+   0
+  ],
+  "counterexamples": 646,
+  "contain_K7": 28,
+  "counterexamples_containing_K7": 28,
+  "K7_free_by_min_M": [
+   165,
+   1218,
+   80,
+   0
+  ],
+  "checker_cpu_seconds": 0.0,
+  "complete": true,
+  "problems": []
+ },
+ {
+  "generator": "surftri",
+  "n": 10,
+  "mode": "edge",
+  "mod": 1,
+  "graphs": 2109,
+  "generated": 2109,
+  "by_min_M": [
+   165,
+   1218,
+   698,
+   28
+  ],
+  "counterexamples": 0,
+  "contain_K7": 28,
+  "counterexamples_containing_K7": 0,
+  "K7_free_by_min_M": [
+   165,
+   1218,
+   698,
+   0
+  ],
+  "checker_cpu_seconds": 0.0,
+  "complete": true,
+  "problems": []
+ },
+ {
+  "generator": "surftri",
+  "n": 10,
+  "mode": "vertex",
+  "mod": 1,
+  "graphs": 2109,
+  "generated": 2109,
+  "by_min_M": [
+   165,
+   1916,
+   0,
+   0
+  ],
+  "counterexamples": 28,
+  "contain_K7": 28,
+  "counterexamples_containing_K7": 28,
+  "K7_free_by_min_M": [
+   165,
+   1916,
+   0,
+   0
+  ],
+  "checker_cpu_seconds": 0.0,
+  "complete": true,
+  "problems": []
+ },
+ {
+  "generator": "surftri",
+  "n": 11,
+  "mode": "contract",
+  "mod": 1,
+  "graphs": 37867,
+  "generated": 37867,
+  "by_min_M": [
+   3715,
+   24641,
+   1800,
+   1
+  ],
+  "counterexamples": 7710,
+  "contain_K7": 212,
+  "counterexamples_containing_K7": 212,
+  "K7_free_by_min_M": [
+   3715,
+   24641,
+   1800,
+   1
+  ],
+  "checker_cpu_seconds": 0.1,
+  "complete": true,
+  "problems": []
+ },
+ {
+  "generator": "surftri",
+  "n": 11,
+  "mode": "edge",
+  "mod": 1,
+  "graphs": 37867,
+  "generated": 37867,
+  "by_min_M": [
+   3715,
+   24641,
+   9298,
+   213
+  ],
+  "counterexamples": 0,
+  "contain_K7": 212,
+  "counterexamples_containing_K7": 0,
+  "K7_free_by_min_M": [
+   3715,
+   24641,
+   9298,
+   1
+  ],
+  "checker_cpu_seconds": 0.1,
+  "complete": true,
+  "problems": []
+ },
+ {
+  "generator": "surftri",
+  "n": 11,
+  "mode": "vertex",
+  "mod": 1,
+  "graphs": 37867,
+  "generated": 37867,
+  "by_min_M": [
+   3715,
+   33939,
+   1,
+   0
+  ],
+  "counterexamples": 212,
+  "contain_K7": 212,
+  "counterexamples_containing_K7": 212,
+  "K7_free_by_min_M": [
+   3715,
+   33939,
+   1,
+   0
+  ],
+  "checker_cpu_seconds": 0.1,
+  "complete": true,
+  "problems": []
+ },
+ {
+  "generator": "surftri",
+  "n": 12,
+  "mode": "contract",
+  "mod": 1,
+  "graphs": 605496,
+  "generated": 605496,
+  "by_min_M": [
+   79207,
+   413495,
+   29453,
+   39
+  ],
+  "counterexamples": 83302,
+  "contain_K7": 1505,
+  "counterexamples_containing_K7": 1505,
+  "K7_free_by_min_M": [
+   79207,
+   413495,
+   29453,
+   39
+  ],
+  "checker_cpu_seconds": 0.8,
+  "complete": true,
+  "problems": []
+ },
+ {
+  "generator": "surftri",
+  "n": 12,
+  "mode": "edge",
+  "mod": 1,
+  "graphs": 605496,
+  "generated": 605496,
+  "by_min_M": [
+   79207,
+   413495,
+   111288,
+   1506
+  ],
+  "counterexamples": 0,
+  "contain_K7": 1505,
+  "counterexamples_containing_K7": 0,
+  "K7_free_by_min_M": [
+   79207,
+   413495,
+   111288,
+   1
+  ],
+  "checker_cpu_seconds": 1.6,
+  "complete": true,
+  "problems": []
+ },
+ {
+  "generator": "surftri",
+  "n": 12,
+  "mode": "vertex",
+  "mod": 1,
+  "graphs": 605496,
+  "generated": 605496,
+  "by_min_M": [
+   79207,
+   524783,
+   1,
+   0
+  ],
+  "counterexamples": 1505,
+  "contain_K7": 1505,
+  "counterexamples_containing_K7": 1505,
+  "K7_free_by_min_M": [
+   79207,
+   524783,
+   1,
+   0
+  ],
+  "checker_cpu_seconds": 1.6,
+  "complete": true,
+  "problems": []
+ },
+ {
+  "generator": "surftri",
+  "n": 13,
+  "mode": "contract",
+  "mod": 8,
+  "graphs": 8778329,
+  "generated": 8778329,
+  "by_min_M": [
+   1439226,
+   6103151,
+   398644,
+   1210
+  ],
+  "counterexamples": 836098,
+  "contain_K7": 11220,
+  "counterexamples_containing_K7": 11220,
+  "K7_free_by_min_M": [
+   1439226,
+   6103151,
+   398644,
+   1210
+  ],
+  "checker_cpu_seconds": 12.2,
+  "complete": true,
+  "problems": []
+ },
+ {
+  "generator": "surftri",
+  "n": 13,
+  "mode": "edge",
+  "mod": 8,
+  "graphs": 8778329,
+  "generated": 8778329,
+  "by_min_M": [
+   1439226,
+   6103151,
+   1224708,
+   11244
+  ],
+  "counterexamples": 0,
+  "contain_K7": 11220,
+  "counterexamples_containing_K7": 0,
+  "K7_free_by_min_M": [
+   1439226,
+   6103151,
+   1224708,
+   24
+  ],
+  "checker_cpu_seconds": 11.7,
+  "complete": true,
+  "problems": []
+ },
+ {
+  "generator": "surftri",
+  "n": 13,
+  "mode": "vertex",
+  "mod": 8,
+  "graphs": 8778329,
+  "generated": 8778329,
+  "by_min_M": [
+   1439226,
+   7327864,
+   19,
+   0
+  ],
+  "counterexamples": 11220,
+  "contain_K7": 11220,
+  "counterexamples_containing_K7": 11220,
+  "K7_free_by_min_M": [
+   1439226,
+   7327864,
+   19,
+   0
+  ],
+  "checker_cpu_seconds": 12.7,
+  "complete": true,
+  "problems": []
+ },
+ {
+  "generator": "surftri",
+  "n": 14,
+  "mode": "contract",
+  "mod": 64,
+  "graphs": 117839254,
+  "generated": 117839254,
+  "by_min_M": [
+   23351409,
+   81745792,
+   4765421,
+   23529
+  ],
+  "counterexamples": 7953103,
+  "contain_K7": 83052,
+  "counterexamples_containing_K7": 83052,
+  "K7_free_by_min_M": [
+   23351409,
+   81745792,
+   4765421,
+   23529
+  ],
+  "checker_cpu_seconds": 144.7,
+  "complete": true,
+  "problems": []
+ },
+ {
+  "generator": "surftri",
+  "n": 14,
+  "mode": "edge",
+  "mod": 64,
+  "graphs": 117839254,
+  "generated": 117839254,
+  "by_min_M": [
+   23351409,
+   81745792,
+   12658798,
+   83255
+  ],
+  "counterexamples": 0,
+  "contain_K7": 83052,
+  "counterexamples_containing_K7": 0,
+  "K7_free_by_min_M": [
+   23351409,
+   81745792,
+   12658798,
+   203
+  ],
+  "checker_cpu_seconds": 137.9,
+  "complete": true,
+  "problems": []
+ },
+ {
+  "generator": "surftri",
+  "n": 14,
+  "mode": "vertex",
+  "mod": 64,
+  "graphs": 117839254,
+  "generated": 117839254,
+  "by_min_M": [
+   23351409,
+   94404647,
+   146,
+   0
+  ],
+  "counterexamples": 83052,
+  "contain_K7": 83052,
+  "counterexamples_containing_K7": 83052,
+  "K7_free_by_min_M": [
+   23351409,
+   94404647,
+   146,
+   0
+  ],
+  "checker_cpu_seconds": 159.1,
+  "complete": true,
+  "problems": []
+ },
+ {
+  "generator": "surftri",
+  "n": 15,
+  "mode": "contract",
+  "mod": 512,
+  "graphs": 1491505713,
+  "generated": 1491505713,
+  "by_min_M": [
+   346321444,
+   1019599323,
+   52312985,
+   351054
+  ],
+  "counterexamples": 72920907,
+  "contain_K7": 621038,
+  "counterexamples_containing_K7": 621038,
+  "K7_free_by_min_M": [
+   346321444,
+   1019599323,
+   52312985,
+   351054
+  ],
+  "checker_cpu_seconds": 2144.2,
+  "complete": true,
+  "problems": []
+ },
+ {
+  "generator": "surftri",
+  "n": 15,
+  "mode": "edge",
+  "mod": 512,
+  "graphs": 1491505713,
+  "generated": 1491505713,
+  "by_min_M": [
+   346321444,
+   1019599323,
+   124961562,
+   623384
+  ],
+  "counterexamples": 0,
+  "contain_K7": 621038,
+  "counterexamples_containing_K7": 0,
+  "K7_free_by_min_M": [
+   346321444,
+   1019599323,
+   124961562,
+   2346
+  ],
+  "checker_cpu_seconds": 2029.6,
+  "complete": true,
+  "problems": []
+ },
+ {
+  "generator": "surftri",
+  "n": 15,
+  "mode": "vertex",
+  "mod": 512,
+  "graphs": 1491505713,
+  "generated": 1491505713,
+  "by_min_M": [
+   346321444,
+   1144561788,
+   1443,
+   0
+  ],
+  "counterexamples": 621038,
+  "contain_K7": 621038,
+  "counterexamples_containing_K7": 621038,
+  "K7_free_by_min_M": [
+   346321444,
+   1144561788,
+   1443,
+   0
+  ],
+  "checker_cpu_seconds": 2403.3,
+  "complete": true,
+  "problems": []
+ },
+ {
+  "generator": "surftri_4c",
+  "n": 7,
+  "mode": "contract",
+  "mod": 1,
+  "graphs": 1,
+  "generated": 1,
+  "by_min_M": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "counterexamples": 1,
+  "contain_K7": 1,
+  "counterexamples_containing_K7": 1,
+  "K7_free_by_min_M": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "checker_cpu_seconds": 0.0,
+  "complete": true,
+  "problems": []
+ },
+ {
+  "generator": "surftri_4c",
+  "n": 7,
+  "mode": "edge",
+  "mod": 1,
+  "graphs": 1,
+  "generated": 1,
+  "by_min_M": [
+   0,
+   0,
+   0,
+   1
+  ],
+  "counterexamples": 0,
+  "contain_K7": 1,
+  "counterexamples_containing_K7": 0,
+  "K7_free_by_min_M": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "checker_cpu_seconds": 0.0,
+  "complete": true,
+  "problems": []
+ },
+ {
+  "generator": "surftri_4c",
+  "n": 7,
+  "mode": "vertex",
+  "mod": 1,
+  "graphs": 1,
+  "generated": 1,
+  "by_min_M": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "counterexamples": 1,
+  "contain_K7": 1,
+  "counterexamples_containing_K7": 1,
+  "K7_free_by_min_M": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "checker_cpu_seconds": 0.0,
+  "complete": true,
+  "problems": []
+ },
+ {
+  "generator": "surftri_4c",
+  "n": 8,
+  "mode": "contract",
+  "mod": 1,
+  "graphs": 6,
+  "generated": 6,
+  "by_min_M": [
+   1,
+   2,
+   0,
+   0
+  ],
+  "counterexamples": 3,
+  "contain_K7": 0,
+  "counterexamples_containing_K7": 0,
+  "K7_free_by_min_M": [
+   1,
+   2,
+   0,
+   0
+  ],
+  "checker_cpu_seconds": 0.0,
+  "complete": true,
+  "problems": []
+ },
+ {
+  "generator": "surftri_4c",
+  "n": 8,
+  "mode": "edge",
+  "mod": 1,
+  "graphs": 6,
+  "generated": 6,
+  "by_min_M": [
+   1,
+   2,
+   3,
+   0
+  ],
+  "counterexamples": 0,
+  "contain_K7": 0,
+  "counterexamples_containing_K7": 0,
+  "K7_free_by_min_M": [
+   1,
+   2,
+   3,
+   0
+  ],
+  "checker_cpu_seconds": 0.0,
+  "complete": true,
+  "problems": []
+ },
+ {
+  "generator": "surftri_4c",
+  "n": 8,
+  "mode": "vertex",
+  "mod": 1,
+  "graphs": 6,
+  "generated": 6,
+  "by_min_M": [
+   1,
+   5,
+   0,
+   0
+  ],
+  "counterexamples": 0,
+  "contain_K7": 0,
+  "counterexamples_containing_K7": 0,
+  "K7_free_by_min_M": [
+   1,
+   5,
+   0,
+   0
+  ],
+  "checker_cpu_seconds": 0.0,
+  "complete": true,
+  "problems": []
+ },
+ {
+  "generator": "surftri_4c",
+  "n": 9,
+  "mode": "contract",
+  "mod": 1,
+  "graphs": 75,
+  "generated": 75,
+  "by_min_M": [
+   5,
+   45,
+   2,
+   0
+  ],
+  "counterexamples": 23,
+  "contain_K7": 0,
+  "counterexamples_containing_K7": 0,
+  "K7_free_by_min_M": [
+   5,
+   45,
+   2,
+   0
+  ],
+  "checker_cpu_seconds": 0.0,
+  "complete": true,
+  "problems": []
+ },
+ {
+  "generator": "surftri_4c",
+  "n": 9,
+  "mode": "edge",
+  "mod": 1,
+  "graphs": 75,
+  "generated": 75,
+  "by_min_M": [
+   5,
+   45,
+   25,
+   0
+  ],
+  "counterexamples": 0,
+  "contain_K7": 0,
+  "counterexamples_containing_K7": 0,
+  "K7_free_by_min_M": [
+   5,
+   45,
+   25,
+   0
+  ],
+  "checker_cpu_seconds": 0.0,
+  "complete": true,
+  "problems": []
+ },
+ {
+  "generator": "surftri_4c",
+  "n": 9,
+  "mode": "vertex",
+  "mod": 1,
+  "graphs": 75,
+  "generated": 75,
+  "by_min_M": [
+   5,
+   70,
+   0,
+   0
+  ],
+  "counterexamples": 0,
+  "contain_K7": 0,
+  "counterexamples_containing_K7": 0,
+  "K7_free_by_min_M": [
+   5,
+   70,
+   0,
+   0
+  ],
+  "checker_cpu_seconds": 0.0,
+  "complete": true,
+  "problems": []
+ },
+ {
+  "generator": "surftri_4c",
+  "n": 10,
+  "mode": "contract",
+  "mod": 1,
+  "graphs": 886,
+  "generated": 886,
+  "by_min_M": [
+   129,
+   591,
+   62,
+   0
+  ],
+  "counterexamples": 104,
+  "contain_K7": 0,
+  "counterexamples_containing_K7": 0,
+  "K7_free_by_min_M": [
+   129,
+   591,
+   62,
+   0
+  ],
+  "checker_cpu_seconds": 0.0,
+  "complete": true,
+  "problems": []
+ },
+ {
+  "generator": "surftri_4c",
+  "n": 10,
+  "mode": "edge",
+  "mod": 1,
+  "graphs": 886,
+  "generated": 886,
+  "by_min_M": [
+   129,
+   591,
+   166,
+   0
+  ],
+  "counterexamples": 0,
+  "contain_K7": 0,
+  "counterexamples_containing_K7": 0,
+  "K7_free_by_min_M": [
+   129,
+   591,
+   166,
+   0
+  ],
+  "checker_cpu_seconds": 0.0,
+  "complete": true,
+  "problems": []
+ },
+ {
+  "generator": "surftri_4c",
+  "n": 10,
+  "mode": "vertex",
+  "mod": 1,
+  "graphs": 886,
+  "generated": 886,
+  "by_min_M": [
+   129,
+   757,
+   0,
+   0
+  ],
+  "counterexamples": 0,
+  "contain_K7": 0,
+  "counterexamples_containing_K7": 0,
+  "K7_free_by_min_M": [
+   129,
+   757,
+   0,
+   0
+  ],
+  "checker_cpu_seconds": 0.0,
+  "complete": true,
+  "problems": []
+ },
+ {
+  "generator": "surftri_4c",
+  "n": 11,
+  "mode": "contract",
+  "mod": 1,
+  "graphs": 9698,
+  "generated": 9698,
+  "by_min_M": [
+   1577,
+   7092,
+   492,
+   1
+  ],
+  "counterexamples": 536,
+  "contain_K7": 0,
+  "counterexamples_containing_K7": 0,
+  "K7_free_by_min_M": [
+   1577,
+   7092,
+   492,
+   1
+  ],
+  "checker_cpu_seconds": 0.0,
+  "complete": true,
+  "problems": []
+ },
+ {
+  "generator": "surftri_4c",
+  "n": 11,
+  "mode": "edge",
+  "mod": 1,
+  "graphs": 9698,
+  "generated": 9698,
+  "by_min_M": [
+   1577,
+   7092,
+   1028,
+   1
+  ],
+  "counterexamples": 0,
+  "contain_K7": 0,
+  "counterexamples_containing_K7": 0,
+  "K7_free_by_min_M": [
+   1577,
+   7092,
+   1028,
+   1
+  ],
+  "checker_cpu_seconds": 0.0,
+  "complete": true,
+  "problems": []
+ },
+ {
+  "generator": "surftri_4c",
+  "n": 11,
+  "mode": "vertex",
+  "mod": 1,
+  "graphs": 9698,
+  "generated": 9698,
+  "by_min_M": [
+   1577,
+   8120,
+   1,
+   0
+  ],
+  "counterexamples": 0,
+  "contain_K7": 0,
+  "counterexamples_containing_K7": 0,
+  "K7_free_by_min_M": [
+   1577,
+   8120,
+   1,
+   0
+  ],
+  "checker_cpu_seconds": 0.0,
+  "complete": true,
+  "problems": []
+ },
+ {
+  "generator": "surftri_4c",
+  "n": 12,
+  "mode": "contract",
+  "mod": 1,
+  "graphs": 96049,
+  "generated": 96049,
+  "by_min_M": [
+   22170,
+   67898,
+   3643,
+   28
+  ],
+  "counterexamples": 2310,
+  "contain_K7": 0,
+  "counterexamples_containing_K7": 0,
+  "K7_free_by_min_M": [
+   22170,
+   67898,
+   3643,
+   28
+  ],
+  "checker_cpu_seconds": 0.1,
+  "complete": true,
+  "problems": []
+ },
+ {
+  "generator": "surftri_4c",
+  "n": 12,
+  "mode": "edge",
+  "mod": 1,
+  "graphs": 96049,
+  "generated": 96049,
+  "by_min_M": [
+   22170,
+   67898,
+   5981,
+   0
+  ],
+  "counterexamples": 0,
+  "contain_K7": 0,
+  "counterexamples_containing_K7": 0,
+  "K7_free_by_min_M": [
+   22170,
+   67898,
+   5981,
+   0
+  ],
+  "checker_cpu_seconds": 0.3,
+  "complete": true,
+  "problems": []
+ },
+ {
+  "generator": "surftri_4c",
+  "n": 12,
+  "mode": "vertex",
+  "mod": 1,
+  "graphs": 96049,
+  "generated": 96049,
+  "by_min_M": [
+   22170,
+   73879,
+   0,
+   0
+  ],
+  "counterexamples": 0,
+  "contain_K7": 0,
+  "counterexamples_containing_K7": 0,
+  "K7_free_by_min_M": [
+   22170,
+   73879,
+   0,
+   0
+  ],
+  "checker_cpu_seconds": 0.3,
+  "complete": true,
+  "problems": []
+ },
+ {
+  "generator": "surftri_4c",
+  "n": 13,
+  "mode": "contract",
+  "mod": 8,
+  "graphs": 875999,
+  "generated": 875999,
+  "by_min_M": [
+   251204,
+   592480,
+   20987,
+   467
+  ],
+  "counterexamples": 10861,
+  "contain_K7": 0,
+  "counterexamples_containing_K7": 0,
+  "K7_free_by_min_M": [
+   251204,
+   592480,
+   20987,
+   467
+  ],
+  "checker_cpu_seconds": 1.5,
+  "complete": true,
+  "problems": []
+ },
+ {
+  "generator": "surftri_4c",
+  "n": 13,
+  "mode": "edge",
+  "mod": 8,
+  "graphs": 875999,
+  "generated": 875999,
+  "by_min_M": [
+   251204,
+   592480,
+   32310,
+   5
+  ],
+  "counterexamples": 0,
+  "contain_K7": 0,
+  "counterexamples_containing_K7": 0,
+  "K7_free_by_min_M": [
+   251204,
+   592480,
+   32310,
+   5
+  ],
+  "checker_cpu_seconds": 1.5,
+  "complete": true,
+  "problems": []
+ },
+ {
+  "generator": "surftri_4c",
+  "n": 13,
+  "mode": "vertex",
+  "mod": 8,
+  "graphs": 875999,
+  "generated": 875999,
+  "by_min_M": [
+   251204,
+   624795,
+   0,
+   0
+  ],
+  "counterexamples": 0,
+  "contain_K7": 0,
+  "counterexamples_containing_K7": 0,
+  "K7_free_by_min_M": [
+   251204,
+   624795,
+   0,
+   0
+  ],
+  "checker_cpu_seconds": 1.6,
+  "complete": true,
+  "problems": []
+ },
+ {
+  "generator": "surftri_4c",
+  "n": 14,
+  "mode": "contract",
+  "mod": 64,
+  "graphs": 7500641,
+  "generated": 7500641,
+  "by_min_M": [
+   2618619,
+   4712572,
+   115418,
+   1741
+  ],
+  "counterexamples": 52291,
+  "contain_K7": 0,
+  "counterexamples_containing_K7": 0,
+  "K7_free_by_min_M": [
+   2618619,
+   4712572,
+   115418,
+   1741
+  ],
+  "checker_cpu_seconds": 13.4,
+  "complete": true,
+  "problems": []
+ },
+ {
+  "generator": "surftri_4c",
+  "n": 14,
+  "mode": "edge",
+  "mod": 64,
+  "graphs": 7500641,
+  "generated": 7500641,
+  "by_min_M": [
+   2618619,
+   4712572,
+   169450,
+   0
+  ],
+  "counterexamples": 0,
+  "contain_K7": 0,
+  "counterexamples_containing_K7": 0,
+  "K7_free_by_min_M": [
+   2618619,
+   4712572,
+   169450,
+   0
+  ],
+  "checker_cpu_seconds": 14.5,
+  "complete": true,
+  "problems": []
+ },
+ {
+  "generator": "surftri_4c",
+  "n": 14,
+  "mode": "vertex",
+  "mod": 64,
+  "graphs": 7500641,
+  "generated": 7500641,
+  "by_min_M": [
+   2618619,
+   4882022,
+   0,
+   0
+  ],
+  "counterexamples": 0,
+  "contain_K7": 0,
+  "counterexamples_containing_K7": 0,
+  "K7_free_by_min_M": [
+   2618619,
+   4882022,
+   0,
+   0
+  ],
+  "checker_cpu_seconds": 15.1,
+  "complete": true,
+  "problems": []
+ },
+ {
+  "generator": "surftri_4c",
+  "n": 15,
+  "mode": "contract",
+  "mod": 512,
+  "graphs": 61256431,
+  "generated": 61256431,
+  "by_min_M": [
+   25009332,
+   35381379,
+   588003,
+   9581
+  ],
+  "counterexamples": 268136,
+  "contain_K7": 0,
+  "counterexamples_containing_K7": 0,
+  "K7_free_by_min_M": [
+   25009332,
+   35381379,
+   588003,
+   9581
+  ],
+  "checker_cpu_seconds": 113.4,
+  "complete": true,
+  "problems": []
+ },
+ {
+  "generator": "surftri_4c",
+  "n": 15,
+  "mode": "edge",
+  "mod": 512,
+  "graphs": 61256431,
+  "generated": 61256431,
+  "by_min_M": [
+   25009332,
+   35381379,
+   865718,
+   2
+  ],
+  "counterexamples": 0,
+  "contain_K7": 0,
+  "counterexamples_containing_K7": 0,
+  "K7_free_by_min_M": [
+   25009332,
+   35381379,
+   865718,
+   2
+  ],
+  "checker_cpu_seconds": 117.5,
+  "complete": true,
+  "problems": []
+ },
+ {
+  "generator": "surftri_4c",
+  "n": 15,
+  "mode": "vertex",
+  "mod": 512,
+  "graphs": 61256431,
+  "generated": 61256431,
+  "by_min_M": [
+   25009332,
+   36247098,
+   1,
+   0
+  ],
+  "counterexamples": 0,
+  "contain_K7": 0,
+  "counterexamples_containing_K7": 0,
+  "K7_free_by_min_M": [
+   25009332,
+   36247098,
+   1,
+   0
+  ],
+  "checker_cpu_seconds": 123.2,
+  "complete": true,
+  "problems": []
+ },
+ {
+  "generator": "surftri_4c",
+  "n": 16,
+  "mode": "contract",
+  "mod": 2048,
+  "graphs": 482638809,
+  "generated": 482638809,
+  "by_min_M": [
+   224784249,
+   253432727,
+   2963033,
+   33869
+  ],
+  "counterexamples": 1424931,
+  "contain_K7": 0,
+  "counterexamples_containing_K7": 0,
+  "K7_free_by_min_M": [
+   224784249,
+   253432727,
+   2963033,
+   33869
+  ],
+  "checker_cpu_seconds": 1079.4,
+  "complete": true,
+  "problems": []
+ },
+ {
+  "generator": "surftri_4c",
+  "n": 16,
+  "mode": "edge",
+  "mod": 2048,
+  "graphs": 482638809,
+  "generated": 482638809,
+  "by_min_M": [
+   224784249,
+   253432727,
+   4421833,
+   0
+  ],
+  "counterexamples": 0,
+  "contain_K7": 0,
+  "counterexamples_containing_K7": 0,
+  "K7_free_by_min_M": [
+   224784249,
+   253432727,
+   4421833,
+   0
+  ],
+  "checker_cpu_seconds": 1069.6,
+  "complete": true,
+  "problems": []
+ },
+ {
+  "generator": "surftri_4c",
+  "n": 16,
+  "mode": "vertex",
+  "mod": 2048,
+  "graphs": 482638809,
+  "generated": 482638809,
+  "by_min_M": [
+   224784249,
+   257854560,
+   0,
+   0
+  ],
+  "counterexamples": 0,
+  "contain_K7": 0,
+  "counterexamples_containing_K7": 0,
+  "K7_free_by_min_M": [
+   224784249,
+   257854560,
+   0,
+   0
+  ],
+  "checker_cpu_seconds": 1128.8,
+  "complete": true,
+  "problems": []
+ },
+ {
+  "generator": "surftri_4c",
+  "n": 17,
+  "mode": "contract",
+  "mod": 8192,
+  "graphs": 3699372970,
+  "generated": 3699372970,
+  "by_min_M": [
+   1923907007,
+   1752865217,
+   14667343,
+   147985
+  ],
+  "counterexamples": 7785418,
+  "contain_K7": 0,
+  "counterexamples_containing_K7": 0,
+  "K7_free_by_min_M": [
+   1923907007,
+   1752865217,
+   14667343,
+   147985
+  ],
+  "checker_cpu_seconds": 9197.2,
+  "complete": true,
+  "problems": []
+ },
+ {
+  "generator": "surftri_4c",
+  "n": 17,
+  "mode": "edge",
+  "mod": 8192,
+  "graphs": 3699372970,
+  "generated": 3699372970,
+  "by_min_M": [
+   1923907007,
+   1752865217,
+   22600740,
+   6
+  ],
+  "counterexamples": 0,
+  "contain_K7": 0,
+  "counterexamples_containing_K7": 0,
+  "K7_free_by_min_M": [
+   1923907007,
+   1752865217,
+   22600740,
+   6
+  ],
+  "checker_cpu_seconds": 8936.9,
+  "complete": true,
+  "problems": []
+ },
+ {
+  "generator": "surftri_4c",
+  "n": 17,
+  "mode": "vertex",
+  "mod": 8192,
+  "graphs": 3699372970,
+  "generated": 3699372970,
+  "by_min_M": [
+   1923907007,
+   1775465963,
+   0,
+   0
+  ],
+  "counterexamples": 0,
+  "contain_K7": 0,
+  "counterexamples_containing_K7": 0,
+  "K7_free_by_min_M": [
+   1923907007,
+   1775465963,
+   0,
+   0
+  ],
+  "checker_cpu_seconds": 9522.7,
+  "complete": true,
+  "problems": []
+ }
+]

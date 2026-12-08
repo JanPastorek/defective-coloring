@@ -109,3 +109,29 @@ def test_small_census_counts(tmp_path):
         assert len(lines) == cnt
         for s in lines:
             parse_surftri_ascii(s)
+
+
+def test_make_tables_certification_logic(tmp_path):
+    import make_tables
+    rc, inp, out = _run(tmp_path, [K7], ["0,0,1,2"])
+    assert rc == 0
+    man = out / "n7" / "d0012" / "shard0000-0001.json"
+    lines = inp.read_text().split("\n")
+    gen = tmp_path / "gen"
+    # no verification report yet: not certified
+    make_tables.main([str(out), "--out", str(gen)])
+    s = json.loads((gen / "summary.json").read_text())
+    assert s["rows"][0]["certified"] is False and s["n0"]["(0,0,1,2)"] is None
+    ok, rep = vc.verify(str(man), lines)
+    (out / "n7" / "verify_0000.jsonl").write_text(json.dumps(rep) + "\n")
+    make_tables.main([str(out), "--out", str(gen)])
+    s = json.loads((gen / "summary.json").read_text())
+    assert s["rows"][0]["certified"] is True and s["n0"]["(0,0,1,2)"] == 7
+    assert "at most $7$ vertices" in (gen / "computational_proposition.tex").read_text()
+    # a shard set with a gap is never certified
+    m = json.loads(man.read_text())
+    m["shard"] = "1/2"
+    man.write_text(json.dumps(m))
+    make_tables.main([str(out), "--out", str(gen)])
+    s = json.loads((gen / "summary.json").read_text())
+    assert s["rows"][0]["certified"] is False

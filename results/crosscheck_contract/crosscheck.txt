@@ -1,0 +1,9 @@
+surftri n=7 graphs=1 imcheck=[0, 0, 0, 0, 1] brute=[0, 0, 0, 0, 1] sat=[0, 0, 0, 0, 1] k7cex imcheck=1 brute=1 AGREE
+surftri n=8 graphs=7 imcheck=[1, 2, 0, 0, 4] brute=[1, 2, 0, 0, 4] sat=[1, 2, 0, 0, 4] k7cex imcheck=1 brute=1 AGREE
+surftri n=9 graphs=112 imcheck=[6, 54, 2, 0, 50] brute=[6, 54, 2, 0, 50] sat=[6, 54, 2, 0, 50] k7cex imcheck=5 brute=5 AGREE
+surftri n=10 graphs=2109 imcheck=[165, 1218, 80, 0, 646] brute=[165, 1218, 80, 0, 646] sat=[165, 1218, 80, 0, 646] k7cex imcheck=28 brute=28 AGREE
+surftri_4c n=7 graphs=1 imcheck=[0, 0, 0, 0, 1] brute=[0, 0, 0, 0, 1] sat=[0, 0, 0, 0, 1] k7cex imcheck=1 brute=1 AGREE
+surftri_4c n=8 graphs=6 imcheck=[1, 2, 0, 0, 3] brute=[1, 2, 0, 0, 3] sat=[1, 2, 0, 0, 3] k7cex imcheck=0 brute=0 AGREE
+surftri_4c n=9 graphs=75 imcheck=[5, 45, 2, 0, 23] brute=[5, 45, 2, 0, 23] sat=[5, 45, 2, 0, 23] k7cex imcheck=0 brute=0 AGREE
+surftri_4c n=10 graphs=886 imcheck=[129, 591, 62, 0, 104] brute=[129, 591, 62, 0, 104] sat=[129, 591, 62, 0, 104] k7cex imcheck=0 brute=0 AGREE
+surftri_4c n=11 graphs=9698 imcheck=[1577, 7092, 492, 1, 536] brute=[1577, 7092, 492, 1, 536] sat=[1577, 7092, 492, 1, 536] k7cex imcheck=0 brute=0 AGREE

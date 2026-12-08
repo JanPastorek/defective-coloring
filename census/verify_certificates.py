@@ -60,49 +60,74 @@ def check_coloring(n, adj, cert: str, defects) -> bool:
     return True
 
 
-def verify(manifest_path: str, lines) -> tuple[bool, dict]:
-    with open(manifest_path) as f:
-        m = json.load(f)
-    defects = m["defects"]
-    cert_path = os.path.join(os.path.dirname(manifest_path), m["cert_file"])
-    with gzip.open(cert_path, "rb") as f:
-        raw = f.read()
-    cert_ok_hash = hashlib.sha256(raw).hexdigest() == m["cert_sha256_uncompressed"]
-    certs = raw.decode().split("\n")
-    if certs and certs[-1] == "":
-        certs.pop()
+def verify_many(manifest_paths, lines) -> list[tuple[bool, dict]]:
+    """Check several manifests that share one input stream, in one streaming pass.
+
+    Each graph is parsed once; certificates are read line by line from the
+    gzip files, so memory does not grow with the number of graphs."""
+    ms, certs, chash, st = [], [], [], []
+    for mp in manifest_paths:
+        with open(mp) as f:
+            m = json.load(f)
+        ms.append(m)
+        certs.append(gzip.open(os.path.join(os.path.dirname(mp), m["cert_file"]), "rb"))
+        chash.append(hashlib.sha256())
+        st.append({"valid": 0, "invalid": 0, "n_certs": 0})
+    genus = {m["genus"] for m in ms}
+    if len(genus) != 1:
+        raise ValueError("manifests disagree on the genus")
+    genus = genus.pop()
     h = hashlib.sha256()
-    n_graphs = valid = invalid = 0
-    for s in lines:
-        s = s.strip()
-        if not s or s.startswith("#"):
-            continue
-        h.update((s + "\n").encode())
-        cert = certs[n_graphs] if n_graphs < len(certs) else "-"
-        n_graphs += 1
-        try:
-            n, adj = read_graph(s, m["genus"])
-        except ValueError:
-            invalid += 1
-            continue
-        if check_coloring(n, adj, cert, defects):
-            valid += 1
-        else:
-            invalid += 1
-    rep = {
-        "manifest": manifest_path,
-        "defects": defects,
-        "n_graphs": n_graphs,
-        "valid_certificates": valid,
-        "invalid_or_missing": invalid,
-        "input_hash_ok": h.hexdigest() == m["input_sha256"],
-        "count_ok": n_graphs == m["n_graphs"] == len(certs),
-        "cert_hash_ok": cert_ok_hash,
-    }
-    ok = rep["input_hash_ok"] and rep["count_ok"] and rep["cert_hash_ok"] and invalid == 0 \
-        and valid == n_graphs
-    rep["ok"] = ok
-    return ok, rep
+    n_graphs = 0
+    try:
+        for s in lines:
+            s = s.strip()
+            if not s or s.startswith("#"):
+                continue
+            h.update((s + "\n").encode())
+            n_graphs += 1
+            try:
+                n, adj = read_graph(s, genus)
+            except ValueError:
+                n = None
+            for m, cf, ch, t in zip(ms, certs, chash, st):
+                raw = cf.readline()
+                if raw:
+                    ch.update(raw)
+                    t["n_certs"] += 1
+                cert = raw.decode().rstrip("\n") if raw else "-"
+                if n is not None and check_coloring(n, adj, cert, m["defects"]):
+                    t["valid"] += 1
+                else:
+                    t["invalid"] += 1
+        for cf, ch, t in zip(certs, chash, st):
+            for raw in cf:            # certificate lines beyond the input
+                ch.update(raw)
+                t["n_certs"] += 1
+    finally:
+        for cf in certs:
+            cf.close()
+    out = []
+    for mp, m, ch, t in zip(manifest_paths, ms, chash, st):
+        rep = {
+            "manifest": mp,
+            "defects": m["defects"],
+            "n_graphs": n_graphs,
+            "valid_certificates": t["valid"],
+            "invalid_or_missing": t["invalid"],
+            "input_hash_ok": h.hexdigest() == m["input_sha256"],
+            "count_ok": n_graphs == m["n_graphs"] == t["n_certs"],
+            "cert_hash_ok": ch.hexdigest() == m["cert_sha256_uncompressed"],
+        }
+        ok = rep["input_hash_ok"] and rep["count_ok"] and rep["cert_hash_ok"] \
+            and t["invalid"] == 0 and t["valid"] == n_graphs
+        rep["ok"] = ok
+        out.append((ok, rep))
+    return out
+
+
+def verify(manifest_path: str, lines) -> tuple[bool, dict]:
+    return verify_many([manifest_path], lines)[0]
 
 
 def main(argv=None):
@@ -112,10 +137,9 @@ def main(argv=None):
     ap.add_argument("--input", default="-", help="surftri -a output, or - for stdin")
     a = ap.parse_args(argv)
     with (sys.stdin if a.input == "-" else open(a.input)) as f:
-        lines = f.read().split("\n")
+        res = verify_many(a.manifests, f)
     all_ok = True
-    for mp in a.manifests:
-        ok, rep = verify(mp, lines)
+    for ok, rep in res:
         all_ok &= ok
         print(json.dumps(rep))
     return 0 if all_ok else 1

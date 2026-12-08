@@ -1,0 +1,20 @@
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{r r c c c r}
+\hline
+$n$ & triangulations & $(0,1,1,1)$ & $(0,0,1,2)$ & $(0,0,0,3)$ & CPU time (h) \\
+\hline
+7 & 1 & \checkmark & \checkmark & \checkmark & 0.0 \\
+8 & 7 & \checkmark & \checkmark & \checkmark & 0.0 \\
+9 & 112 & \checkmark & \checkmark & \checkmark & 0.0 \\
+10 & 2\,109 & \checkmark & \checkmark & \checkmark & 0.0 \\
+11 & 37\,867 & \checkmark & \checkmark & \checkmark & 0.1 \\
+12 & 605\,496 & \checkmark & \checkmark & \checkmark & 1.8 \\
+13 & 8\,778\,329 & \checkmark & \checkmark & \checkmark & 29.3 \\
+14 & 117\,839\,254 & \checkmark & \checkmark & \checkmark & 426.4 \\
+\hline
+\end{tabular}
+\caption{Exhaustive check of the \texttt{surftri} census of triangulations of the torus. A \checkmark{} means that every triangulation of that order received a coloring with the given defect vector and that every coloring was confirmed by the independent checker; otherwise the entry gives the numbers of feasible, infeasible and undecided instances. CPU time is the processes' user plus system time, summed over all shards and defect vectors.}
+\label{tab:census}
+\end{table}
