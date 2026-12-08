@@ -1,0 +1,46 @@
+cff-version: 1.2.0
+message: >-
+  If you use this software or its run records, please cite the paper
+  below and this repository.
+title: "Defective colorings of toroidal graphs: computations"
+type: software
+authors:
+  - family-names: Pastorek
+    given-names: Ján
+repository-code: "https://github.com/JanPastorek/defective-coloring"
+abstract: >-
+  Exhaustive check that every triangulation of the torus on at most 14
+  vertices in the surftri census admits (0,1,1,1)-, (0,0,1,2)- and
+  (0,0,0,3)-colorings, with independently verified certificates; generators
+  for 4-connected toroidal triangulations; computational evidence on a
+  matching conjecture and a counterexample search beyond the census.
+keywords:
+  - defective coloring
+  - toroidal graphs
+  - triangulations of the torus
+  - computer-assisted enumeration
+references:
+  - type: article
+    title: "Four-color defective colorings of toroidal graphs"
+    authors:
+      - family-names: Maceková
+        given-names: Mária
+      - family-names: Pastorek
+        given-names: Ján
+      - family-names: Soták
+        given-names: Roman
+      - family-names: Švecová
+        given-names: Diana
+  - type: software
+    title: surftri
+    version: "0.989"
+    authors:
+      - family-names: Sulanke
+        given-names: Thom
+    url: "https://tsulanke.pages.iu.edu/graphs/surftri/"
+  - type: software
+    title: "OR-Tools"
+    version: "9.15.6755"
+    authors:
+      - name: Google
+    url: "https://developers.google.com/optimization"

@@ -1,0 +1,53 @@
+{
+ "schema": 1,
+ "order": 10,
+ "genus": 1,
+ "shard": "2/4",
+ "defects": [
+  0,
+  0,
+  1,
+  2
+ ],
+ "source_cmd": "surftri_dc -a 10 1 2/4",
+ "surftri_version": "0.989",
+ "input_sha256": "a0e0d09776006b993fe0aa19163983a94bad3c7f7fe66162e0643600edfaefc7",
+ "n_graphs": 503,
+ "counts": {
+  "FEASIBLE": 503,
+  "INFEASIBLE": 0,
+  "UNKNOWN": 0
+ },
+ "retried_after_unknown": 0,
+ "method": "inherit",
+ "stage_counts": {
+  "G": 1,
+  "P": 489,
+  "R": 13
+ },
+ "exact_fallback": 0,
+ "cert_file": "shard0002-0004.cert.gz",
+ "cert_sha256_uncompressed": "bae2690d4c7b184a85eb6c343f0ff16dffdfdfa4ccb7d77fd3430ec56cace013",
+ "time_limit_s": 30.0,
+ "retry_time_limit_s": 600.0,
+ "solver": "dfs",
+ "solver_detail": {
+  "source": "census/dcsolve.c",
+  "source_sha256": "0b5091672064cf21d61aeb772953bdae1f2ffd373424d0cac20e618d59fe5b00",
+  "node_limit": 0
+ },
+ "cpsat_workers_per_solve": 1,
+ "jobs": 1,
+ "seed": null,
+ "wall_time_s": 0.0,
+ "cpu_time_s_all_defects": 0.41,
+ "versions": {
+  "python": "3.13.18",
+  "ortools": "9.15.6755",
+  "networkx": "3.7",
+  "platform": "Linux-6.18.44-fc-v1300-x86_64-with-glibc2.39",
+  "hostname": "vm",
+  "git_commit": "f55f3841ffc82f699209ff1d8679fa9d075a297c"
+ },
+ "finished_utc": "2026-12-07T09:40:49Z"
+}
