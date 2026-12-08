@@ -3,7 +3,7 @@
 per-shard manifests (run_census.py) and verification reports
 (verify_certificates.py).  Nothing in the output is typed by hand.
 
-    python census/make_tables.py census/manifests --out paper/generated
+    python census/make_tables.py census/manifests/cpsat-perun-2026-12-07 --out paper/generated
 
 Writes
   <out>/summary.json                    one record per (n, defect vector)
@@ -22,6 +22,7 @@ the defect vector.
 from __future__ import annotations
 
 import argparse
+import sys
 import glob
 import json
 import os
@@ -131,10 +132,18 @@ def main(argv=None):
     # ---- table ----
     orders = sorted({r["n"] for r in rows})
     by = {(r["n"], tuple(r["defects"])): r for r in rows}
+    # the exact-solver column only says something when a heuristic stage ran
+    show_ex = any(set(r["methods"]) - {"exact"} for r in rows)
+    for r in rows:
+        if r["graphs"] > CENSUS.get(r["n"], r["graphs"]):
+            print(f"warning: n={r['n']} {vec(tuple(r['defects']))}: {r['graphs']} graphs exceed the census "
+                  f"size {CENSUS[r['n']]}; are manifests of more than one run under {a.root}?",
+                  file=sys.stderr)
     L = [r"\begin{table}[ht]", r"\centering", r"\small",
-         r"\begin{tabular}{r r " + " ".join(["c"] * len(defects)) + r" r r}", r"\hline",
+         r"\begin{tabular}{r r " + " ".join(["c"] * len(defects)) + (" r" if show_ex else "") + r" r}",
+         r"\hline",
          r"$n$ & triangulations & " + " & ".join(f"${vec(d)}$" for d in defects)
-         + r" & exact solver & CPU time (s) \\", r"\hline"]
+         + (r" & exact solver" if show_ex else "") + r" & CPU time (h) \\", r"\hline"]
     for n in orders:
         cells = []
         for d in defects:
@@ -148,16 +157,16 @@ def main(argv=None):
         g = max(by[(n, d)]["graphs"] for d in defects if (n, d) in by)
         ex = sum(by[(n, d)]["exact_fallback"] for d in defects if (n, d) in by)
         L.append(f"{n} & {fmt_int(g)} & " + " & ".join(cells)
-                 + f" & {fmt_int(ex)} & {cpu.get(n, 0):.0f} \\\\")
+                 + (f" & {fmt_int(ex)}" if show_ex else "") + f" & {cpu.get(n, 0) / 3600:.1f} \\\\")
     L += [r"\hline", r"\end{tabular}",
           r"\caption{Exhaustive check of the \texttt{surftri} census of triangulations of the torus. "
           r"A \checkmark{} means that every triangulation of that order received a coloring with the "
           r"given defect vector and that every coloring was confirmed by the independent checker; "
           r"otherwise the entry gives the numbers of feasible, infeasible and undecided instances. "
-           r"`Exact solver' counts the pairs (triangulation, defect vector) for which the coloring "
-           r"came from an exact solver rather than from the heuristic stage; with the CP-SAT method "
-           r"this is every pair. CPU time is the processes' user plus system time, summed over all "
-           r"shards and defect vectors.}",
+          + (r"`Exact solver' counts the pairs (triangulation, defect vector) for which the coloring "
+             r"came from an exact solver rather than from the heuristic stage. " if show_ex else "")
+          + r"CPU time is the processes' user plus system time, summed over all shards and defect "
+            r"vectors.}",
           r"\label{tab:census}", r"\end{table}"]
     with open(os.path.join(a.out, "census_table.tex"), "w") as f:
         f.write("\n".join(L) + "\n")
