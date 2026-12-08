@@ -1,0 +1,1 @@
+{"label": "", "mode": "contract", "graphs": 9698, "by_min_M": {"0": 1577, "1": 7092, "2": 492, "3": 1}, "counterexamples": 536, "contain_K7": 0, "counterexamples_containing_K7": 0, "K7_free_by_min_M": {"0": 1577, "1": 7092, "2": 492, "3": 1}, "by_n": {"11": {"graphs": 9698, "0": 1577, "1": 7092, "2": 492, "3": 1, "cex": 536}}, "cpu_seconds": 0.01}

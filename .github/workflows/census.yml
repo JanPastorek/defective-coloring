@@ -12,3 +12,9 @@ jobs:
       - run: python -m pytest -q tests
       - name: Census n <= 10 with independent verification
         run: MAXN=10 OUT=/tmp/results census/reproduce_small.sh
+      - name: Census n <= 11 with parent-coloring inheritance, in 2 shards, with independent verification
+        run: METHOD=inherit MAXN=11 SHARDS=2 OUT=/tmp/results_inherit census/reproduce_small.sh
+      - name: Generate paper table from the small run
+        run: |
+          python census/make_tables.py /tmp/results --out /tmp/generated && cat /tmp/generated/census_table.tex
+          python census/make_tables.py /tmp/results_inherit --out /tmp/generated_inherit && cat /tmp/generated_inherit/census_methods.tex

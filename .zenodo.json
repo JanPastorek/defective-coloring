@@ -1,0 +1,12 @@
+{
+  "title": "Defective colorings of toroidal graphs: computations",
+  "upload_type": "software",
+  "description": "Code and run records for the computational part of the paper 'Four-color defective colorings of toroidal graphs' (M. Maceková, J. Pastorek, R. Soták, D. Švecová): an exhaustive, independently verified check that every triangulation of the torus on at most 14 vertices in the surftri census admits (0,1,1,1)-, (0,0,1,2)- and (0,0,0,3)-colorings; generators for 4-connected toroidal triangulations; computational evidence (not proofs) on a matching conjecture and a counterexample search beyond the census.",
+  "creators": [
+    {"name": "Pastorek, Ján"}
+  ],
+  "keywords": ["defective coloring", "toroidal graphs", "triangulations of the torus", "computer-assisted enumeration"],
+  "related_identifiers": [
+    {"identifier": "https://tsulanke.pages.iu.edu/graphs/surftri/", "relation": "requires", "resource_type": "software"}
+  ]
+}

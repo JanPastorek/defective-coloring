@@ -1,0 +1,45 @@
+{
+ "schema": 1,
+ "order": 7,
+ "genus": 1,
+ "shard": "0/1",
+ "defects": [
+  0,
+  0,
+  0,
+  3
+ ],
+ "source_cmd": "surftri -a 7 1",
+ "surftri_version": "0.989",
+ "input_sha256": "19faf96f30cf0716ef8d8f268b8d2afa448dc9ffcb46394ae0d691428208f778",
+ "n_graphs": 1,
+ "counts": {
+  "FEASIBLE": 1,
+  "INFEASIBLE": 0,
+  "UNKNOWN": 0
+ },
+ "retried_after_unknown": 0,
+ "cert_file": "shard0000-0001.cert.gz",
+ "cert_sha256_uncompressed": "e9298eae525133434ebdddf1f83a2ae1c98623d5daeab4187c598f5679aac523",
+ "time_limit_s": 30.0,
+ "retry_time_limit_s": 600.0,
+ "solver": "dfs",
+ "solver_detail": {
+  "source": "census/dcsolve.c",
+  "source_sha256": "0b5091672064cf21d61aeb772953bdae1f2ffd373424d0cac20e618d59fe5b00",
+  "node_limit": 0
+ },
+ "cpsat_workers_per_solve": 1,
+ "jobs": 4,
+ "wall_time_s": 0.03,
+ "cpu_time_s_all_defects": 0.76,
+ "versions": {
+  "python": "3.13.18",
+  "ortools": "9.15.6755",
+  "networkx": "3.7",
+  "platform": "Linux-6.18.44-fc-v1300-x86_64-with-glibc2.39",
+  "hostname": "vm",
+  "git_commit": "ed094648241c32eebcb154001e259b4b372d7a78"
+ },
+ "finished_utc": "2026-12-07T09:17:45Z"
+}

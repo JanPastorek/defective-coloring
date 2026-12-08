@@ -1,0 +1,12 @@
+14 bcdefgh,ahic,abihegjfd,acfkhglme,admlgchf,aehnkdcjg,afjceldh,agdknfecib,bhc,cgf,dfnh,dgem,dle,fhk
+14 bcdefgh,ahic,abihegjfd,acfklhgmne,adnmgchf,aehlkdcjg,afjcemdh,agdlfecib,bhc,cgf,dfl,dkfh,dgen,dme
+14 bcdefgh,ahic,abihegjfd,acfkhglme,admlgchf,aehkdcjng,afnjceldh,agdkfecib,bhc,cgnf,dfh,dgem,dle,fjg
+14 bcdefgh,ahic,abihegjfd,acfklhgmne,adnmgchf,aehkdcjg,afjcemdh,agdlkfecib,bhc,cgf,dfhl,dkh,dgen,dme
+14 bcdefgh,ahic,abijhegkfd,acflhgmne,adnmgchf,aehldckg,afkcemdh,agdlfecjib,bhjc,cih,cgf,dfh,dgen,dme
+14 bcdefgh,ahijc,abjhegkfd,acflhgmne,adnmgchf,aehldckg,afkcemdh,agdlfecjib,bhj,bihc,cgf,dfh,dgen,dme
+14 bcdefgh,ahijc,abjihegkfd,acflhgmne,adnmgchf,aehldckg,afkcemdh,agdlfecib,bhcj,bic,cgf,dfh,dgen,dme
+14 bcdefgh,ahic,abihfejgd,acgkfhlme,admhgjcf,aechdkng,afnkdcjeh,agemldfcib,bhc,ceg,dgnf,dhm,dlhe,fkg
+14 bcdefgh,ahic,abihegjfd,acfkhglmne,adnmgchf,aehkdcjg,afjcemldh,agdkfecib,bhc,cgf,dfh,dgm,dlgen,dme
+14 bcdefgh,ahic,abihegjfd,acfkhglmne,adnlgchf,aehkdcjg,afjceldh,agdkfecib,bhc,cgf,dfh,dgenm,dln,dmle
+14 bcdefgh,ahic,abihegjfd,acfkhglmne,adnmlgchf,aehkdcjg,afjceldh,agdkfecib,bhc,cgf,dfh,dgem,dlen,dme
+14 bcdefgh,ahic,abihegjfd,acfkhglme,admnlgchf,aehkdcjg,afjceldh,agdkfecib,bhc,cgf,dfh,dgenm,dlne,eml

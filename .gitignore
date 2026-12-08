@@ -7,9 +7,14 @@ infeasible.jsonl
 torus_triangulations_*.txt
 torus_counts_*.txt
 *.log
-results/
+/results/
 surftri/surftri
 surftri/surftri_s
 *.o
+census/build/
+surftri/surftri_dc
 slurm-logs/
 census-results/
+surftri/surftri_4c
+surftri/surftri_m4c
+slurm/logs/

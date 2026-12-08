@@ -1,0 +1,4 @@
+./surftri_4c -a 17 1 1324/8192 
+plugin_4conn: pruning on; rejected nodes by level: n15:7343 n16:1293662 n17:300526
+plugin_4conn: outputs rejected by a <=3-cut that is not a separating triangle: 0
+307173 triangulations written to stdout; cpu=10.26 sec

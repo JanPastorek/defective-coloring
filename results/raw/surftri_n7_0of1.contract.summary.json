@@ -1,0 +1,1 @@
+{"label": "surftri n=7 part 0/1", "mode": "contract", "graphs": 1, "by_min_M": {"0": 0, "1": 0, "2": 0, "3": 0}, "counterexamples": 1, "contain_K7": 1, "counterexamples_containing_K7": 1, "K7_free_by_min_M": {"0": 0, "1": 0, "2": 0, "3": 0}, "by_n": {"7": {"graphs": 1, "0": 0, "1": 0, "2": 0, "3": 0, "cex": 1}}, "cpu_seconds": 0.00}
