@@ -12,7 +12,7 @@ with $\Delta(G[\varphi^{-1}(i)]) \le d_i$ for every $i \in [k]$.
 
 | Claim | Status | Where |
 | --- | --- | --- |
-| Every triangulation of the torus with $n \le 14$ vertices in the `surftri` census has a $(0,1,1,1)$-, a $(0,0,1,2)$- and a $(0,0,0,3)$-coloring | certified: every coloring is written to a certificate and checked by an independent program | `census/`, Table and Proposition in `paper/generated/` |
+| Every triangulation of the torus with $n \le 14$ vertices in the `surftri` census has a $(0,1,1,1)$-, a $(0,0,1,2)$- and a $(0,0,0,3)$-coloring | certified: every coloring is written to a certificate and checked by an independent program | `census/`, `census/make_tables.py` |
 | The same, found a second time by a different method (coloring inherited along the `surftri` generation tree) | certified the same way, $n \le 14$ | `census/manifests/inherit-container-2026-12-07/` |
 | Numbers of 4-connected triangulations of the torus for $7 \le n \le 17$ (and $n = 18, 19$ from a faster generator) | computed by two generators that agree; see `fourconn/` | `fourconn/`, `results/` |
 | Matching conjecture, three readings, all triangulations $n \le 15$, 4-connected $n \le 19$ | computational evidence only | `conjecture/`, `results/summary.md` |
@@ -36,7 +36,7 @@ graphs that were checked. Their status is stated in each directory's README.
 | `census/dcsolve.c`, `census/dc_fast.py` | exact backtracking solver (`--solver dfs`); correctness argument in `census/DCSOLVE_CORRECTNESS.md`, benchmark in `census/BENCHMARK.md` |
 | `census/verify_certificates.py` | independent checker of the certificates (standard library only) |
 | `census/make_tables.py` | builds `summary.json`, the LaTeX table, the proposition (with $n_0$), the methods sentence and the OR-Tools citation from one run's manifests |
-| `census/manifests/` | run records, one directory per run: manifests and verification reports (certificates are archived separately, see below) |
+| `census/manifests/` | run records, one directory per run: manifests and verification reports (certificates are not in git, see below) |
 | `census/reproduce_small.sh` | builds `surftri`, runs orders `MINN`..`MAXN` and verifies everything; CI runs it |
 | `surftri/` | `surftri` 0.989 by Thom Sulanke, with three plugins: `plugin_dcolor.c` (`surftri_dc`, coloring during generation), `plugin_4conn.c` (`surftri_4c`), `plugin_m4sep.c` (`surftri_m4c`) |
 | `fastcolor/` | greedy + tabu search coloring (`dcfast`), benchmark of all methods, random samplers beyond the census |
@@ -46,7 +46,6 @@ graphs that were checked. Their status is stated in each directory's README.
 | `search/` | counterexample search beyond the census (`flipsearch`) |
 | `results/` | summaries, certificates for small orders and figures for `conjecture/` and `search/` |
 | `slurm/` | job scripts used on the PERUN cluster |
-| `paper/generated/` | the files `make_tables.py` writes for the paper |
 | `tests/` | unit and end-to-end tests (`python -m pytest tests`) |
 | `DefectColorability.ipynb` | exploratory notebook |
 
@@ -93,7 +92,7 @@ the coloring, generation included.
 ```bash
 VENV=/path/to/venv slurm/submit_all.sh -- --partition=<partition>
 # when the jobs are done:
-python census/make_tables.py <results dir> --out paper/generated
+python census/make_tables.py <results dir> --out build/tables
 ```
 
 `slurm/census_array.sbatch` runs `run_census.py` and then
@@ -103,7 +102,7 @@ python census/make_tables.py <results dir> --out paper/generated
 ### 4. Tables for the paper
 
 ```bash
-python census/make_tables.py census/manifests/cpsat-perun-2026-12-07 --out paper/generated
+python census/make_tables.py census/manifests/cpsat-perun-2026-12-07 --out build/tables
 python census/make_tables.py census/manifests/inherit-container-2026-12-07 --out /tmp/inherit
 ```
 
@@ -217,24 +216,26 @@ runs, one directory each:
 | `inherit-container-2026-12-07` | 7–14 | inherited coloring, exact fallback | 4-core cloud container |
 | `dfs-container-2026-12-07` | 7–13 | backtracking solver on every graph | 4-core cloud container |
 
-The certificates themselves (one line per graph) are
-not in git. The manifests record their SHA-256, so any copy can be checked.
-They are deposited with the archived release (see below).
+The certificates themselves (one line per graph) are not in git because of
+their size. They can be regenerated with the commands above, and the manifests
+record their SHA-256, so any copy can be checked against the run records.
 
 ## How to cite
 
-See `CITATION.cff`. The archived release and its DOI will be listed here once
-they exist.
+See `CITATION.cff`. Please cite the repository together with the commit you
+used.
 
 ## License and third-party code
 
-The license of this repository is still to be chosen by the authors.
+The code in this repository is released under the MIT License (`LICENSE`),
+except for `surftri` itself, see below.
 
 `surftri/` contains `surftri` 0.989 by Thom Sulanke
 (<https://tsulanke.pages.iu.edu/graphs/surftri/>), based on `plantri` by
-Gunnar Brinkmann and Brendan McKay. Its source carries no license statement;
-the plugins in `surftri/plugin_*.c` and the hooks added to `surftri.c` are
-part of this repository.
+Gunnar Brinkmann and Brendan McKay. Its source carries no license statement, so it is
+not covered by the MIT License and remains under its author's terms. The
+plugins `surftri/plugin_*.c` and the hooks we added to `surftri.c` are ours and
+are covered by the MIT License.
 
 ## Use of AI tools
 

@@ -3,7 +3,7 @@
 per-shard manifests (run_census.py) and verification reports
 (verify_certificates.py).  Nothing in the output is typed by hand.
 
-    python census/make_tables.py census/manifests/cpsat-perun-2026-12-07 --out paper/generated
+    python census/make_tables.py census/manifests/cpsat-perun-2026-12-07 --out build/tables
 
 Writes
   <out>/summary.json                    one record per (n, defect vector)
@@ -118,7 +118,7 @@ def n0_for(rows, d):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("root", help="directory containing manifests and verify reports")
-    ap.add_argument("--out", default="paper/generated")
+    ap.add_argument("--out", default="build/tables")
     a = ap.parse_args(argv)
     mans, ver = load(a.root)
     rows, cpu = summarize(mans, ver)
