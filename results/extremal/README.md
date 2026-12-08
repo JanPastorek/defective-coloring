@@ -22,3 +22,11 @@ the same minimum for 4 colours, edge-width and face-width.
 colour classes that contain all the monochromatic edges, in a 4-colouring whose
 monochromatic edges form a matching of at most 3 edges (and with no bound on the
 number of edges), with one realised defect vector (monochromatic edges per class).
+
+## All triangulations (not only 4-connected), edge reading, min |M| = 3
+
+`edge_M3_all_n{7,8,9,10,11,13}.tsv`: every certificate line with |M| = 3 from the
+`surftri` edge certificates (1, 1, 5, 28, 213, 11,244 lines; the counts equal
+`by_min_M[3]` in `results/summary.json`; all re-verified with
+`verify_matching_certs.py --mode edge`). Most of them contain K7. The n = 12, 14,
+15 runs of all triangulations kept no certificates.
