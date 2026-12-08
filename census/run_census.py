@@ -66,7 +66,11 @@ def _solve_one(adj, d, cfg):
     if cfg["solver"] == "dfs":
         from dc_fast import solve as dfs_solve
         st, col = dfs_solve(adj, d, cfg["node_limit"])
-        return st, ("".join(map(str, col)) if col else None), False, "dfs"
+        if st != UNKNOWN:
+            return st, ("".join(map(str, col)) if col else None), False, "dfs"
+        # The deterministic backtracking has a heavy tail: some instances
+        # exhaust the node limit although CP-SAT colors them in milliseconds.
+        # Hand them to CP-SAT before reporting UNKNOWN.
     st, col = solve(adj, d, cfg["time_limit"])
     retried = False
     if st == UNKNOWN and cfg["retry_time_limit"] > cfg["time_limit"]:
