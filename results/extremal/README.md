@@ -27,3 +27,20 @@ the same minimum for 4 colours, edge-width and face-width.
 colour classes that contain all the monochromatic edges, in a 4-colouring whose
 monochromatic edges form a matching of at most 3 edges (and with no bound on the
 number of edges), with one realised defect vector (monochromatic edges per class).
+
+## All triangulations (not only 4-connected), edge reading, min |M| = 3
+
+`edge_M3_all_n{7,8,9,10,11,13}.tsv`: every certificate line with |M| = 3 from the
+`surftri` edge certificates (1, 1, 5, 28, 213, 11,244 lines; the counts equal
+`by_min_M[3]` in `results/summary.json`; all re-verified with
+`verify_matching_certs.py --mode edge`). Most of them contain K7.
+
+`edge_M3_all_n12.tsv`, `edge_M3_all_n14.tsv` and `edge_M3_all_n15.tsv.gz` (1,506,
+83,255 and 623,384 lines) come from a re-run of the edge reading on all
+triangulations of these orders (`slurm/rerun_min3_all.sh`, PERUN job 203889, on the
+SCRATCH tier; `imcheck -e -t`, no certificates kept). The counts equal `by_min_M[3]`
+of the original runs, and every line was re-verified with
+`verify_matching_certs.py --mode edge --expect <lines>` (0 failures). The K7-free
+ones among them number 1, 203 and 2,346 (`K7_free_by_min_M[3]` in the run summaries).
+The full run output is kept on PERUN at
+`/mnt/project/perun2601450/defective-coloring/dc-4conn-results/min3_all/`.
