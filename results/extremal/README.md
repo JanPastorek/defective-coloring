@@ -35,3 +35,11 @@ number of edges), with one realised defect vector (monochromatic edges per class
 `graph<TAB>n<TAB>colouring`. Rechecked from the edge sets alone by
 `python3 conjecture/verify_defect_certs.py results/extremal/all_M3_4c.tsv results/extremal/all_M3_4c_0012_certs.tsv 0 0 1 2`
 (prints `OK 39`; the same certificates fail for the vectors (0,0,1,1) and (0,0,0,0)).
+
+`all_M3_4c_0011.tsv` (`conjecture/m3_0011_colorings.py`, exact backtracking): the
+same 39 graphs as `all_M3_4c.tsv`, same format. For the 38 graphs other than K7 the
+colouring is (0,0,1,1)-defective with exactly three monochromatic edges, which form
+the matching M; K7's line is unchanged (K7 is not (0,0,1,1)-colourable). Rechecked by
+`python3 conjecture/verify_0011_certs.py results/extremal/all_M3_4c.tsv results/extremal/all_M3_4c_0011.tsv`
+(prints `OK 39`; it rejects the original file, a recoloured vertex, a non-matching M
+and a changed K7 line). `conjecture/draw_m3_figure.py` now draws the figure from this file.
