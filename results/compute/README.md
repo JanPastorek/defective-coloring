@@ -7,7 +7,7 @@ core-hours below are therefore **reconstructed** from job logs: allocated cores 
 once. Replace them with `sacct` figures once accounting works. "CPU used" is the
 process CPU time recorded by the programs themselves, where a record exists.
 
-## PERUN (Slurm account perun2601450, partition `cpu_short`), 7–9 Dec 2026
+## PERUN, Technical University of Košice (Slurm account perun2601450, partition `cpu_short`), 7–9 Dec 2026
 
 | Work | Jobs / tasks | Allocated core-h (reconstructed) | CPU used, recorded |
 |---|---|---|---|
@@ -28,13 +28,11 @@ Per-job reconstruction: `compute_accounting/reconstructed_jobs.tsv` in the paper
 ### Architecture (PERUN)
 * `cpu_short`: 32 nodes (cn01–cn32), 8,192 cores, 2-day limit. Every job used 1 node.
 * Node: 2 sockets × 128 cores (256 cores, 1 thread per core), 1,500 GB memory.
-* CPU: AMD EPYC 9745 128-Core, read on login01. Slurm lists no node features, so the
-  compute-node model is not confirmed directly; the 2 × 128-core layout from `scontrol`
-  matches it. PERUN's public page (https://userdocs.hpc.sav.sk/perun/compute_nodes/)
-  describes CPU nodes cn[001-060] with 2 × AMD EPYC 9845 (Zen 5c, 160 cores each,
-  320 per node) and 1,152 or 2,304 GB; that does not match the `cpu_short` nodes
-  cn01–cn32 we ran on (256 cores, 1,500 GB per `scontrol`), so the page may describe a
-  different or later configuration. The figures above are the ones Slurm reported.
+* CPU: 2 × AMD EPYC 9745 (128 cores each) per node. Source: the TUKE PERUN wiki
+  (https://wiki.perun.tuke.sk/perun/), which describes the universal partition as
+  32 HPE Cray XD2000 (XD225v) nodes with 2 × EPYC 9745, 256 cores and 1,536 GB DDR5 ECC.
+  This matches `scontrol` and the model read on login01. (The page at
+  userdocs.hpc.sav.sk describes a different PERUN installation at SAS and does not apply.)
 * OS: Rocky Linux 9.7 (login01); compute nodes run kernel 5.14.0-611.55.1.el9_7.
 * Compiler: gcc 11.5.0 (Red Hat 11.5.0-11), `-O3 -Wall` (surftri, plugins, imcheck),
   `-O3 -lm` (flipsearch). surftri 0.989 (Sep 2024).
