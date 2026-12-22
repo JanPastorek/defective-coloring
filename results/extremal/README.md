@@ -27,3 +27,5 @@ the same minimum for 4 colours, edge-width and face-width.
 colour classes that contain all the monochromatic edges, in a 4-colouring whose
 monochromatic edges form a matching of at most 3 edges (and with no bound on the
 number of edges), with one realised defect vector (monochromatic edges per class).
+
+`conjecture/draw_m3_figure.py` checks the 39 lines of `all_M3_4c.tsv` (M is a 3-edge matching of T; every monochromatic edge is in M) and draws all of them on one page (the paper's figure of the graphs that need |M| = 3).
