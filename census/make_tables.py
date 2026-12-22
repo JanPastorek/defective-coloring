@@ -160,7 +160,7 @@ def main(argv=None):
                  + (f" & {fmt_int(ex)}" if show_ex else "") + f" & {cpu.get(n, 0) / 3600:.1f} \\\\")
     L += [r"\hline", r"\end{tabular}",
           r"\caption{Exhaustive check of the \texttt{surftri} census of triangulations of the torus. "
-          r"A \checkmark{} means that every triangulation of that order received a coloring with the "
+          r"A \checkmark{} means that every triangulation of that order can be colored with the "
           r"given defect vector and that every coloring was confirmed by the independent checker; "
           r"otherwise the entry gives the numbers of feasible, infeasible and undecided instances. "
           + (r"`Exact solver' counts the pairs (triangulation, defect vector) for which the coloring "
