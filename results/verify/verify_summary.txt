@@ -13,3 +13,10 @@ surftri_4c n=16 contract: lines=482638809 verified=481213878 counterexamples=142
 surftri_4c n=17 vertex: lines=3699372970 verified=3699372970 counterexamples=0 failed=0 nonzero_rc=0 count_mismatch=0
 surftri_4c n=17 edge: lines=3699372970 verified=3699372970 counterexamples=0 failed=0 nonzero_rc=0 count_mismatch=0
 surftri_4c n=17 contract: lines=3699372970 verified=3691587552 counterexamples=7785418 failed=0 nonzero_rc=0 count_mismatch=0
+# 4-connected n=7..12, edge reading: regenerated with run_part.sh (CERTS=1) and verified on 2026-12-22
+surftri_4c n=7 edge: lines=1 verified=1 counterexamples=0 failed=0
+surftri_4c n=8 edge: lines=6 verified=6 counterexamples=0 failed=0
+surftri_4c n=9 edge: lines=75 verified=75 counterexamples=0 failed=0
+surftri_4c n=10 edge: lines=886 verified=886 counterexamples=0 failed=0
+surftri_4c n=11 edge: lines=9698 verified=9698 counterexamples=0 failed=0
+surftri_4c n=12 edge: lines=96049 verified=96049 counterexamples=0 failed=0
