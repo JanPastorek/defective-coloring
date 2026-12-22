@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """Paper figure: every 4-connected torus triangulation (n <= 19) that needs |M| = 3.
 
-Reads results/extremal/all_M3_4c.tsv (39 certificate lines), checks each line
+Reads results/extremal/all_M3_4c_0011.tsv (39 certificate lines), checks each line
 (M is a matching of 3 edges of T, the colouring uses 4 colours and its
-monochromatic edges are exactly a subset of M) and draws all of them on one page,
+monochromatic edges are exactly a subset of M; for every graph other than K7 no
+monochromatic edge has colour 1 or 2, so the colouring is (0,0,1,1)-defective)
+and draws all of them on one page,
 6 per row. Each layout starts from the periodic Tutte embedding (as in
 draw_defects.py) and is then relaxed: vertices move to bring edges near a common
 length and to keep vertices apart, and a step is refused if it would flip a face
@@ -223,9 +225,14 @@ def draw(ax, cert):
 
 def main():
     out = sys.argv[1] if len(sys.argv) > 1 else "M3_4c_colorings.pdf"
-    src = HERE.parent / "results" / "extremal" / "all_M3_4c.tsv"
+    src = HERE.parent / "results" / "extremal" / "all_M3_4c_0011.tsv"
     certs = [l.rstrip("\n") for l in open(src) if l.strip()]
     ns = [check(c) for c in certs]
+    for c, n in zip(certs, ns):
+        if n != 7:
+            _, M, col = c.split("\t")
+            if any(col[int(e.split("-")[0])] in "01" for e in M.split(";")):
+                sys.exit("certificate is not (0,0,1,1): " + c[:40])
     print(len(certs), {n: ns.count(n) for n in sorted(set(ns))})
     plt.rcParams.update({"font.size": 7, "pdf.fonttype": 42})
     cols = 6
