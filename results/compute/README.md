@@ -18,7 +18,7 @@ process CPU time recorded by the programs themselves, where a record exists.
 | Contract reading runs (`dc4-k-*`) | 7 | 11.6 | in the checker total above |
 | Certificate verification and post-processing (`dc4-post`) | 2 | 325.8 (112.8 of it a cancelled job) | not recorded |
 | 4-connected census `surftri_m4c` n = 18, 19, no certificates (`dc4-m4c-*`) | 4 | 363.4 | generator 122.5 h + checker 131.8 h |
-| Generator comparison, split4 benchmark, reducibility check, \|M\|=3 extraction and regeneration, pilot, cross-check (`dc4-cmp`, `dc4-split4`, `dc4-reduc`, `dc4-m3`, `dc4-min3all`, `pilot`, `dc4-xcheck`) | 9 | 30.4 | not recorded |
+| Generator comparison, split4 benchmark, reducibility check, \|M\|=3 extraction and regeneration, pilot, cross-check (`dc4-cmp`, `dc4-split4`, `dc4-reduc`, `dc4-m3`, `dc4-min3all`, `pilot`, `dc4-xcheck`) | 9 | 30.3 | not recorded |
 | **Total PERUN** | **105** | **≈ 1,843** (≈ 1,730 without the cancelled job) | |
 
 Short interactive runs on login01 (certification of search hits, extractions,
