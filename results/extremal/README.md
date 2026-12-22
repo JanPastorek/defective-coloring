@@ -29,3 +29,9 @@ monochromatic edges form a matching of at most 3 edges (and with no bound on the
 number of edges), with one realised defect vector (monochromatic edges per class).
 
 `conjecture/draw_m3_figure.py` checks the 39 lines of `all_M3_4c.tsv` (M is a 3-edge matching of T; every monochromatic edge is in M) and draws all of them on one page (the paper's figure of the graphs that need |M| = 3).
+
+`all_M3_4c_0012_certs.tsv` (`conjecture/defect_0012.py`, exact backtracking): a
+(0,0,1,2)-defective colouring of each of the 39 graphs in `all_M3_4c.tsv`, one line
+`graph<TAB>n<TAB>colouring`. Rechecked from the edge sets alone by
+`python3 conjecture/verify_defect_certs.py results/extremal/all_M3_4c.tsv results/extremal/all_M3_4c_0012_certs.tsv 0 0 1 2`
+(prints `OK 39`; the same certificates fail for the vectors (0,0,1,1) and (0,0,0,0)).
